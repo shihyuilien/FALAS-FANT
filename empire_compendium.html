@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>沃爾格拉斯帝國 · 帝國體制大典</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+TC:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:    #07080a;
+  --bg2:   #0d0e11;
+  --bg3:   #131417;
+  --bg4:   #191a1e;
+  --border: rgba(255,255,255,0.07);
+  --text:  #bdb8b0;
+  --dim:   #60605a;
+  --mono:  'Share Tech Mono', monospace;
+
+  /* Empire palette — blood iron */
+  --emp:      #b03030;
+  --emp2:     #7a1818;
+  --emp3:     #d04040;
+  --emp-war:  #c84020;
+  --emp-spy:  #483060;
+  --emp-mag:  #305090;
+  --emp-civ:  #806030;
+  --emp-rel:  #904020;
+  --emp-occ:  #406050;
+  --emp-roy:  #a03050;
+  --emp-sla:  #504030;
+  --emp-alc:  #709020; /* 煉金火藥局 — sulfur yellow-green */
+  --emp-fog:  #304840; /* 黑霧 — deep teal-black */
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Serif TC', serif;
+  font-size: 14px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* ── HEADER ── */
+header {
+  background: linear-gradient(180deg, rgba(176,48,48,0.12) 0%, transparent 100%);
+  border-bottom: 1px solid rgba(176,48,48,0.3);
+  padding: 28px 32px 20px;
+  position: relative;
+  overflow: hidden;
+}
+header::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 60px,
+    rgba(176,48,48,0.03) 60px,
+    rgba(176,48,48,0.03) 61px
+  );
+  pointer-events: none;
+}
+.header-badge {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .2em;
+  color: var(--emp3);
+  opacity: .7;
+  margin-bottom: 6px;
+}
+.header-title {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(18px, 3vw, 26px);
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: .04em;
+}
+.header-title span { color: var(--emp3); }
+.header-sub {
+  font-size: 12px;
+  color: var(--dim);
+  margin-top: 5px;
+  letter-spacing: .08em;
+}
+
+/* ── NAV ── */
+.nav-wrap {
+  background: var(--bg2);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  overflow-x: auto;
+}
+.nav-tabs {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  min-width: max-content;
+  padding: 0 8px;
+}
+.tab-btn {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  color: var(--dim);
+  cursor: pointer;
+  font-family: 'Noto Serif TC', serif;
+  font-size: 12px;
+  padding: 12px 14px;
+  transition: color .2s, border-color .2s;
+  white-space: nowrap;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: #fff; }
+
+/* ── CONTENT ── */
+.content {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 28px 24px 80px;
+}
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ── SECTIONS ── */
+.sec {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 28px 0 14px;
+}
+.sec-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .15em;
+  color: var(--emp);
+  flex-shrink: 0;
+}
+.sec-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #e0d8cc;
+}
+.sec-line {
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+/* ── GUILD HERO ── */
+.guild-hero {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 20px 0 16px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 6px;
+}
+.guild-emblem {
+  font-size: 40px;
+  line-height: 1;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 12px rgba(176,48,48,0.4));
+}
+.guild-tag {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .12em;
+  color: var(--emp3);
+  margin-bottom: 4px;
+}
+.guild-name {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 700;
+  color: var(--emp);
+  line-height: 1.2;
+  margin-bottom: 6px;
+}
+.guild-motto {
+  font-size: 13px;
+  color: var(--dim);
+  font-style: italic;
+  margin-bottom: 10px;
+}
+.guild-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+}
+.meta-item {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--dim);
+}
+.meta-item span { color: var(--text); }
+
+/* ── TABLE ── */
+.rel-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  margin-bottom: 16px;
+}
+.rel-table th {
+  background: var(--bg3);
+  color: var(--dim);
+  font-weight: 500;
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: .08em;
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+.rel-table td {
+  padding: 8px 10px;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  vertical-align: top;
+  color: var(--text);
+  line-height: 1.65;
+}
+.rel-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+/* ── INFO BOX ── */
+.info-box {
+  background: var(--bg2);
+  border-left: 3px solid var(--emp);
+  padding: 12px 16px;
+  margin-bottom: 16px;
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.8;
+}
+
+/* ── FACTION / PERSON / CULTURE GRID ── */
+.faction-grid, .person-grid, .culture-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+  margin-bottom: 16px;
+}
+.faction-card, .person-card, .culture-card {
+  background: var(--bg2);
+  border-top: 2px solid var(--emp);
+  padding: 14px 16px;
+}
+.fc-name { font-weight: 600; font-size: 14px; color: var(--emp3); margin-bottom: 3px; }
+.fc-stance { font-family: var(--mono); font-size: 10px; color: var(--dim); letter-spacing: .08em; margin-bottom: 8px; }
+.fc-desc { font-size: 12.5px; color: var(--text); line-height: 1.75; margin-bottom: 8px; }
+.fc-key { font-size: 12px; color: var(--dim); font-style: italic; padding-top: 6px; border-top: 1px solid var(--border); }
+
+.pc-header { display: flex; align-items: baseline; gap: 10px; margin-bottom: 4px; }
+.pc-name { font-family: 'Cinzel', serif; font-size: 15px; font-weight: 600; color: #e0d8cc; }
+.pc-rank { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; color: var(--emp); }
+.pc-role { font-size: 11px; color: var(--dim); margin-bottom: 8px; letter-spacing: .05em; }
+.pc-desc { font-size: 12.5px; color: var(--text); line-height: 1.75; margin-bottom: 8px; }
+.pc-note { font-size: 12px; color: var(--dim); font-style: italic; padding: 8px 10px; background: var(--bg3); border-left: 2px solid var(--border); }
+
+.cc-term { font-weight: 600; font-size: 13px; color: var(--emp3); margin-bottom: 3px; }
+.cc-phonetic { font-family: var(--mono); font-size: 10px; color: var(--dim); margin-bottom: 6px; letter-spacing: .06em; }
+.cc-desc { font-size: 12.5px; color: var(--text); line-height: 1.75; }
+
+/* ── DARK BOX ── */
+.dark-grid { display: grid; gap: 8px; margin-bottom: 16px; }
+.dark-item {
+  background: rgba(12,8,8,0.9);
+  border-left: 3px solid var(--emp2);
+  padding: 12px 16px;
+}
+.dark-title { font-size: 13px; font-weight: 600; color: #a04030; margin-bottom: 6px; }
+.dark-desc { font-size: 12.5px; color: #504840; line-height: 1.75; }
+
+/* ── LORE QUOTE ── */
+.lore-quote {
+  border-left: 3px solid var(--emp2);
+  padding: 12px 20px;
+  margin: 20px 0;
+  font-style: italic;
+  color: var(--dim);
+  font-size: 13px;
+  line-height: 1.85;
+  background: rgba(20,12,12,0.6);
+}
+.lore-quote cite { display: block; margin-top: 8px; font-size: 11px; color: #504840; font-style: normal; }
+
+/* ── SCHOOL DEEP (used for detailed breakdowns) ── */
+.school-deep {
+  border-left: 3px solid var(--emp);
+  background: var(--bg2);
+  padding: 20px;
+  margin-bottom: 12px;
+}
+
+/* ── WARNING BOX (used for classified/forbidden content) ── */
+.warn-box {
+  background: rgba(30,10,10,0.95);
+  border: 1px solid rgba(176,48,48,0.3);
+  border-left: 4px solid var(--emp);
+  padding: 14px 18px;
+  margin-bottom: 12px;
+}
+.warn-title { font-size: 12px; font-weight: 700; color: var(--emp3); letter-spacing: .1em; margin-bottom: 8px; font-family: var(--mono); }
+.warn-body { font-size: 12.5px; color: #705050; line-height: 1.8; }
+
+/* ── TIMELINE ── */
+.timeline { margin-bottom: 16px; }
+.tl-item {
+  display: grid;
+  grid-template-columns: 120px 1fr;
+  gap: 0 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.tl-year { font-family: var(--mono); font-size: 11px; color: var(--dim); padding-top: 2px; }
+.tl-title { font-weight: 600; font-size: 13px; color: #c8b090; margin-bottom: 4px; }
+.tl-desc { font-size: 12.5px; color: var(--text); line-height: 1.75; }
+
+/* highlight timeline */
+.tl-item.hi { background: rgba(176,48,48,0.05); border-left: 2px solid var(--emp); padding-left: 10px; }
+
+/* ── STAT BARS ── */
+.stat-row { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+.stat-label { font-family: var(--mono); font-size: 10px; color: var(--dim); width: 120px; flex-shrink: 0; }
+.stat-track { flex: 1; height: 4px; background: var(--bg4); border-radius: 2px; overflow: hidden; }
+.stat-bar {
+  height: 100%;
+  border-radius: 2px;
+  background: var(--emp);
+  transform-origin: left;
+  transition: transform .8s cubic-bezier(.4,0,.2,1);
+}
+.stat-grade { font-family: var(--mono); font-size: 13px; font-weight: 700; width: 32px; text-align: right; }
+
+/* ── NAV OVERVIEW CARDS ── */
+.nav-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.nav-card {
+  cursor: pointer;
+  padding: 12px 14px;
+  background: var(--bg2);
+  border-left: 3px solid var(--emp);
+  border-radius: 2px;
+  transition: background .15s;
+}
+.nav-card:hover { background: var(--bg3); }
+.nav-card-icon { font-size: 20px; margin-bottom: 4px; }
+.nav-card-name { font-size: 12px; font-weight: 600; margin-bottom: 2px; }
+.nav-card-sub { font-size: 11px; color: var(--dim); }
+
+/* ── BLACK MIST SPECIAL STYLING ── */
+.fog-box {
+  background: linear-gradient(135deg, rgba(20,30,28,0.95), rgba(8,12,10,0.98));
+  border: 1px solid rgba(48,72,64,0.5);
+  border-left: 4px solid var(--emp-fog);
+  padding: 16px 20px;
+  margin-bottom: 14px;
+  position: relative;
+  overflow: hidden;
+}
+.fog-box::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at top left, rgba(48,72,64,0.12), transparent 70%);
+  pointer-events: none;
+}
+.fog-title { font-size: 13px; font-weight: 700; color: #50a080; margin-bottom: 8px; letter-spacing: .05em; }
+.fog-body { font-size: 12.5px; color: #406858; line-height: 1.8; }
+
+/* ── GUNPOWDER / ALCHEMY SPECIAL ── */
+.alc-box {
+  background: linear-gradient(135deg, rgba(20,22,8,0.95), rgba(12,14,5,0.98));
+  border: 1px solid rgba(112,144,32,0.3);
+  border-left: 4px solid var(--emp-alc);
+  padding: 16px 20px;
+  margin-bottom: 14px;
+}
+.alc-title { font-size: 13px; font-weight: 700; color: #90b030; margin-bottom: 8px; }
+.alc-body { font-size: 12.5px; color: #607028; line-height: 1.8; }
+
+/* ── CAUSAL CHAIN ── */
+.chain {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin-bottom: 20px;
+}
+.chain-step {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 14px 0;
+  border-bottom: 1px dashed rgba(255,255,255,0.05);
+  position: relative;
+}
+.chain-num {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--bg3);
+  border: 1px solid var(--emp);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--emp3);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.chain-num.fog { border-color: var(--emp-fog); color: #50a080; }
+.chain-num.alc { border-color: var(--emp-alc); color: #90b030; }
+.chain-num.danger { border-color: #c03030; color: #d04040; background: rgba(40,10,10,0.9); }
+.chain-content-title { font-size: 13px; font-weight: 600; color: #c0b090; margin-bottom: 4px; }
+.chain-content-body { font-size: 12.5px; color: var(--dim); line-height: 1.75; }
+.chain-arrow {
+  text-align: center;
+  color: var(--emp2);
+  font-size: 16px;
+  padding: 2px 0;
+  font-family: var(--mono);
+}
+
+/* ── CLASSIFICATION BADGE ── */
+.class-badge {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: .15em;
+  padding: 2px 7px;
+  border: 1px solid;
+  border-radius: 2px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+.class-s { color: #e86040; border-color: #e86040; background: rgba(232,96,64,0.08); }
+.class-a { color: #9060d0; border-color: #9060d0; background: rgba(144,96,208,0.08); }
+.class-b { color: #6090d0; border-color: #6090d0; background: rgba(96,144,208,0.08); }
+.class-c { color: #c09040; border-color: #c09040; background: rgba(192,144,64,0.08); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-badge">VOLGRATH EMPIRE · IMPERIUM VOLGRATHEN · 王曆 421年</div>
+  <div class="header-title"><span>沃爾格拉斯帝國</span> · 帝國體制大典</div>
+  <div class="header-sub">軍事帝國 · 征服機器 · 黑霧起源 · 帝國機密檔案</div>
+</header>
+
+<div class="nav-wrap">
+  <div class="nav-tabs" id="nav">
+    <button class="tab-btn active" onclick="switchTab(0)" style="border-bottom-color:var(--emp);color:var(--emp3)">⚔ 帝國總覽</button>
+    <button class="tab-btn" onclick="switchTab(1)">🪖 戰爭部</button>
+    <button class="tab-btn" onclick="switchTab(2)">🕵 情報部</button>
+    <button class="tab-btn" onclick="switchTab(3)">🔵 魔法部</button>
+    <button class="tab-btn" onclick="switchTab(4)">💥 煉金火藥局</button>
+    <button class="tab-btn" onclick="switchTab(5)">📜 文官體系</button>
+    <button class="tab-btn" onclick="switchTab(6)">🔥 神裁院</button>
+    <button class="tab-btn" onclick="switchTab(7)">🗺 佔領地·財稅</button>
+    <button class="tab-btn" onclick="switchTab(8)">👑 帝國王室</button>
+    <button class="tab-btn" onclick="switchTab(9)">⛓ 貴族·奴隸</button>
+    <button class="tab-btn" onclick="switchTab(10)" style="color:#50a080">🌑 黑霧起源</button>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ══════════════════════════════════════════════
+     PANEL 0 · 帝國總覽
+══════════════════════════════════════════════ -->
+<div class="panel active" id="p0">
+  <div class="guild-hero" style="background:linear-gradient(135deg,rgba(176,48,48,0.15),rgba(122,24,24,0.08))">
+    <div class="guild-emblem">⚔</div>
+    <div class="guild-info">
+      <div class="guild-tag">VOLGRATH EMPIRE · IMPERIUM VOLGRATHEN · 軍事帝國</div>
+      <div class="guild-name">沃爾格拉斯帝國</div>
+      <div class="guild-motto">「打下去，打到贏。」——非官方國訓，但所有人都知道這才是真的那個。</div>
+      <div class="guild-meta">
+        <span class="meta-item">首都 <span>鐵血皇城·克洛姆</span></span>
+        <span class="meta-item">人口 <span>約580萬（含佔領區）</span></span>
+        <span class="meta-item">政體 <span>皇帝集權，元帥議會輔政</span></span>
+        <span class="meta-item">主神 <span>卡爾迪斯（戰爭）——信仰方式已嚴重扭曲</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box">
+    沃爾格拉斯帝國建立在費拉斯大陸東北方的寒冷高原上。土地貧瘠、農業薄弱、冬季漫長——「不搶就死」的生存壓力塑造了沃爾格人的民族性格：堅韌、驍勇、不在乎別人的死活。帝國用兩百年從邊陲小國擴張為大陸第一軍事強權，靠的不只是意志，還有一個秘密：<strong>東北高原地下埋藏著費拉斯大陸最豐富的硝石與硫磺礦脈</strong>，這讓帝國發展出了獨一無二的火藥技術體系，也埋下了一個正在覺醒的自然災難。
+  </div>
+
+  <!-- 國力評級 -->
+  <div class="sec"><span class="sec-label">RATINGS</span><span class="sec-title">帝國國力評級</span><div class="sec-line"></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;">
+    <div style="background:var(--bg2);padding:14px 18px;border-left:3px solid var(--emp-war)">
+      <div style="font-size:11px;color:var(--dim);letter-spacing:.08em;margin-bottom:6px;font-family:var(--mono)">MILITARY · 軍事武力</div>
+      <div style="font-size:22px;font-weight:700;color:#e86040;font-family:var(--mono)">S+</div>
+      <div style="font-size:12px;color:var(--dim);margin-top:4px">大陸第一。火藥武器讓帝國突破了傳統戰場上限</div>
+    </div>
+    <div style="background:var(--bg2);padding:14px 18px;border-left:3px solid var(--emp-spy)">
+      <div style="font-size:11px;color:var(--dim);letter-spacing:.08em;margin-bottom:6px;font-family:var(--mono)">INTELLIGENCE · 情報</div>
+      <div style="font-size:22px;font-weight:700;color:#9060d0;font-family:var(--mono)">A</div>
+      <div style="font-size:12px;color:var(--dim);margin-top:4px">黑旗滲透網絡，覆蓋所有主要勢力</div>
+    </div>
+    <div style="background:var(--bg2);padding:14px 18px;border-left:3px solid var(--emp-alc)">
+      <div style="font-size:11px;color:var(--dim);letter-spacing:.08em;margin-bottom:6px;font-family:var(--mono)">ALCHEMY · 火藥技術</div>
+      <div style="font-size:22px;font-weight:700;color:#90b030;font-family:var(--mono)">S</div>
+      <div style="font-size:12px;color:var(--dim);margin-top:4px">燧發槍、大砲、炸彈——費拉斯目前沒有對等技術</div>
+    </div>
+    <div style="background:var(--bg2);padding:14px 18px;border-left:3px solid var(--emp-mag)">
+      <div style="font-size:11px;color:var(--dim);letter-spacing:.08em;margin-bottom:6px;font-family:var(--mono)">ARCANE · 魔法水準</div>
+      <div style="font-size:22px;font-weight:700;color:#6090d0;font-family:var(--mono)">B+</div>
+      <div style="font-size:12px;color:var(--dim);margin-top:4px">特定領域超越費拉斯學會，尤其是人體強化</div>
+    </div>
+    <div style="background:var(--bg2);padding:14px 18px;border-left:3px solid var(--emp-civ)">
+      <div style="font-size:11px;color:var(--dim);letter-spacing:.08em;margin-bottom:6px;font-family:var(--mono)">ECONOMY · 財政</div>
+      <div style="font-size:22px;font-weight:700;color:#c09040;font-family:var(--mono)">C+</div>
+      <div style="font-size:12px;color:var(--dim);margin-top:4px">依賴佔領地輸血，停止擴張即財政崩潰</div>
+    </div>
+    <div style="background:var(--bg2);padding:14px 18px;border-left:3px solid var(--emp-fog)">
+      <div style="font-size:11px;color:var(--dim);letter-spacing:.08em;margin-bottom:6px;font-family:var(--mono)">HIDDEN THREAT · 黑霧威脅</div>
+      <div style="font-size:22px;font-weight:700;color:#50a080;font-family:var(--mono)">???</div>
+      <div style="font-size:12px;color:var(--dim);margin-top:4px">帝國開採所導致的蓋亞反應——正在擴大</div>
+    </div>
+  </div>
+
+  <!-- 三條權力軸線 -->
+  <div class="sec"><span class="sec-label">STRUCTURE</span><span class="sec-title">帝國三條權力軸線</span><div class="sec-line"></div></div>
+  <table class="rel-table">
+    <tr><th>軸線</th><th>代表機構</th><th>實際力量</th><th>對皇帝的威脅</th><th>相互制衡</th></tr>
+    <tr><td><strong style="color:var(--emp-war)">武官軸</strong></td><td>帝國元帥 + 戰爭部</td><td>軍隊、戰爭決策</td><td>政變的實際執行者</td><td>被文官軸的財政控制</td></tr>
+    <tr><td><strong style="color:var(--emp-civ)">文官軸</strong></td><td>宰相 + 六部</td><td>行政、財政、法律</td><td>可以讓帝國從內部停擺</td><td>被武官軸的武力壓制</td></tr>
+    <tr><td><strong style="color:var(--emp-spy)">暗線軸</strong></td><td>黑旗情報局</td><td>情報、暗殺、秘密</td><td>知道每個人的把柄</td><td>被皇帝直接掌控，但局長也有把柄</td></tr>
+  </table>
+  <div class="info-box" style="border-left-color:var(--emp-alc)">
+    <strong style="color:#90b030">第四軸：煉金火藥局</strong>——名義上歸屬戰爭部，實際上直屬皇帝。火藥技術是帝國最高機密，皇帝不會讓任何軍事派系單獨掌控它。煉金火藥局的局長是帝國六個知道完整火藥配方的人之一，其餘五個分別是：皇帝本人、宰相、帝國元帥、黑旗局長、以及一個身份未公開的人。
+  </div>
+
+  <!-- 帝國根本矛盾 -->
+  <div class="sec"><span class="sec-label">CONTRADICTION</span><span class="sec-title">帝國的四個根本矛盾</span><div class="sec-line"></div></div>
+  <div class="culture-grid">
+    <div class="culture-card" style="border-top-color:var(--emp)">
+      <div class="cc-term" style="color:var(--emp3)">停不下來的擴張機器</div>
+      <div class="cc-desc">財政結構建立在持續擴張上——每佔領新土地就有新稅收和奴隸。一旦停止，帝國本土無法自給，五到十年內財政崩潰。帝國必須一直打，不是因為皇帝貪婪，而是因為停止就是在打帝國本身。</div>
+    </div>
+    <div class="culture-card" style="border-top-color:var(--emp)">
+      <div class="cc-term" style="color:var(--emp3)">神的名義，神最痛恨的事</div>
+      <div class="cc-desc">沃爾格人信仰卡爾迪斯（「對等勇者之戰」），卻用神名義進行奴役、種族清洗、平民屠殺——正是卡爾迪斯教義最痛恨的事。神裁院花百年改造教義，但邏輯漏洞讓每個讀過原典的人都看穿了。</div>
+    </div>
+    <div class="culture-card" style="border-top-color:var(--emp-alc)">
+      <div class="cc-term" style="color:#90b030">火藥的兩面刃</div>
+      <div class="cc-desc">硝石硫磺開採讓帝國有了最強的戰場技術，但大規模開採嚴重汙染了費拉斯大陸中東部的自然環境——地脈受損、水源毒化、土壤酸化。這正是蓋亞女神開始產生免疫反應的起點，而帝國的地質學家把這些跡象記錄為「礦區副效應」，沒有告訴任何人這意味著什麼。</div>
+    </div>
+    <div class="culture-card" style="border-top-color:var(--emp-fog)">
+      <div class="cc-term" style="color:#50a080">正在擴大的黑霧</div>
+      <div class="cc-desc">蓋亞的自體免疫反應——黑霧——最初只出現在帝國東北礦區周邊，現在正在向費拉斯大陸中部擴散。帝國高層知道黑霧與礦區的關聯，沒有公開承認，也沒有停止開採。克里姆叛逃事件後，他們知道情況比他們以為的更嚴重。</div>
+    </div>
+  </div>
+
+  <!-- 快速導覽 -->
+  <div class="sec"><span class="sec-label">NAVIGATE</span><span class="sec-title">帝國各部門</span><div class="sec-line"></div></div>
+  <div class="nav-cards">
+    <div class="nav-card" onclick="switchTab(1)" style="border-left-color:var(--emp-war)">
+      <div class="nav-card-icon">🪖</div>
+      <div class="nav-card-name" style="color:#e86040">戰爭部</div>
+      <div class="nav-card-sub">帝國元帥 · 軍事體系 · 死騎突擊隊</div>
+    </div>
+    <div class="nav-card" onclick="switchTab(2)" style="border-left-color:var(--emp-spy)">
+      <div class="nav-card-icon">🕵</div>
+      <div class="nav-card-name" style="color:#9060d0">情報部（黑旗局）</div>
+      <div class="nav-card-sub">滲透 · 暗殺 · 心理戰</div>
+    </div>
+    <div class="nav-card" onclick="switchTab(3)" style="border-left-color:var(--emp-mag)">
+      <div class="nav-card-icon">🔵</div>
+      <div class="nav-card-name" style="color:#6090d0">帝國魔法部</div>
+      <div class="nav-card-sub">奧術研究院 · 人體強化 · 克里姆</div>
+    </div>
+    <div class="nav-card" onclick="switchTab(4)" style="border-left-color:var(--emp-alc)">
+      <div class="nav-card-icon">💥</div>
+      <div class="nav-card-name" style="color:#90b030">煉金火藥局</div>
+      <div class="nav-card-sub">燧發槍 · 大砲 · 炸彈 · 帝國最高機密</div>
+    </div>
+    <div class="nav-card" onclick="switchTab(5)" style="border-left-color:var(--emp-civ)">
+      <div class="nav-card-icon">📜</div>
+      <div class="nav-card-name" style="color:#c09040">宰相文官體系</div>
+      <div class="nav-card-sub">六部 · 宰相 · 行政機器</div>
+    </div>
+    <div class="nav-card" onclick="switchTab(6)" style="border-left-color:var(--emp-rel)">
+      <div class="nav-card-icon">🔥</div>
+      <div class="nav-card-name" style="color:#d06030">神裁院</div>
+      <div class="nav-card-sub">扭曲的卡爾迪斯信仰</div>
+    </div>
+    <div class="nav-card" onclick="switchTab(7)" style="border-left-color:var(--emp-occ)">
+      <div class="nav-card-icon">🗺</div>
+      <div class="nav-card-name" style="color:#608060">佔領地管理局 · 財稅部</div>
+      <div class="nav-card-sub">消化征服 · 五級分類 · 戰爭燃料</div>
+    </div>
+    <div class="nav-card" onclick="switchTab(8)" style="border-left-color:var(--emp-roy)">
+      <div class="nav-card-icon">👑</div>
+      <div class="nav-card-name" style="color:#c04060">帝國王室</div>
+      <div class="nav-card-sub">皇帝 · 繼承危機 · 宮廷暗流</div>
+    </div>
+    <div class="nav-card" onclick="switchTab(9)" style="border-left-color:var(--emp-sla)">
+      <div class="nav-card-icon">⛓</div>
+      <div class="nav-card-name" style="color:#908060">帝國貴族 · 奴隸商人</div>
+      <div class="nav-card-sub">三派貴族 · 奴隸登記局</div>
+    </div>
+    <div class="nav-card" onclick="switchTab(10)" style="border-left-color:var(--emp-fog)">
+      <div class="nav-card-icon">🌑</div>
+      <div class="nav-card-name" style="color:#50a080">黑霧起源 · 因果鏈</div>
+      <div class="nav-card-sub">帝國開採 → 蓋亞反應 → 次元龍</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 1 · 戰爭部
+══════════════════════════════════════════════ -->
+<div class="panel" id="p1">
+  <div class="guild-hero" style="background:linear-gradient(135deg,rgba(200,64,32,0.12),rgba(120,24,8,0.06))">
+    <div class="guild-emblem" style="color:var(--emp-war)">🪖</div>
+    <div class="guild-info">
+      <div class="guild-tag" style="color:var(--emp-war)">MINISTRY OF WAR · MARSHAL COMMAND</div>
+      <div class="guild-name" style="color:var(--emp-war)">戰爭部 · 帝國元帥武官體系</div>
+      <div class="guild-motto">「戰場上贏的人，才有資格談其他事。」</div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="sec-label" style="color:var(--emp-war)">RANKS</span><span class="sec-title">帝國武官層級</span><div class="sec-line"></div></div>
+  <table class="rel-table">
+    <tr><th>職銜</th><th>英文</th><th>人數</th><th>職責</th><th>晉升條件</th></tr>
+    <tr><td>普通士兵</td><td>Legionnaire</td><td>~12萬</td><td>前線作戰</td><td>強制徵召，服役義務制</td></tr>
+    <tr><td>百人隊長</td><td>Centurion</td><td>~1200</td><td>基層指揮</td><td>戰場晉升，殺敵記錄</td></tr>
+    <tr><td>千夫長</td><td>Tribune</td><td>~120</td><td>千人旅指揮</td><td>百人隊長戰功累積 + 戰爭部審核</td></tr>
+    <tr><td>將軍</td><td>Legate</td><td>~18</td><td>軍團指揮（~六千人）</td><td>千夫長 + 戰爭部提名 + 皇帝批准</td></tr>
+    <tr><td>大將軍</td><td>High Legate</td><td>5</td><td>戰區總指揮</td><td>元帥議會投票</td></tr>
+    <tr><td><strong>帝國元帥</strong></td><td>Grand Marshal</td><td>1</td><td>全帝國軍事最高指揮</td><td>皇帝直接任命，唯一可駁回皇帝戰略決策的職位</td></tr>
+  </table>
+
+  <div class="sec"><span class="sec-label" style="color:var(--emp-war)">MINISTRY</span><span class="sec-title">戰爭部內部組織</span><div class="sec-line"></div></div>
+  <div class="faction-grid">
+    <div class="faction-card" style="border-top-color:var(--emp-war)">
+      <div class="fc-name" style="color:var(--emp3)">⚙ 後勤局</div>
+      <div class="fc-stance">LOGISTICS BUREAU · 戰爭部最大也最沉默的部門</div>
+      <div class="fc-desc">管理前線糧食、武器、藥品、替換兵員輸送。帝國戰爭機器能持續運作靠的不是英勇，而是後勤局精確計算。火藥武器的彈藥運輸是後勤局近年最大的新職能——炸彈怕潮，砲彈怕顛，這讓帝國的補給線比傳統軍隊複雜得多。</div>
+      <div class="fc-key">「糧草比劍更重要。彈藥比糧草更重要。這是笨人不理解的順序。」</div>
+    </div>
+    <div class="faction-card" style="border-top-color:var(--emp-war)">
+      <div class="fc-name" style="color:var(--emp3)">🗡 精銳培育司</div>
+      <div class="fc-stance">ELITE TRAINING · 死騎、鐵甲軍、砲兵</div>
+      <div class="fc-desc">管理帝國精銳的培訓。死騎突擊隊（五千重裝騎兵，入伍簽「不歸誓約」）；鐵甲軍團（帝國本土精銳步兵）；<strong>帝國砲兵團</strong>（最新加入，由煉金火藥局聯合培訓，操作大砲的專業兵種，目前只有三個旅，全在費拉斯方向）。</div>
+      <div class="fc-key">砲兵團的訓練教材是帝國最高機密之一，和煉金火藥局的配方同級。</div>
+    </div>
+    <div class="faction-card" style="border-top-color:var(--emp-war)">
+      <div class="fc-name" style="color:var(--emp3)">📐 戰略規劃院</div>
+      <div class="fc-stance">WAR PLANNING · 帝國的大腦</div>
+      <div class="fc-desc">二十名資深軍官，只研究「下一個打誰、怎麼打」。文件屬於帝國最高機密，連元帥也不能帶走原件。費拉斯方向的代號：「磨石行動」——以火藥武器的射程優勢逐步壓縮費拉斯防線，不追求速勝，讓對手在持續炮擊中消耗意志。</div>
+      <div class="fc-key">帝國目前最大的戰略擔憂：黑霧的擴散方向和費拉斯推進方向有部分重疊，這讓磨石行動的時間表出現變數。</div>
+    </div>
+    <div class="faction-card" style="border-top-color:var(--emp-war)">
+      <div class="fc-name" style="color:var(--emp3)">⛓ 戰俘管理局</div>
+      <div class="fc-stance">POW BUREAU · 奴隸供給鏈的起點</div>
+      <div class="fc-desc">將戰俘分類：有戰鬥能力者評估是否可轉化（極少數強者以效忠換自由）；一般戰俘轉交奴隸登記局；貴族戰俘進行贖金談判。近年新增職能：識別「有火藥知識」的費拉斯工匠——這些人被單獨關押，不作為奴隸處置，等待煉金火藥局的情報評估。</div>
+      <div class="fc-key">帝國非常警惕火藥知識被費拉斯取得，費拉斯工匠如果表現出對火藥有了解，會被列為優先監控對象。</div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="sec-label" style="color:var(--emp-war)">MARSHAL</span><span class="sec-title">現任帝國元帥 · 卡斯圖魯斯</span><div class="sec-line"></div></div>
+  <div class="person-grid">
+    <div class="person-card" style="border-top-color:var(--emp-war)">
+      <div class="pc-header"><span class="pc-name">卡斯圖魯斯</span><span class="pc-rank" style="color:var(--emp-war)">帝國元帥 · 費拉斯方向總指揮</span></div>
+      <div class="pc-role">KASTURRUS · 從普通士兵打到元帥，三十年</div>
+      <div class="pc-desc">五十幾歲，帝國史上少數純靠戰功晉升到頂點的人，在軍中威望極高，讓貴族武官系統充滿敵意。戰術風格「鐵鍋戰術」：慢速包圍讓對手在內耗盡，不追求速勝，追求讓對手沒有退路——和費拉斯方向的磨石行動高度契合。<br><br>對火藥武器的態度是少數保留意見的帝國高層之一：他認為大砲解決了某些問題，但讓士兵們開始覺得「不需要真的會打仗」，這讓他對煉金火藥局的影響力感到不安。對黑旗局長薇拉的態度是公開不信任。</div>
+      <div class="pc-note">「元帥是皇帝最有用的工具，也是皇帝最害怕的工具。卡斯圖魯斯很清楚這兩件事同時是真的。」</div>
+    </div>
+  </div>
+
+  <div class="dark-grid" style="margin-top:16px;">
+    <div class="dark-item" style="border-left-color:var(--emp-war)">
+      <div class="dark-title">⚠ 死騎「不歸誓約」的實際執行</div>
+      <div class="dark-desc">理論上自願簽署，實際上被選中的士兵如拒絕，會以「懦弱罪除役」——在帝國軍隊中，除役污名幾乎等同社會性死亡。所以「自願率」是一百巴仙，沒有任何人相信這是真的自願。</div>
+    </div>
+    <div class="dark-item" style="border-left-color:var(--emp-war)">
+      <div class="dark-title">⚠ 元帥與皇帝的真實界線</div>
+      <div class="dark-desc">元帥的否決權在兩百年裡只被行使過三次，每次都差點廢職。卡斯圖魯斯行使過一次：擋下了「全面包圍費拉斯王都」計劃，理由是後勤撐不住。皇帝接受了，但事後黑旗局增加了監視元帥的預算。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 2 · 情報部
+══════════════════════════════════════════════ -->
+<div class="panel" id="p2">
+  <div class="guild-hero" style="background:linear-gradient(135deg,rgba(72,48,96,0.15),rgba(30,18,50,0.08))">
+    <div class="guild-emblem" style="color:var(--emp-spy)">🕵</div>
+    <div class="guild-info">
+      <div class="guild-tag" style="color:#9060d0">BLACK FLAG BUREAU · 黑旗情報局 · 官方否認其存在</div>
+      <div class="guild-name" style="color:#9060d0">黑旗情報局</div>
+      <div class="guild-motto">「你不應該知道我們存在。你知道，是因為我們允許你知道。」</div>
+      <div class="guild-meta">
+        <span class="meta-item">直屬 <span>皇帝直接指揮，繞過元帥議會</span></span>
+        <span class="meta-item">預算 <span>藏在戰爭部「雜項補充」科目</span></span>
+        <span class="meta-item">與影齒公會 <span>有「商業往來」，雙方均否認</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="sec-label" style="color:var(--emp-spy)">STRUCTURE</span><span class="sec-title">四大部門</span><div class="sec-line"></div></div>
+  <div class="faction-grid">
+    <div class="faction-card" style="border-top-color:var(--emp-spy)">
+      <div class="fc-name" style="color:#9060d0">👁 監視網</div>
+      <div class="fc-stance">SURVEILLANCE · 沉眠情報員遍布費拉斯</div>
+      <div class="fc-desc">各城市、道路、邊境關卡的長期臥底，只觀察記錄每週傳信。身份包括：酒館老闆、教會低階神職、冒險者、市場攤販。覆蓋費拉斯六成人口中心，但質量參差不齊。</div>
+      <div class="fc-key">克萊恩城目前有至少三名情報員，身份待確認。</div>
+    </div>
+    <div class="faction-card" style="border-top-color:var(--emp-spy)">
+      <div class="fc-name" style="color:#9060d0">🗡 清除組</div>
+      <div class="fc-stance">ELIMINATION · 只有兩種結果</div>
+      <div class="fc-desc">負責「需要消失的人」，任務啟動只有目標死亡或清除組死亡。費拉斯反抗軍有記錄的領袖十一人，七人死於「不明原因」。克里姆·沃爾格是前清除組成員，叛逃三年後仍存活——這個異常數據至今未解。</div>
+      <div class="fc-key">克里姆存活的真實原因可能是薇拉·翁布沒有認真想殺他。</div>
+    </div>
+    <div class="faction-card" style="border-top-color:var(--emp-spy)">
+      <div class="fc-name" style="color:#9060d0">🎭 滲透司</div>
+      <div class="fc-stance">INFILTRATION · 長期臥底，以年計算</div>
+      <div class="fc-desc">在目標組織建立長期身份，從內部影響決策。費拉斯冒險者公會某個派系長期選擇合作路線，可能與此有關。最長的活躍臥底已潛伏十一年。</div>
+      <div class="fc-key">與影齒盜賊公會有「互利協議」，兩方都不公開承認。</div>
+    </div>
+    <div class="faction-card" style="border-top-color:var(--emp-spy)">
+      <div class="fc-name" style="color:#9060d0">📮 心理戰局</div>
+      <div class="fc-stance">PSYOPS · 最近十年快速成長</div>
+      <div class="fc-desc">散播謠言、製造內部矛盾。費拉斯流傳的「騎士團高層貪腐」謠言、「大主教被暗中操控」傳說，部分是真的，部分是作品。最新項目：讓費拉斯自由民相信「帝國統治比現在的貴族更公平」——這個說法在難民中有驚人的接受度，因為帝國本土稅率確實比費拉斯某些貴族領地低。</div>
+      <div class="fc-key">帝國本土低稅率，是用被佔領地居民的高稅率換來的。</div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="sec-label" style="color:var(--emp-spy)">DIRECTOR</span><span class="sec-title">黑旗局局長 · 薇拉·翁布</span><div class="sec-line"></div></div>
+  <div class="person-grid">
+    <div class="person-card" style="border-top-color:var(--emp-spy)">
+      <div class="pc-header"><span class="pc-name">薇拉·翁布</span><span class="pc-rank" style="color:#9060d0">黑旗局局長</span></div>
+      <div class="pc-role">VELA UMBRE · 帝國最危險的人，沒有「之一」</div>
+      <div class="pc-desc">年齡不明（外貌看起來三十到五十之間皆有可能）。出身不明。代號「薇拉」，全名是費拉斯情報人員反向追蹤出來的。她是皇帝直接任命的，連宰相都不知道任命的時間地點。<br><br>元帥是帝國少數公開不信任她的人。她的回應是繼續做工作，沒有多說一個字。黑旗局知道克里姆叛逃事件與黑霧研究的關聯——這是帝國最高機密之一，薇拉是六個知情者之一。</div>
+      <div class="pc-note">「她知道你知道的所有事，以及你不知道的那些。如果你在想她對你有什麼把柄，這個問題本身就已經說明了她有多危險。」</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 3 · 帝國魔法部
+══════════════════════════════════════════════ -->
+<div class="panel" id="p3">
+  <div class="guild-hero" style="background:linear-gradient(135deg,rgba(48,80,144,0.15),rgba(20,40,80,0.08))">
+    <div class="guild-emblem" style="color:var(--emp-mag)">🔵</div>
+    <div class="guild-info">
+      <div class="guild-tag" style="color:#6090d0">IMPERIAL ARCANE INSTITUTE · 帝國奧術研究院</div>
+      <div class="guild-name" style="color:#6090d0">帝國魔法部 · 奧術研究院</div>
+      <div class="guild-motto">「研究的自由度，由皇帝的容忍度決定。」</div>
+      <div class="guild-meta">
+        <span class="meta-item">前身 <span>王曆290年從費拉斯學會出走的理論派魔法師</span></span>
+        <span class="meta-item">最大優勢 <span>實驗倫理限制遠少於費拉斯</span></span>
+        <span class="meta-item">軍事分支 <span>戰場魔法師團，直屬戰爭部</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="sec-label" style="color:var(--emp-mag)">RESEARCH GAP</span><span class="sec-title">與費拉斯學會的技術差距</span><div class="sec-line"></div></div>
+  <table class="rel-table">
+    <tr><th>研究領域</th><th>帝國研究院</th><th>費拉斯學會</th><th>現況</th></tr>
+    <tr><td>標準戰鬥術式</td><td>B+</td><td>A-</td><td>費拉斯仍領先，差距縮小</td></tr>
+    <tr><td><strong>人體魔力強化</strong></td><td><strong style="color:var(--emp3)">A</strong></td><td>C+</td><td><strong style="color:var(--emp3)">帝國明顯超前</strong>——費拉斯不敢做的實驗帝國做了</td></tr>
+    <tr><td><strong>術式無詠唱化</strong></td><td><strong style="color:var(--emp3)">B+</strong></td><td>C</td><td><strong style="color:var(--emp3)">帝國超前</strong>——戰場實用性關鍵技術</td></tr>
+    <tr><td><strong>黑霧現象研究</strong></td><td><strong style="color:#50a080">進行中（克里姆事件後暫停）</strong></td><td>無</td><td>帝國研究院是目前唯一有黑霧系統性數據的機構</td></tr>
+    <tr><td>附魔工藝</td><td>C+</td><td>A</td><td>費拉斯仍明顯優勢</td></tr>
+    <tr><td>火藥與魔法結合</td><td>研究中（與煉金火藥局合作）</td><td>未知</td><td>帝國最新且最機密的研究方向</td></tr>
+  </table>
+
+  <div class="sec"><span class="sec-label" style="color:var(--emp-mag)">EXPERIMENT</span><span class="sec-title">人體魔力強化——三代實驗記錄</span><div class="sec-line"></div></div>
+  <div class="school-deep" style="border-left-color:var(--emp-mag)">
+    <div class="culture-grid" style="margin-top:0">
+      <div class="culture-card" style="border-top-color:var(--emp-mag)">
+        <div class="cc-term" style="color:#6090d0">第一代：魔力導管植入（失敗）</div>
+        <div class="cc-desc">嘗試在人體內植入魔力導管。成功率約12%，失敗案例包括：魔力暴走（四十八小時自毀）、器官衰竭、意識喪失。四十三名受試者後中止。</div>
+      </div>
+      <div class="culture-card" style="border-top-color:var(--emp-mag)">
+        <div class="cc-term" style="color:#6090d0">第二代：魔力親和性改造（部分成功）</div>
+        <div class="cc-desc">長期魔力浸泡改變人體對魔力的親和性。成功率35%，代價是壽命縮短三到八年，以及長期情緒不穩。克里姆是35%成功案例之一。</div>
+      </div>
+      <div class="culture-card" style="border-top-color:var(--emp-mag)">
+        <div class="cc-term" style="color:#6090d0">第三代：魔力印記系統（當前）</div>
+        <div class="cc-desc">士兵身上刻入符文印記，提升三個月內的魔力輸出。成功率70%，但衰退後15%出現永久性神經損傷。帝國評估：代價可以接受。</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="sec-label" style="color:var(--emp-mag)">PERSON</span><span class="sec-title">克里姆·沃爾格——帝國最高通緝魔法師</span><div class="sec-line"></div></div>
+  <div class="person-grid">
+    <div class="person-card" style="border-top-color:var(--emp-mag)">
+      <div class="pc-header"><span class="pc-name">克里姆·沃爾格</span><span class="pc-rank" style="color:#6090d0">前首席術士 · 叛逃者</span></div>
+      <div class="pc-role">KRIM VOLGR · 黑霧研究的第一個發現者，次元龍事件的直接責任人</div>
+      <div class="pc-desc">三十幾歲，風魔法與無詠唱術式雙精。他是第二代魔力親和性改造的受試者——帝國強制徵召他參與實驗，他清楚自己的壽命倒計時。這是他後來主動研究黑霧的動機之一：他想找到一個比自然死亡更快解決問題的方法，或者找到一個能抵消魔力改造副作用的力量。<br><br>他在研究院期間注意到帝國東北礦區的地質報告裡有系統性異常——被標記為「礦區副效應」的現象，在他看來分明是某種有目的性的能量場自我修復反應，而且它正在緩慢擴散。他把研究結果帶給研究院院長，院長命令他繼續研究，並且「找到利用這個能量場的方法」。<br><br>接下來發生的事，詳見黑霧起源面板。</div>
+      <div class="pc-note">他帶走的研究資料是帝國目前對他發出最高通緝令的真正原因——不是叛逃，而是那份資料如果落入費拉斯或德魯伊圈手中，會讓所有人知道黑霧和帝國的關係。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 4 · 煉金火藥局
+══════════════════════════════════════════════ -->
+<div class="panel" id="p4">
+  <div class="guild-hero" style="background:linear-gradient(135deg,rgba(112,144,32,0.12),rgba(60,80,10,0.08))">
+    <div class="guild-emblem" style="color:var(--emp-alc)">💥</div>
+    <div class="guild-info">
+      <div class="guild-tag" style="color:#90b030">IMPERIAL ALCHEMICAL ORDNANCE BUREAU · 煉金火藥局 · 帝國最高機密</div>
+      <div class="guild-name" style="color:#90b030">煉金火藥局</div>
+      <div class="guild-motto">「一磅硝石，抵得過十個騎士。這不是比喻。」</div>
+      <div class="guild-meta">
+        <span class="meta-item">直屬 <span>名義歸戰爭部，實際直屬皇帝</span></span>
+        <span class="meta-item">原料 <span>帝國東北高原硝石硫磺礦脈</span></span>
+        <span class="meta-item">機密等級 <span>最高——知道完整配方的人只有六人</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box" style="border-left-color:var(--emp-alc)">
+    帝國東北高原地下埋藏著費拉斯大陸最豐富的<strong>硝石（硝酸鉀）與硫磺礦脈</strong>——這是帝國最大的地質優勢，也是他們能在土地貧瘠、農業薄弱的前提下維持大陸第一軍事強權地位的根本原因。兩百年前帝國煉金師偶然發現這兩種礦物加炭的混合物在點火時有驚人的爆發力，煉金火藥局由此誕生。現在它生產帝國最決定性的戰場優勢：燧發槍、大砲、炸彈。
+  </div>
+
+  <!-- 三大火藥武器 -->
+  <div class="sec"><span class="sec-label" style="color:var(--emp-alc)">WEAPONS</span><span class="sec-title">三大火藥武器系統</span><div class="sec-line"></div></div>
+  <div class="school-deep" style="border-left-color:var(--emp-alc)">
+    <table class="rel-table">
+      <tr><th>武器</th><th>技術特點</th><th>戰場應用</th><th>對傳統戰術的衝擊</th><th>已知弱點</th></tr>
+      <tr>
+        <td><strong style="color:#90b030">燧發槍</strong><br>Flintlock Musket</td>
+        <td>燧石擊發，裝填約30秒，有效射程60-80米，精度有限</td>
+        <td>步兵線列戰術，三排輪射可維持持續火力；對騎兵有顯著威懾</td>
+        <td>穿甲能力超越弓箭，不需要多年訓練——三週可以訓練出能用的燧發槍兵，三年才能訓練出合格弓箭手</td>
+        <td>潮濕天氣影響發火率；裝填期間完全無法近戰防衛；煙霧影響視線和指揮</td>
+      </tr>
+      <tr>
+        <td><strong style="color:#90b030">鑄鐵大砲</strong><br>Field Cannon</td>
+        <td>黑火藥驅動，炮彈重8-12磅，有效射程600-900米，破壞力驚人</td>
+        <td>摧毀城牆、分散密集步兵、遠距消耗防線士氣；磨石行動的核心武器</td>
+        <td>傳統城防和密集陣型對炮擊毫無應對——一顆實心彈打進步兵方陣可以連續帶走一整排人</td>
+        <td>移動緩慢，機動性差；需要大量訓練有素的炮兵操作；山地地形完全失效</td>
+      </tr>
+      <tr>
+        <td><strong style="color:#90b030">鐵殼炸彈</strong><br>Iron Bomb</td>
+        <td>空心鐵球填充火藥，引信點燃後延遲爆炸，爆炸半徑約5-8米</td>
+        <td>巷戰、攻城、清除密集防守陣地；也用於恐嚇性心理戰（在城門外引爆）</td>
+        <td>讓傳統盾牌陣型無效——炸彈不需要直線命中，落到陣型中間就可以造成大量傷亡</td>
+        <td>製造複雜且危險；引信長度需要精確控制，早爆晚爆均致命；帝國境外無法補充</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- 火藥生產流程 -->
+  <div class="sec"><span class="sec-label" style="color:var(--emp-alc)">PRODUCTION</span><span class="sec-title">火藥生產流程與環境代價</span><div class="sec-line"></div></div>
+  <div class="chain">
+    <div class="chain-step">
+      <div class="chain-num alc">1</div>
+      <div>
+        <div class="chain-content-title">硝石 + 硫磺礦脈開採（東北高原）</div>
+        <div class="chain-content-body">帝國東北高原有費拉斯大陸最豐富的硝石硫磺礦脈，開採規模龐大。礦區主要依靠<strong>奴隸勞動</strong>，因為工作環境的硫磺粉塵和硝石粉塵對健康有嚴重損害，自由民不願長期從事。這是帝國奴隸需求的重要來源之一——礦區每年「消耗」的奴隸數量相當穩定，戰俘管理局把這個數字列為「正常補充量」。</div>
+      </div>
+    </div>
+    <div class="chain-step">
+      <div class="chain-num alc">2</div>
+      <div>
+        <div class="chain-content-title">提煉精製（皇城·克洛姆，煉金火藥局本部）</div>
+        <div class="chain-content-body">原礦運往皇城精製。這個環節是帝國最嚴密保護的工業設施——煉金火藥局本部在皇城西區，獨立城牆，獨立守衛，非局員不得入內。提煉過程產生大量酸性廢水，直接排入東北部的河流系統。帝國有提煉廢水的簡單處理方法，但全面處理會讓產量下降三成，所以只做最低限度的處理。</div>
+      </div>
+    </div>
+    <div class="chain-step">
+      <div class="chain-num alc">3</div>
+      <div>
+        <div class="chain-content-title">混合·配製（嚴格配方保密）</div>
+        <div class="chain-content-body">硝石75% + 木炭15% + 硫磺10%，是標準黑火藥配比（帝國煉金師在一百年的實驗中摸索出的最優比例）。這個配比是帝國最高機密——知道完整配方的只有六人：皇帝、宰相、帝國元帥、黑旗局長、煉金火藥局局長，以及一個「第六個人」（官方未公開，部分宮廷人士認為是不存在的安全設計，部分人認為是某個特定存在的人）。</div>
+      </div>
+    </div>
+    <div class="chain-step">
+      <div class="chain-num alc">4</div>
+      <div>
+        <div class="chain-content-title">武器製造與分發</div>
+        <div class="chain-content-body">成品火藥分三個管道：燧發槍彈藥（批量生產，前線常備）、炮藥（裝運計劃嚴格，炮彈另計）、炸彈（單獨生產，需局長親簽發放令）。任何不在記錄內的火藥流出，是帝國最高叛國罪。費拉斯目前沒有任何組織掌握火藥製造技術——煉金火藥局有記錄追蹤每一桶原料的去向。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 環境代價 -->
+  <div class="sec"><span class="sec-label" style="color:var(--emp-alc)">COST</span><span class="sec-title">開採的環境代價——帝國不公開的地質報告</span><div class="sec-line"></div></div>
+  <div class="alc-box">
+    <div class="alc-title">礦區副效應報告（帝國內部，最高機密）</div>
+    <div class="alc-body">
+      帝國地質勘測隊在近四十年的礦區報告中，系統性記錄了以下現象，全部被標記為「正常礦區副效應」，沒有任何一份報告向公眾開放：<br><br>
+      ▸ 礦區周圍十里以內的動植物多樣性下降60-80%，出現的速度遠超正常地質干擾的預期<br>
+      ▸ 地下水系統出現硫磺酸化，擴散範圍逐年增大，超出礦區本身範圍三到五倍<br>
+      ▸ 礦區周圍出現「不正常靜默地帶」——動物和魔物主動迴避某些區域，迴避的範圍不斷擴大<br>
+      ▸ 夜晚可見極低密度的黑色煙霧在地表翻滾，礦工稱之為「地底呼吸」，十年前只在礦坑最深處出現，現在已蔓延至地表<br><br>
+      帝國地質學家的報告措辭是：「可能的長期環境影響，建議後續監測。」他們沒有說「蓋亞」，因為他們不知道什麼是蓋亞。德魯伊圈知道，但德魯伊圈不知道帝國的報告。
+    </div>
+  </div>
+
+  <!-- 煉金火藥局組織 -->
+  <div class="sec"><span class="sec-label" style="color:var(--emp-alc)">BUREAU</span><span class="sec-title">煉金火藥局內部組織</span><div class="sec-line"></div></div>
+  <div class="faction-grid">
+    <div class="faction-card" style="border-top-color:var(--emp-alc)">
+      <div class="fc-name" style="color:#90b030">🧪 配方研究司</div>
+      <div class="fc-stance">FORMULA RESEARCH · 局內最高機密部門</div>
+      <div class="fc-desc">負責火藥配方的改良、穩定性測試、新應用研發。他們目前的主要研究方向是「魔法增效火藥」——在標準火藥基礎上加入魔力導體礦物，使爆炸時同步釋放魔法衝擊波。這個方向與帝國魔法部有合作，克里姆在叛逃前也參與過相關研究。</div>
+      <div class="fc-key">配方研究司的所有研究員簽有「沉默契約」——離開局後終身不得談論工作內容，違反者按叛國罪處置。</div>
+    </div>
+    <div class="faction-card" style="border-top-color:var(--emp-alc)">
+      <div class="fc-name" style="color:#90b030">🏭 生產管理司</div>
+      <div class="fc-stance">PRODUCTION · 帝國工業心臟</div>
+      <div class="fc-desc">管理帝國全境火藥的生產和庫存。皇城本部負責高品質火藥（砲藥和炸彈）；邊境設施負責基礎火藥（燧發槍彈藥）。生產管理司同時管理礦區奴隸的供應需求，與戰俘管理局每季度對一次帳。</div>
+      <div class="fc-key">生產管理司的帳本是帝國「奴隸消耗率」記錄最完整的文件，但這份帳本的分類標題是「原料成本」。</div>
+    </div>
+    <div class="faction-card" style="border-top-color:var(--emp-alc)">
+      <div class="fc-name" style="color:#90b030">🔒 安全保密司</div>
+      <div class="fc-stance">SECURITY · 防止技術外流</div>
+      <div class="fc-desc">確保火藥技術不外流的專職部門。他們監控所有曾在局內工作的人員，追蹤所有「可能接觸過火藥相關知識」的人——包括費拉斯的工匠、礦工、煉金師。任何費拉斯人如果展現出對火藥有了解，安全保密司的名單上就會出現他的名字。</div>
+      <div class="fc-key">安全保密司和黑旗清除組有直接合作協議——他們提名目標，清除組執行。</div>
+    </div>
+    <div class="faction-card" style="border-top-color:var(--emp-alc)">
+      <div class="fc-name" style="color:#90b030">💣 武器化應用司</div>
+      <div class="fc-stance">WEAPONIZATION · 讓火藥「更有用」</div>
+      <div class="fc-desc">開發新的火藥武器形態和戰術應用。目前在研究的項目：連發裝置（讓燧發槍不需要每發都重新裝填）、大口徑攻城砲（比現有大砲射程更遠、炮彈更重）、以及「散彈充填」（讓炸彈在爆炸時同時拋射大量鐵片）。第三個項目目前在秘密測試階段。</div>
+      <div class="fc-key">武器化應用司的試驗場在帝國東北高原的無人礦區，使用礦區奴隸作為效果測試標的。</div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="sec-label" style="color:var(--emp-alc)">DIRECTOR</span><span class="sec-title">現任局長 · 維修·塔格</span><div class="sec-line"></div></div>
+  <div class="person-grid">
+    <div class="person-card" style="border-top-color:var(--emp-alc)">
+      <div class="pc-header"><span class="pc-name">維修·塔格</span><span class="pc-rank" style="color:#90b030">煉金火藥局局長</span></div>
+      <div class="pc-role">VICHU TAHG · 帝國少數「技術出身」的最高級官員</div>
+      <div class="pc-desc">四十幾歲，煉金師出身，花二十年從基層研究員升到局長。他不是政治人物，是工程師——他對火藥技術的理解深度在帝國無人能及，這讓他的位置無可取代，也讓他在宮廷政治上永遠處於被動。他知道帝國的礦區開採正在造成嚴重的環境問題，他在報告裡用的措辭是「長期可持續性值得關注」，這是他能在不被射殺的情況下說的最強烈的話。<br><br>他私下認為如果帝國繼續目前的開採速度，二十到三十年後硝石儲量會出現嚴重問題——但沒有人授權他去找替代方案，因為找替代方案等於承認現在的方案有問題。</div>
+      <div class="pc-note">「他是一個知道自己在建什麼的人，也知道建完以後可能發生什麼。他繼續建，是因為他不確定誰來告訴他可以停。」——帝國宮廷觀察者</div>
+    </div>
+  </div>
+
+  <div class="dark-grid" style="margin-top:16px;">
+    <div class="dark-item" style="border-left-color:var(--emp-alc)">
+      <div class="dark-title">⚠ 費拉斯對火藥技術的無知</div>
+      <div class="dark-desc">費拉斯王國目前對火藥技術的了解程度接近於零。他們在戰場上見過大砲的爆炸，以為這是一種很強的爆炸魔法；他們聽過燧發槍的射擊聲，不確定那是魔法還是弓弩的變體。費拉斯魔法師學會的奧術研究院院長奧瑟斯對此有強烈的不安感，他在備忘錄裡寫：「帝國的優勢不在魔法，而在某種我們還不理解的東西。」他還沒有弄清楚那是什麼。</div>
+    </div>
+    <div class="dark-item" style="border-left-color:var(--emp-alc)">
+      <div class="dark-title">⚠ 魔法增效火藥——克里姆的最後研究</div>
+      <div class="dark-desc">克里姆在叛逃前參與過「魔法增效火藥」的早期研究，他帶走的資料裡有部分是這個項目的理論基礎。帝國認為這是火藥相關的機密洩露；克里姆帶走這份資料的真正原因，是他發現魔法增效火藥的測試場址土壤，在測試後表現出和礦區黑霧前期跡象完全相同的特徵——他意識到問題可能比他以為的更根本。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 5 · 文官體系
+══════════════════════════════════════════════ -->
+<div class="panel" id="p5">
+  <div class="guild-hero" style="background:linear-gradient(135deg,rgba(128,96,48,0.15),rgba(80,60,20,0.08))">
+    <div class="guild-emblem" style="color:var(--emp-civ)">📜</div>
+    <div class="guild-info">
+      <div class="guild-tag" style="color:#c09040">IMPERIAL CHANCELLERY · 宰相府 · 文官六部</div>
+      <div class="guild-name" style="color:#c09040">帝國宰相文官體系</div>
+      <div class="guild-motto">「帝國靠刀劍打下來，靠文書維持著。」</div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="sec-label" style="color:var(--emp-civ)">CHANCELLOR</span><span class="sec-title">現任宰相 · 馬格努斯·塔爾</span><div class="sec-line"></div></div>
+  <div class="person-grid">
+    <div class="person-card" style="border-top-color:var(--emp-civ)">
+      <div class="pc-header"><span class="pc-name">馬格努斯·塔爾</span><span class="pc-rank" style="color:var(--emp-civ)">帝國宰相 · 在位二十三年</span></div>
+      <div class="pc-role">MAGNUS THAR · 見過三任帝國元帥，送走了兩個</div>
+      <div class="pc-desc">六十幾歲，任期最長的帝國宰相，原因不是皇帝特別信任他，而是找不到同樣能讓機器運轉而不出亂子的人。他對擴張持懷疑態度，但他的工作是讓已做出的決定變得可行。<br><br>他對煉金火藥局有一個看法從未對任何人說出口：火藥讓帝國的勝利變得「太容易」——容易的勝利會讓皇帝更傾向繼續擴張，而帝國的行政體系已接近管理上限。他擔心的不是某一場戰爭輸，他擔心的是帝國在某一個時機點同時在十個佔領地爆發行政危機，而沒有足夠的官員去處理。</div>
+      <div class="pc-note">「宰相的工作是讓每個人都相信他在為自己利益服務。他做得非常好，這讓每個人都有點不確定他到底在為誰服務。」</div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="sec-label" style="color:var(--emp-civ)">SIX MINISTRIES</span><span class="sec-title">宰相府六部</span><div class="sec-line"></div></div>
+  <table class="rel-table">
+    <tr><th>部門</th><th>英文</th><th>核心職責</th><th>現況</th></tr>
+    <tr><td><strong>吏部</strong></td><td>Ministry of Personnel</td><td>官員任免、考核、晉升</td><td>帝國文官生涯守門人。賄賂最嚴重的部門，所有人都知道，沒人追查。</td></tr>
+    <tr><td><strong>戶部</strong></td><td>Ministry of Revenue</td><td>人口普查、稅收徵集、財政分配</td><td>與財稅部緊密協作。帝國本土低稅率完全靠佔領地補貼，帝國財政的命脈。</td></tr>
+    <tr><td><strong>禮部</strong></td><td>Ministry of Rites</td><td>外交儀典、帝國慶典、教育</td><td>在外交能力D的帝國裡主管慶典和學校，但同時是心理戰局的宣傳管道。</td></tr>
+    <tr><td><strong>兵部</strong></td><td>Ministry of Military Affairs</td><td>後備役管理、軍費預算審核</td><td>名義上的軍事行政，實際被戰爭部架空，只剩「管帳」職能。</td></tr>
+    <tr><td><strong>刑部</strong></td><td>Ministry of Justice</td><td>帝國法律執行、重大案件審判</td><td>帝國法律保護帝國公民，不保護奴隸和佔領地居民。刑部尚書是六部唯一可在皇帝面前表示反對意見的官員。</td></tr>
+    <tr><td><strong>工部</strong></td><td>Ministry of Works</td><td>基礎建設、武器製造、城防工程</td><td>與奴隸登記局關係最直接——建設勞力主要來源是奴隸。與煉金火藥局有協作，負責大砲和武器設施的建造工程。</td></tr>
+  </table>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 6 · 神裁院
+══════════════════════════════════════════════ -->
+<div class="panel" id="p6">
+  <div class="guild-hero" style="background:linear-gradient(135deg,rgba(144,64,32,0.15),rgba(80,30,10,0.08))">
+    <div class="guild-emblem" style="color:var(--emp-rel)">🔥</div>
+    <div class="guild-info">
+      <div class="guild-tag" style="color:#d06030">DIVINE TRIBUNAL · 神裁院 · 扭曲的戰神信仰</div>
+      <div class="guild-name" style="color:#d06030">帝國神裁院</div>
+      <div class="guild-motto">「卡爾迪斯的意志就是帝國的意志。如果你對這兩件事有不同的理解，你對的那個不是你。」</div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="sec-label" style="color:var(--emp-rel)">CORRUPTION</span><span class="sec-title">卡爾迪斯原始教義 vs 帝國修訂版</span><div class="sec-line"></div></div>
+  <table class="rel-table">
+    <tr><th>教義條目</th><th>卡爾迪斯原始教義</th><th>帝國修訂版</th><th>修訂動機</th></tr>
+    <tr><td>戰爭的意義</td><td>勇者之間的對等考驗</td><td>神命的執行，弱者應服從強者</td><td>為征服非沃爾格族群提供神學合法性</td></tr>
+    <tr><td>對戰俘的態度</td><td>戰敗者有尊嚴，優待展現勝者品格</td><td>戰俘是神賜予勝者的資源</td><td>奴隸制的神學基礎</td></tr>
+    <tr><td>屠殺平民</td><td>非勇者行為，卡爾迪斯鄙視</td><td>「清除障礙」是神命</td><td>消除抵抗時的道德障礙</td></tr>
+    <tr><td>戰敗的含義</td><td>失敗是考驗，失敗者有資格再站起來</td><td>戰敗是神的遺棄，不值得憐憫</td><td>消除對戰敗敵人同情的心理障礙</td></tr>
+  </table>
+
+  <div class="info-box" style="border-left-color:var(--emp-rel)">
+    神裁院裡有極少數神職人員讀過卡爾迪斯的原典，其中幾個已退休到偏遠神殿靜修，有一個在三年前死於「心臟驟停」——死亡時間恰好是他寫完一份「教義原典研究」報告後的兩週。報告的副本沒有找到。
+  </div>
+
+  <div class="faction-grid">
+    <div class="faction-card" style="border-top-color:var(--emp-rel)">
+      <div class="fc-name" style="color:#d06030">🔥 戰鬥神術士</div>
+      <div class="fc-stance">BATTLE PRIESTS · 前線隨軍</div>
+      <div class="fc-desc">提供戰鬥祝福、士兵士氣儀式、戰場前「神諭宣讀」。他們不治療敵方傷員——不是規定，是文化認知。他們近年的新職能：在大砲開火前進行「卡爾迪斯賜力」儀式，讓炮擊多了一層宗教合法性。</div>
+      <div class="fc-key">費拉斯聖戰士信仰保護，帝國神術士信仰勝利。兩者在實戰中都有效，動機截然不同。</div>
+    </div>
+    <div class="faction-card" style="border-top-color:var(--emp-rel)">
+      <div class="fc-name" style="color:#d06030">⚖ 裁判庭</div>
+      <div class="fc-stance">DIVINE TRIBUNAL · 合法性橡皮圖章</div>
+      <div class="fc-desc">負責裁定帝國戰爭行動是否符合「神命」。裁判庭的否決記錄：零。帝國解決批准程序太慢的方法：預先簽署空白批准書，填日期即用。</div>
+      <div class="fc-key">任期最長的裁判官：「我批准了三十七場戰爭，這個數字讓我睡不著，但停止批准會讓我睡得更差。」</div>
+    </div>
+    <div class="faction-card" style="border-top-color:var(--emp-rel)">
+      <div class="fc-name" style="color:#d06030">📖 教義守護司</div>
+      <div class="fc-stance">DOCTRINE KEEPERS · 最危險的部門</div>
+      <div class="fc-desc">追查「異端」。在帝國，異端的定義包括：研究原典並公開比對修訂版差異、宣揚「戰俘有尊嚴」的觀點、在奴隸面前進行卡爾迪斯祈禱（暗示奴隸是「勇者」的同等存在）。</div>
+      <div class="fc-key">與費拉斯聖光教會異端認定委員會在邏輯上驚人地相似。兩個機構都知道，兩個機構都不提。</div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 7 · 佔領地·財稅
+══════════════════════════════════════════════ -->
+<div class="panel" id="p7">
+  <div class="guild-hero" style="background:linear-gradient(135deg,rgba(64,96,80,0.15),rgba(30,50,40,0.08))">
+    <div class="guild-emblem" style="color:var(--emp-occ)">🗺</div>
+    <div class="guild-info">
+      <div class="guild-tag" style="color:#608060">OCCUPIED TERRITORIES · IMPERIAL REVENUE</div>
+      <div class="guild-name" style="color:#608060">佔領地管理局 · 財稅部</div>
+      <div class="guild-motto">「打下來只是開始，讓它流血才算佔領。」</div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="sec-label" style="color:var(--emp-occ)">CLASSIFICATION</span><span class="sec-title">佔領地五級分類</span><div class="sec-line"></div></div>
+  <table class="rel-table">
+    <tr><th>等級</th><th>稱謂</th><th>時間</th><th>行政狀態</th><th>稅率</th><th>居民地位</th></tr>
+    <tr><td><strong style="color:#e06030">第五級</strong></td><td>征服區</td><td>0-2年</td><td>軍事管制</td><td>一切資產可沒收</td><td>無任何法律保護</td></tr>
+    <tr><td><strong style="color:#c08030">第四級</strong></td><td>管制區</td><td>2-5年</td><td>軍官兼行政官</td><td>70%農業產出</td><td>生存保障，不得持武</td></tr>
+    <tr><td><strong style="color:#a09030">第三級</strong></td><td>省轄區</td><td>5-15年</td><td>帝國委任省長</td><td>45%產出+人頭稅</td><td>有限民事權，受帝國刑法</td></tr>
+    <tr><td><strong style="color:#709040">第二級</strong></td><td>歸化省</td><td>15-30年</td><td>本地人可任官</td><td>30%產出</td><td>完整民事權，服兵役義務</td></tr>
+    <tr><td><strong style="color:#508060">第一級</strong></td><td>帝國本土</td><td>30年+</td><td>完整行政體系</td><td>20-25%</td><td>完整帝國公民權</td></tr>
+  </table>
+  <div class="info-box" style="border-left-color:var(--emp-occ)">
+    <strong>費拉斯邊境當前等級：</strong>絕大多數為第五級（零至兩年佔領），少數達第四級。這意味著費拉斯邊境居民在帝國管轄下<strong>沒有任何法律保護</strong>——任何帝國官員對他們的財產和人身都可以隨意處置，不需要任何理由。
+  </div>
+
+  <div class="sec"><span class="sec-label" style="color:var(--emp-occ)">REVENUE</span><span class="sec-title">帝國財政收入結構</span><div class="sec-line"></div></div>
+  <table class="rel-table">
+    <tr><th>收入來源</th><th>比例</th><th>現況</th></tr>
+    <tr><td>佔領地農業產出稅</td><td>~38%</td><td>穩定，費拉斯抵抗影響第四五級地區</td></tr>
+    <tr><td>奴隸貿易稅（每筆15%）</td><td>~22%</td><td>成長中，費拉斯佔領帶來大量新供給</td></tr>
+    <tr><td>戰爭掠奪分成</td><td>~18%</td><td>不穩定，取決於戰利品</td></tr>
+    <tr><td>帝國本土稅收</td><td>~12%</td><td>偏低，政治工具——本土低稅率是維持民心的手段</td></tr>
+    <tr><td>技術授權費（魔法/煉金）</td><td>~10%</td><td>快速成長，對外出售部分非核心技術</td></tr>
+  </table>
+  <div class="warn-box">
+    <div class="warn-title">⚠ 財稅部最不想讓人知道的數字</div>
+    <div class="warn-body">佔領地稅收從十五年前的28%增長到現在的38%，帝國本土稅收從20%降到12%。帝國本土民眾享受的低稅率完全建立在被佔領地居民的高稅率上。如果擴張停止，維持本土低稅率的辦法只有：提高本土稅率（引發民心動盪）或消減政府支出（引發軍方反彈）。沒有第三個選項，宰相知道，財稅部長知道，皇帝知道。</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 8 · 帝國王室
+══════════════════════════════════════════════ -->
+<div class="panel" id="p8">
+  <div class="guild-hero" style="background:linear-gradient(135deg,rgba(160,48,80,0.15),rgba(80,20,40,0.08))">
+    <div class="guild-emblem" style="color:var(--emp-roy)">👑</div>
+    <div class="guild-info">
+      <div class="guild-tag" style="color:#c04060">IMPERIAL ROYAL HOUSE · 沃爾格皇室</div>
+      <div class="guild-name" style="color:#c04060">帝國王室</div>
+      <div class="guild-motto">「皇帝是帝國意志的體現。這句話在宮廷外是神話，在宮廷內是每個人都努力維持的謊言。」</div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="sec-label" style="color:var(--emp-roy)">EMPEROR</span><span class="sec-title">沃爾多斯三世——真實面目</span><div class="sec-line"></div></div>
+  <div class="person-card" style="border-top-color:var(--emp-roy);margin-bottom:16px;">
+    <div class="pc-header"><span class="pc-name">沃爾多斯三世</span><span class="pc-rank" style="color:var(--emp-roy)">帝國皇帝 · 在位第十七年</span></div>
+    <div class="pc-role">VOLDUS III · 一個比他的形象複雜得多的人</div>
+    <div class="pc-desc">
+      五十幾歲，不是殘暴之人，沒有嗜殺的快感。他相信帝國的擴張是為了帝國百姓的生存，這個信念是真誠的，也是他做任何事的道德背書——包括讓費拉斯邊境平民在征服過程中付出極高代價。他對火藥技術的態度：「這是神給沃爾格人的工具，不是偶然。」<br><br>
+      他知道黑霧和礦區開採的關係。他在克里姆叛逃事件後親自看了完整的地質報告，關掉報告說了一句話給在場的維修·塔格：「繼續開採。」然後沒有再提過這件事。他對克里姆叛逃事件的判斷是：帶走的研究資料是威脅，那個人是次要的。
+    </div>
+    <div class="pc-note">「他做了很多可怕的事，但他不認為它們可怕。這比一個知道自己在做可怕的事但繼續做的人，更難讓人簡單定性。」</div>
+  </div>
+
+  <div class="culture-grid">
+    <div class="culture-card" style="border-top-color:var(--emp-roy)">
+      <div class="cc-term" style="color:#c04060">矛盾一：「為了我的人民」的邏輯</div>
+      <div class="cc-desc">他真的相信擴張讓帝國百姓生活更好。他也清楚這建立在佔領地居民的苦難上。他的答案不是「他們不重要」，而是「我的人民的生存比他們的苦難更重要」。這個邏輯可以支撐任何事，他也知道這件事，這讓他在某些夜晚睡不著覺。</div>
+    </div>
+    <div class="culture-card" style="border-top-color:var(--emp-roy)">
+      <div class="cc-term" style="color:#c04060">矛盾二：停不下來的機器</div>
+      <div class="cc-desc">他試過讓財稅部設計「停止擴張的替代方案」，報告交回來：沒有可行方案，因為帝國本土已習慣低稅率。他是一台停不下來的機器的駕駛員，他掌控方向，但他無法踩剎車。</div>
+    </div>
+    <div class="culture-card" style="border-top-color:var(--emp-roy)">
+      <div class="cc-term" style="color:#c04060">矛盾三：黑霧的知情</div>
+      <div class="cc-desc">他是六個知道黑霧與礦區完整關聯的人之一，他選擇繼續開採。這個決定讓他成為整個黑霧擴張鏈條的最終決策者，而費拉斯的德魯伊圈和所有受黑霧影響的生命並不知道這件事。</div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="sec-label" style="color:var(--emp-roy)">SUCCESSION</span><span class="sec-title">繼承危機</span><div class="sec-line"></div></div>
+  <table class="rel-table">
+    <tr><th>繼承人</th><th>背景</th><th>支持派系</th><th>優勢</th><th>弱點</th></tr>
+    <tr>
+      <td><strong>沃爾斯卡</strong><br>長子，29歲</td>
+      <td>從軍十年，費拉斯東線副指揮官</td>
+      <td>武官集團、戰功派</td>
+      <td>軍方直接認識，有實際指揮紀錄</td>
+      <td>直率但缺乏政治手腕，容易被文官操控</td>
+    </tr>
+    <tr>
+      <td><strong>瑟菈薇</strong><br>長女，26歲</td>
+      <td>從未從軍，帝都宮廷成長，精通行政</td>
+      <td>文官集團、部分貴族</td>
+      <td>政治手腕遠超兄長，宰相明顯偏好她</td>
+      <td>帝國軍事文化下女性繼承人是前所未有的，神裁院可能拒絕背書</td>
+    </tr>
+  </table>
+  <div class="warn-box">
+    <div class="warn-title">⚠ 「黃昏協議」——帝國最深的秘密</div>
+    <div class="warn-body">沃爾多斯二世（現任皇帝之父）在去世前可能與某個外部勢力簽訂了一份協議，內容與帝國擴張方向有關。帝國這二十年有幾個戰略選擇——刻意避開某些地區、在某個時間點停止推進——讓最熟悉軍事的觀察者無法用純軍事邏輯解釋。沃爾多斯三世從未談起它。薇拉·翁布可能知道它是否存在。</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 9 · 帝國貴族·奴隸商人
+══════════════════════════════════════════════ -->
+<div class="panel" id="p9">
+  <div class="guild-hero" style="background:linear-gradient(135deg,rgba(80,64,48,0.15),rgba(40,30,20,0.08))">
+    <div class="guild-emblem" style="color:var(--emp-sla)">⛓</div>
+    <div class="guild-info">
+      <div class="guild-tag" style="color:#908060">IMPERIAL NOBILITY · SLAVE TRADE · REGISTRATION BUREAU</div>
+      <div class="guild-name" style="color:#908060">帝國貴族 · 奴隸商人 · 奴隸登記局</div>
+      <div class="guild-motto">「文明的基礎，從來都建在某些人的不自由上。帝國只是把這件事寫進法律。」</div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="sec-label" style="color:var(--emp-sla)">NOBILITY</span><span class="sec-title">帝國貴族體系</span><div class="sec-line"></div></div>
+  <div class="info-box" style="border-left-color:var(--emp-sla)">
+    帝國貴族建立在「服務封賞」原則：靠軍事或行政功勳獲封，一代有效，後代必須自己再立功。理論上公平，實際上有資源的家族確保後代「恰好」出現在有機會立功的位置。
+  </div>
+  <div class="faction-grid">
+    <div class="faction-card" style="border-top-color:var(--emp-war)">
+      <div class="fc-name" style="color:#e06040">⚔ 軍功貴族派</div>
+      <div class="fc-stance">靠戰功晉升，多數出身平民</div>
+      <div class="fc-desc">帝國軍隊真正的脊樑。支持繼續擴張，因為新戰爭就是新晉升機會。對奴隸商人有複雜感情——奴隸制是帝國基礎，但「拿奴隸做生意」在軍功貴族文化裡不夠體面。支持沃爾斯卡繼承。</div>
+    </div>
+    <div class="faction-card" style="border-top-color:var(--emp-civ)">
+      <div class="fc-name" style="color:#c09040">📜 行政貴族派</div>
+      <div class="fc-stance">靠行政功勳累積，多代宮廷背景</div>
+      <div class="fc-desc">財富來自商業特許和行政「附帶收益」。傾向支持瑟菈薇，認為她的行政能力更接近穩固已有利益的需求。是宰相馬格努斯最自然也最難管理的盟友。</div>
+    </div>
+    <div class="faction-card" style="border-top-color:var(--emp-sla)">
+      <div class="fc-name" style="color:#908060">⛓ 商業貴族派</div>
+      <div class="fc-stance">帝國擴張帶來的新興勢力，被看不起</div>
+      <div class="fc-desc">奴隸貿易、佔領地資源開採、跨境商業的受益者。貴族身份通常靠「捐贈軍費」換來。不在乎繼承哪邊贏，在乎繼承不要引發動盪——悄悄向兩邊都投入了資源。</div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="sec-label" style="color:var(--emp-sla)">SLAVE REGISTRY</span><span class="sec-title">奴隸登記局——讓野蠻行為看起來有秩序的機器</span><div class="sec-line"></div></div>
+  <table class="rel-table">
+    <tr><th>奴隸來源</th><th>代碼</th><th>比例</th><th>備註</th></tr>
+    <tr><td>戰俘奴</td><td>WAR-CLASS</td><td>~45%</td><td>最主要來源，由戰俘管理局移交</td></tr>
+    <tr><td>債務奴</td><td>DEBT-CLASS</td><td>~20%</td><td>帝國法律允許以奴役抵債</td></tr>
+    <tr><td>出生奴</td><td>BORN-CLASS</td><td>~25%</td><td>奴隸母親所生子女自動登記為奴隸，世代延續</td></tr>
+    <tr><td>刑事奴</td><td>CRIME-CLASS</td><td>~10%</td><td>重刑犯改為奴役，帝國標榜「對家屬比死刑更仁慈」</td></tr>
+  </table>
+  <div class="warn-box">
+    <div class="warn-title">⚠ 「贖身」的系統性不可能</div>
+    <div class="warn-body">WAR-CLASS贖金通常是普通帝國公民年收入的十到二十倍；BORN-CLASS孩子成年前贖金由主人決定，等他們有能力賺取贖金時已欠下多年生活費（計入贖金）；DEBT-CLASS的債務在奴役期間繼續計息，很多人發現奴役三年後欠的錢比入奴時更多。</div>
+  </div>
+
+  <div class="lore-quote" style="border-left-color:var(--emp-sla)">
+    「帝國問：他有登記嗎？有。交易合法嗎？合法。那問題在哪？<br>費拉斯問：他願意嗎？<br>帝國說：這個問題不在登記欄裡。」
+    <cite>— 克萊恩城法院記錄，案號未完成，王曆421年</cite>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 10 · 黑霧起源 · 完整因果鏈
+══════════════════════════════════════════════ -->
+<div class="panel" id="p10">
+  <div class="guild-hero" style="background:linear-gradient(135deg,rgba(48,72,64,0.2),rgba(8,20,16,0.95))">
+    <div class="guild-emblem" style="color:#50a080;filter:drop-shadow(0 0 16px rgba(48,160,128,0.5))">🌑</div>
+    <div class="guild-info">
+      <div class="guild-tag" style="color:#50a080">THE BLACK MIST · GAIA'S IMMUNE RESPONSE · DIMENSIONAL DRAGON</div>
+      <div class="guild-name" style="color:#50a080">黑霧——蓋亞的自體免疫反應</div>
+      <div class="guild-motto">「你傷害了大地，大地不會哭泣。它只會讓你的世界變成它的顏色。」<cite style="font-style:normal;font-size:11px;color:#304840;display:block;margin-top:4px">— 費拉斯德魯伊圈，根脈者傳說</cite></div>
+    </div>
+  </div>
+
+  <div class="fog-box" style="margin-top:16px;">
+    <div class="fog-title">⚠ 本面板內容屬於帝國最高機密 + 跨組織未知資訊</div>
+    <div class="fog-body">
+      以下是這個世界中不同勢力知道和不知道的事的分佈：帝國高層知道開採和黑霧的關聯，不知道黑霧的真實性質；德魯伊圈感受到蓋亞的異常，不知道黑霧是人為的；費拉斯王國只知道黑霧荒野很危險，完全不知道起源；克里姆·沃爾格是目前唯一一個接近把所有碎片拼在一起的人——但他帶走的資料仍然不完整。
+    </div>
+  </div>
+
+  <!-- 完整因果鏈 -->
+  <div class="sec"><span class="sec-label" style="color:var(--emp-fog)">CAUSAL CHAIN</span><span class="sec-title">完整因果鏈——從礦脈到次元龍</span><div class="sec-line"></div></div>
+  <div class="chain">
+    <div class="chain-step">
+      <div class="chain-num alc">1</div>
+      <div>
+        <div class="chain-content-title">帝國大規模開採硝石·硫磺（兩百年持續）</div>
+        <div class="chain-content-body">帝國東北高原礦區從建國初期開始開採，規模隨火藥技術的成熟而倍數成長。採礦廢水直接排入地下水系，採礦廢氣破壞土壤結構，礦坑本身讓地脈出現物理斷裂。在前一百五十年，這些損害在蓋亞的正常自我修復能力範圍內——地脈緩慢修復，就像皮膚的小傷口。問題在最近五十年，開採規模超過了蓋亞的自我修復速度。</div>
+      </div>
+    </div>
+    <div class="chain-arrow">↓ 累積損傷超過臨界點</div>
+    <div class="chain-step">
+      <div class="chain-num fog">2</div>
+      <div>
+        <div class="chain-content-title">蓋亞女神啟動自體免疫反應</div>
+        <div class="chain-content-body">蓋亞不是人格化的神明，她是費拉斯大陸自然意志的具現——地脈、生命能量、生態系統的整體意識。當損傷超過臨界點，蓋亞的自體免疫反應啟動，方式和生物體的免疫系統相似：<strong>隔離損傷源頭，防止擴散，清除受損組織</strong>。黑霧是這個過程的外部顯示——它不是死亡，它是蓋亞正在「消毒和隔離」受損地區的過程中，釋放出的能量場。</div>
+      </div>
+    </div>
+    <div class="chain-arrow">↓ 黑霧的擴散邏輯</div>
+    <div class="chain-step">
+      <div class="chain-num fog">3</div>
+      <div>
+        <div class="chain-content-title">黑霧的性質與效果</div>
+        <div class="chain-content-body">被黑霧沾染的土地、動物、植物、水、空氣，會完全腐敗死寂，變成死物——不是瞬間，而是以小時到天計的緩慢過程。<br><br>
+          ▸ <strong>土地：</strong>失去所有生機，土壤變成類似燒焦的黑色粉末，寸草不生，地脈能量為零<br>
+          ▸ <strong>植物：</strong>葉片從尖端開始黑化枯死，樹木在數小時內完全枯朽<br>
+          ▸ <strong>動物：</strong>接觸後開始身體機能逐漸停止，死亡前表現出喪失求生本能的靜默狀態<br>
+          ▸ <strong>水：</strong>變成無法飲用的黑色液體，沸騰也無法淨化<br>
+          ▸ <strong>空氣：</strong>黑霧濃度足夠高的地區，呼吸會引發肺組織腐化，數分鐘內死亡<br>
+          ▸ <strong>魔物：</strong>普通魔物在黑霧邊緣會主動迴避；但部分高階魔物在長期接觸後出現「黑霧適應化」——身體部分吸收黑霧能量，變得更強且具攻擊性（德魯伊圈稱之為「黑化魔獸」）<br><br>
+          黑霧的擴散不是均勻的——它沿著地脈受損最嚴重的路徑優先擴散，這意味著從礦區向外的主要地脈走廊是最高風險區。
+        </div>
+      </div>
+    </div>
+    <div class="chain-arrow">↓ 克里姆介入</div>
+    <div class="chain-step">
+      <div class="chain-num alc">4</div>
+      <div>
+        <div class="chain-content-title">克里姆·沃爾格發現黑霧現象（約三年前）</div>
+        <div class="chain-content-body">克里姆在分析礦區地質報告時，注意到帝國官方把「礦區副效應」的描述和他個人熟悉的魔力場異常特徵完全一致。他把這個連結報告給研究院院長，院長的命令是：「這是一個能量場。找到利用它的方法。」<br><br>克里姆開始系統性研究黑霧——他是帝國第一個把黑霧視為「可以被理解的現象」而非「必須迴避的危險」的研究者。他的研究分三個階段：記錄（黑霧的物理特性和擴散規律）、測試（向黑霧注入不同類型的魔力，觀察反應）、應用（嘗試控制黑霧的擴散方向）。前兩個階段取得了數據，第三個階段發生了他沒有預計的事。</div>
+      </div>
+    </div>
+    <div class="chain-arrow">↓ 關鍵實驗失控</div>
+    <div class="chain-step">
+      <div class="chain-num danger">5</div>
+      <div>
+        <div class="chain-content-title">次元龍召喚事件——帝國史上最大的魔法事故</div>
+        <div class="chain-content-body">克里姆在嘗試「以高強度魔力注入黑霧邊界，形成可控的黑霧障壁」時，觸發了一個他沒有預計的反應。黑霧不只是蓋亞的免疫反應——它同時是費拉斯大陸與另一個維度之間的<strong>「薄點」</strong>，是大量自然能量流失後，現實結構變薄的地方。克里姆的魔力注入相當於在一張已經破損的紙上用力戳了一個洞。<br><br>
+          一頭<strong>次元龍</strong>從洞口的另一側探入費拉斯大陸。次元龍不是一般意義上的龍，它是跨維度的存在——它的身體部分在費拉斯，部分仍在另一個維度，它的攻擊可以造成比物理破壞更根本的「空間腐蝕」。在它出現的四十分鐘裡，它的存在本身就持續擴大了黑霧的邊界，波及範圍比克里姆原本工作的整個礦區更大。<br><br>
+          帝國魔法師團以最大火力圍攻，沒有效果。次元龍不是在戰鬥，它似乎在<strong>探索</strong>——它掃視了研究院的設施，然後退回了洞口，洞口在它離開後兩小時緩慢閉合。研究人員死了十九個，礦區設施損毀三成，新的黑霧擴散區增加了研究院之前所有記錄的兩倍。
+        </div>
+      </div>
+    </div>
+    <div class="chain-arrow">↓ 克里姆的選擇</div>
+    <div class="chain-step">
+      <div class="chain-num fog">6</div>
+      <div>
+        <div class="chain-content-title">克里姆帶著研究資料叛逃</div>
+        <div class="chain-content-body">事故發生後，帝國的第一個反應不是研究如何應對次元龍和黑霧，而是封鎖消息和確定責任人。院長宣布克里姆對事故負有直接責任，命令將他收押以待調查。克里姆在收到通知的兩小時內叛逃。<br><br>
+          他帶走了三件東西：<br>
+          ▸ 他對黑霧現象的完整研究記錄（包括擴散規律、黑化魔獸的觀察數據、與地脈損傷的關聯分析）<br>
+          ▸ 次元龍事件的完整目擊記錄（帝國唯一一份詳細描述次元龍特性的第一手文件）<br>
+          ▸ 礦區地質報告的副本（証明帝國高層知道開採與黑霧關聯的關鍵証據）<br><br>
+          他叛逃的動機不只是逃避責任——他清楚他的研究資料如果落在帝國手裡，下一個嘗試「控制黑霧」的人會做出比他更糟糕的事，因為帝國的目標從來不是理解，而是利用。他不確定他能把資料帶給誰，但他知道帝國不能得到它。
+        </div>
+      </div>
+    </div>
+    <div class="chain-arrow">↓ 黑霧持續擴大</div>
+    <div class="chain-step">
+      <div class="chain-num fog">7</div>
+      <div>
+        <div class="chain-content-title">當前狀態：黑霧荒野正在擴大，帝國持續開採</div>
+        <div class="chain-content-body">沒有人叫停開採，黑霧持續擴散。德魯伊圈的傳譯者級別成員感受到蓋亞能量異常在加劇，他們稱之為「大地的憤怒在增長」，但不知道具體原因。費拉斯王國的探索者報告黑霧荒野的邊界在過去五年裡明顯向費拉斯中部推進，比之前的記錄快三到五倍。沒有人把這些事情聯繫在一起——除了一個帶著研究資料藏在費拉斯某處、正在緩慢壽命倒計時的前帝國魔法師。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 次元龍詳細描述 -->
+  <div class="sec"><span class="sec-label" style="color:var(--emp-fog)">DIMENSIONAL DRAGON</span><span class="sec-title">次元龍——跨維度存在的性質</span><div class="sec-line"></div></div>
+  <div class="fog-box">
+    <div class="fog-title">克里姆研究資料·次元龍觀察記錄（節錄）</div>
+    <div class="fog-body">
+      <strong>外觀：</strong>巨型，估計體長超過三十米，但輪廓不穩定——身體邊緣持續在現實空間和另一維度之間模糊切換，導致直視困難，無法準確描述細節。顏色在極深的紫黑到透明之間變化。眼睛是穩定的，呈深紅色，似乎在兩個維度中都可以看見。<br><br>
+      <strong>攻擊性：</strong>事件中，次元龍沒有表現出對人類的直接攻擊意圖。它造成的破壞是「被動的」——它的身體存在本身會對費拉斯現實結構造成空間腐蝕，它經過的地方黑霧密度急劇上升。它掃視了研究院設施，表現出某種<strong>智能性的觀察行為</strong>，然後撤退。<br><br>
+      <strong>與黑霧的關係：</strong>次元龍的出現讓黑霧短暫連通了它的原生維度——那個維度本身可能就是某種形式的「反自然空間」，它的存在對費拉斯大陸的自然能量系統是更大規模的干擾。德魯伊圈有一個古老的說法：「大地足夠破損時，另一邊的東西就能看見我們。」他們沒有說如果另一邊的東西決定進來，應該怎麼辦。<br><br>
+      <strong>克里姆的推測：</strong>次元龍是被黑霧「薄點」吸引的，不是被克里姆的魔力本身。這意味著如果黑霧繼續擴大，薄點會增多，次元龍——以及可能更多的跨維度存在——有機會在沒有人主動觸發的情況下自行進入費拉斯。他不知道這需要多長時間，只知道方向是對的。
+    </div>
+  </div>
+
+  <!-- 各勢力的知情狀況 -->
+  <div class="sec"><span class="sec-label" style="color:var(--emp-fog)">KNOWLEDGE MAP</span><span class="sec-title">各勢力知道什麼·不知道什麼</span><div class="sec-line"></div></div>
+  <table class="rel-table">
+    <tr><th>勢力</th><th>知道的事</th><th>不知道的事</th><th>能做什麼</th></tr>
+    <tr>
+      <td><strong style="color:var(--emp)">帝國高層</strong><br>（皇帝、宰相等六人）</td>
+      <td>黑霧與礦區開採有關聯；次元龍事件的存在；克里姆帶走了資料</td>
+      <td>黑霧的真實性質（蓋亞反應）；次元龍是否會再來；停止開採是否能逆轉</td>
+      <td>選擇繼續開採，封鎖消息，追殺克里姆</td>
+    </tr>
+    <tr>
+      <td><strong style="color:#50a080">德魯伊圈</strong><br>（傳譯者以上）</td>
+      <td>蓋亞的能量異常在加劇；黑霧是蓋亞免疫反應的外部表現；某些地區地脈已永久受損</td>
+      <td>黑霧的直接起源是帝國礦區開採；次元龍事件；克里姆的資料</td>
+      <td>感知異常，試圖進行地脈修復儀式，效果在黑霧邊界外有效，內部無效</td>
+    </tr>
+    <tr>
+      <td><strong style="color:#c09040">費拉斯王國</strong><br>（王室、冒險者公會）</td>
+      <td>黑霧荒野很危險；黑霧邊界在擴大；接觸黑霧會死</td>
+      <td>幾乎全部：起源、性質、關聯、次元龍</td>
+      <td>迴避黑霧，把它當作「既成事實的危險地帶」</td>
+    </tr>
+    <tr>
+      <td><strong style="color:#6090d0">魔法師學會</strong><br>（奧瑟斯等）</td>
+      <td>黑霧地帶的魔力場異常；黑霧能量頻率不符合任何已知術式</td>
+      <td>起源、與帝國的關聯、次元龍</td>
+      <td>奧瑟斯的保險箱裡有一份「黑霧能量場異常報告」，他每幾個月看一次，每次出來臉色更差</td>
+    </tr>
+    <tr>
+      <td><strong style="color:#9060d0">克里姆·沃爾格</strong><br>（在費拉斯某處）</td>
+      <td>最接近完整真相的人：開採關聯、蓋亞反應性質（推測）、次元龍行為特性、薄點機制</td>
+      <td>如何阻止或逆轉；次元龍的真實意圖；黑霧在沒有人為干預下的自然擴散速度</td>
+      <td>帶著資料藏匿，在倒計時的壽命裡試圖找到把資料交出去的正確對象</td>
+    </tr>
+  </table>
+
+  <!-- 對故事的影響 -->
+  <div class="sec"><span class="sec-label" style="color:var(--emp-fog)">STORY IMPACT</span><span class="sec-title">對費拉斯世界的故事影響</span><div class="sec-line"></div></div>
+  <div class="culture-grid">
+    <div class="culture-card" style="border-top-color:var(--emp-fog)">
+      <div class="cc-term" style="color:#50a080">克里姆是關鍵的資訊橋梁</div>
+      <div class="cc-desc">他是目前唯一一個同時掌握「帝國的責任」和「次元龍的技術性了解」的人。如果主角遇到他，他帶來的不只是個人背景，而是整個世界危機最完整的第一手視角——以及一個有壽命倒計時的人可能願意做的任何事。</div>
+    </div>
+    <div class="culture-card" style="border-top-color:var(--emp-fog)">
+      <div class="cc-term" style="color:#50a080">德魯伊圈是天然盟友</div>
+      <div class="cc-desc">如果克里姆的資料和德魯伊圈的地脈感知合在一起，就是費拉斯第一份「黑霧完整成因報告」。德魯伊圈可以修復地脈，但需要知道從哪裡開始。他們有工具，克里姆有地圖，沒有人知道他們需要找到對方。</div>
+    </div>
+    <div class="culture-card" style="border-top-color:var(--emp-fog)">
+      <div class="cc-term" style="color:#50a080">帝國的道德困境</div>
+      <div class="cc-desc">如果費拉斯知道黑霧是帝國開採造成的，這個事實不只是政治炸彈，也讓帝國擴張本身有了一個費拉斯之前沒有的反對理由：「你的戰爭不只是在殺費拉斯人，你的工廠在殺整個大陸。」這個論述甚至可能在帝國內部引發動搖。</div>
+    </div>
+    <div class="culture-card" style="border-top-color:var(--emp-fog)">
+      <div class="cc-term" style="color:#50a080">次元龍是更大威脅的前兆</div>
+      <div class="cc-desc">那頭次元龍撤退了，但它<strong>探索</strong>了研究院。如果它在另一個維度告訴了什麼，如果薄點繼續增多，下一次的訪客可能不會滿足於只是探索。費拉斯目前沒有任何應對跨維度存在的知識框架，更沒有任何武器對它有效。克里姆是目前唯一有數據的人。</div>
+    </div>
+  </div>
+
+  <div class="lore-quote" style="border-left-color:var(--emp-fog)">
+    「帝國用硝石和硫磺換來了槍炮，用槍炮換來了土地，用土地換來了奴隸，用奴隸去挖更多硝石和硫磺。這個循環有一個帝國不知道的出口：蓋亞女神的答案，不是懲罰，是消除。她不在乎誰對誰錯，她只在乎讓受損的東西不再繼續受損。如果消除整個費拉斯大陸的人類活動是最有效的方法，她會這樣做。她沒有惡意，她只有自我修復的本能。」
+    <cite>— 克里姆·沃爾格，研究日誌，頁碼已毀，叛逃前某日</cite>
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<script>
+const tabs = document.querySelectorAll('.tab-btn');
+const panels = document.querySelectorAll('.panel');
+const colors = [
+  'var(--emp)',
+  'var(--emp-war)',
+  'var(--emp-spy)',
+  'var(--emp-mag)',
+  'var(--emp-alc)',
+  'var(--emp-civ)',
+  'var(--emp-rel)',
+  'var(--emp-occ)',
+  'var(--emp-roy)',
+  'var(--emp-sla)',
+  'var(--emp-fog)'
+];
+
+function switchTab(i) {
+  tabs.forEach((t, idx) => {
+    const active = idx === i;
+    t.classList.toggle('active', active);
+    t.style.borderBottomColor = active ? colors[idx] : 'transparent';
+    t.style.color = active ? '#fff' : '';
+  });
+  panels.forEach((p, idx) => p.classList.toggle('active', idx === i));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// init first tab
+tabs[0].style.borderBottomColor = colors[0];
+</script>
+</body>
+</html>

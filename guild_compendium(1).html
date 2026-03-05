@@ -1,0 +1,3107 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>費拉斯王國 · 職業公會大典</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Noto+Serif+TC:wght@300;400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:    #09090b;
+  --bg2:   #0f1012;
+  --bg3:   #161619;
+  --bg4:   #1c1c20;
+  --border: rgba(255,255,255,0.08);
+  --text:  #c4c4b8;
+  --dim:   #6a6a60;
+  --mono:  'Share Tech Mono', monospace;
+
+  /* Guild colors */
+  --adv:   #c8922a; /* 冒險者 amber */
+  --kni:   #4a80c8; /* 騎士團 steel blue */
+  --thi:   #7a4ac8; /* 盜賊 violet */
+  --hun:   #4a9a50; /* 狩獵者 forest */
+  --chu:   #c8c040; /* 教會 gold */
+  --bla:   #c84040; /* 刀劍 crimson */
+  --mar:   #c87040; /* 武藝 orange */
+  --cra:   #709040; /* 工匠 olive */
+  --mag:   #4a70c8; /* 魔法 cobalt */
+  --dru:   #3a8a60; /* 德魯伊 deep forest */
+
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Noto Serif TC', serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* bg texture */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background-image:
+    radial-gradient(circle at 15% 50%, rgba(200,146,42,0.04) 0%, transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(74,112,200,0.04) 0%, transparent 40%);
+  z-index:0; pointer-events:none;
+}
+
+.root { position:relative; z-index:1; }
+
+/* ══ HEADER ══ */
+header {
+  text-align:center;
+  padding: 52px 24px 40px;
+  border-bottom: 1px solid var(--border);
+  background: linear-gradient(180deg, rgba(200,146,42,0.04) 0%, transparent 100%);
+}
+.header-seal {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.4em;
+  color: var(--adv);
+  margin-bottom: 18px;
+  opacity: 0.7;
+}
+header h1 {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(24px,4vw,42px);
+  font-weight: 700;
+  color: #e8dcc0;
+  text-shadow: 0 0 40px rgba(200,146,42,0.25);
+  letter-spacing: 0.06em;
+  margin-bottom: 8px;
+}
+header p {
+  font-size: 13px;
+  color: var(--dim);
+  letter-spacing: 0.2em;
+}
+
+/* ══ NAV TABS ══ */
+.nav-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(9,9,11,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.nav-wrap::-webkit-scrollbar { display:none; }
+.nav-tabs {
+  display: flex;
+  min-width: max-content;
+  padding: 0 20px;
+}
+.tab-btn {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  padding: 14px 16px;
+  border: none;
+  background: none;
+  color: var(--dim);
+  cursor: pointer;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s, border-color 0.2s;
+  position: relative;
+}
+.tab-btn:hover { color: var(--text); }
+.tab-btn.active { color: #fff; }
+
+/* ══ CONTENT ══ */
+.content {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+.panel { display: none; }
+.panel.active { display: block; animation: fadeIn 0.35s ease; }
+
+@keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+
+/* ══ GUILD HEADER ══ */
+.guild-hero {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  padding: 28px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+.guild-emblem {
+  font-size: 48px;
+  min-width: 64px;
+  text-align: center;
+  line-height: 1;
+}
+.guild-info { flex: 1; min-width: 200px; }
+.guild-tag {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  opacity: 0.7;
+}
+.guild-name {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 600;
+  color: #e8dcc0;
+  margin-bottom: 6px;
+}
+.guild-motto {
+  font-size: 13px;
+  color: var(--dim);
+  font-style: italic;
+  margin-bottom: 14px;
+}
+.guild-meta {
+  display: flex; gap: 16px; flex-wrap: wrap;
+}
+.meta-item {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--dim);
+}
+.meta-item span { color: var(--text); }
+
+/* ══ RANK SYSTEM ══ */
+.rank-row {
+  display: flex;
+  gap: 0;
+  margin-bottom: 24px;
+  overflow-x: auto;
+}
+.rank-cell {
+  flex: 1;
+  min-width: 80px;
+  text-align: center;
+  padding: 12px 8px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-right: none;
+  transition: background 0.2s;
+  cursor: default;
+}
+.rank-cell:last-child { border-right: 1px solid var(--border); }
+.rank-cell:hover { background: var(--bg3); }
+.rank-icon { font-size: 18px; margin-bottom: 4px; }
+.rank-name {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  color: var(--dim);
+  margin-bottom: 2px;
+}
+.rank-label { font-size: 11px; color: var(--text); }
+
+/* ══ SECTION TITLES ══ */
+.sec {
+  display: flex; align-items: center; gap: 12px;
+  margin: 32px 0 16px;
+}
+.sec-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border: 1px solid;
+  white-space: nowrap;
+}
+.sec-title {
+  font-size: 15px;
+  font-weight: 600;
+  color: #e8dcc0;
+}
+.sec-line { flex:1; height:1px; background: var(--border); }
+
+/* ══ SKILL TABLE ══ */
+.skill-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.skill-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-left: 3px solid;
+  padding: 14px 16px;
+  transition: background 0.2s;
+}
+.skill-card:hover { background: var(--bg3); }
+.sk-top { display:flex; align-items:baseline; gap:8px; margin-bottom:6px; }
+.sk-icon { font-size:14px; }
+.sk-name { font-size:14px; font-weight:600; color:#e8dcc0; }
+.sk-rank {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  margin-left: auto;
+  opacity: 0.6;
+}
+.sk-desc { font-size: 12.5px; line-height: 1.75; color: #7a7a6e; }
+.sk-type {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  padding: 2px 7px;
+  border: 1px solid;
+  opacity: 0.6;
+  margin-top: 6px;
+}
+
+/* ══ EXAM STEPS ══ */
+.exam-flow {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  margin-bottom: 20px;
+  padding-bottom: 4px;
+}
+.exam-step {
+  flex: 1;
+  min-width: 130px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 10px;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-right: none;
+  position: relative;
+  text-align: center;
+  transition: background 0.2s;
+}
+.exam-step:last-child { border-right: 1px solid var(--border); }
+.exam-step:hover { background: var(--bg3); }
+.exam-step::after {
+  content: '›';
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--dim);
+  font-size: 16px;
+  z-index: 2;
+}
+.exam-step:last-child::after { display: none; }
+.es-num {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--dim);
+  letter-spacing: 0.2em;
+  margin-bottom: 6px;
+}
+.es-icon { font-size: 20px; margin-bottom: 6px; }
+.es-name { font-size: 12px; color: var(--text); font-weight: 600; margin-bottom: 4px; }
+.es-desc { font-size: 11px; color: var(--dim); line-height: 1.5; }
+
+/* ══ RELATION TABLE ══ */
+.rel-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+.rel-table th {
+  font-family: var(--mono);
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-align: left;
+  padding: 10px 14px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  color: var(--dim);
+  white-space: nowrap;
+}
+.rel-table td {
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.65;
+  color: #8a8a80;
+}
+.rel-table tr:hover td { background: var(--bg3); }
+.rel-table td:first-child { color: var(--text); font-weight: 600; font-size: 13px; white-space: nowrap; }
+.dot-yes { color: #5ab860; }
+.dot-no  { color: #8a3030; }
+.dot-lim { color: #c8a030; }
+
+/* ══ INFO BOX ══ */
+.info-box {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  padding: 16px 18px;
+  margin-bottom: 12px;
+  font-size: 13.5px;
+  line-height: 1.85;
+  color: #7a7a6e;
+}
+.info-box strong { color: #e8dcc0; }
+.info-box em { font-style: normal; }
+
+/* ══ 2-COL ══ */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+@media(max-width:600px){ .two-col { grid-template-columns: 1fr; } }
+
+/* ══ OVERVIEW PANEL (tab 0) ══ */
+.overview-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 10px;
+  margin-bottom: 28px;
+}
+.ov-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-top: 2px solid;
+  padding: 16px 14px;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.ov-card:hover { background: var(--bg3); transform: translateY(-2px); }
+.ov-icon { font-size: 28px; margin-bottom: 8px; }
+.ov-name { font-size: 13px; font-weight: 600; color: #e8dcc0; margin-bottom: 4px; }
+.ov-name-en { font-family: var(--mono); font-size: 9px; color: var(--dim); letter-spacing: 0.1em; margin-bottom: 8px; }
+.ov-desc { font-size: 11.5px; color: var(--dim); line-height: 1.6; }
+
+/* ══ COMMISSION SYSTEM ══ */
+.comm-tier {
+  display: flex; gap: 14px; align-items: stretch;
+  margin-bottom: 10px;
+}
+.ct-badge {
+  font-family: var(--mono);
+  font-size: 11px;
+  padding: 8px 12px;
+  border: 1px solid;
+  min-width: 60px;
+  text-align: center;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 600;
+}
+.ct-body {
+  flex: 1;
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  padding: 12px 16px;
+  font-size: 13px;
+  line-height: 1.75;
+  color: #7a7a6e;
+}
+.ct-body strong { color: var(--text); }
+
+/* color helpers */
+.c-adv { color: var(--adv); border-color: var(--adv); }
+.c-kni { color: var(--kni); border-color: var(--kni); }
+.c-thi { color: var(--thi); border-color: var(--thi); }
+.c-hun { color: var(--hun); border-color: var(--hun); }
+.c-chu { color: var(--chu); border-color: var(--chu); }
+.c-bla { color: var(--bla); border-color: var(--bla); }
+.c-mar { color: var(--mar); border-color: var(--mar); }
+.c-cra { color: var(--cra); border-color: var(--cra); }
+.c-mag { color: var(--mag); border-color: var(--mag); }
+
+.bl-adv { border-left-color: var(--adv) !important; }
+.bl-kni { border-left-color: var(--kni) !important; }
+.bl-thi { border-left-color: var(--thi) !important; }
+.bl-hun { border-left-color: var(--hun) !important; }
+.bl-chu { border-left-color: var(--chu) !important; }
+.bl-bla { border-left-color: var(--bla) !important; }
+.bl-mar { border-left-color: var(--mar) !important; }
+.bl-cra { border-left-color: var(--cra) !important; }
+.bl-mag { border-left-color: var(--mag) !important; }
+
+.bt-adv { border-top-color: var(--adv) !important; }
+.bt-kni { border-top-color: var(--kni) !important; }
+.bt-thi { border-top-color: var(--thi) !important; }
+.bt-hun { border-top-color: var(--hun) !important; }
+.bt-chu { border-top-color: var(--chu) !important; }
+.bt-bla { border-top-color: var(--bla) !important; }
+.bt-mar { border-top-color: var(--mar) !important; }
+.bt-cra { border-top-color: var(--cra) !important; }
+.bt-mag { border-top-color: var(--mag) !important; }
+.bt-dru { border-top-color: var(--dru) !important; }
+.c-dru  { color: var(--dru); border-color: var(--dru); }
+.bl-dru { border-left-color: var(--dru) !important; }
+.tl-item.highlight-dru::before { background: var(--dru); border-color: var(--dru); box-shadow: 0 0 6px rgba(58,138,96,0.5); }
+.tl-item.highlight-kni::before { background: var(--kni); border-color: var(--kni); box-shadow: 0 0 6px rgba(74,128,200,0.4); }
+.tl-item.highlight-thi::before { background: var(--thi); border-color: var(--thi); box-shadow: 0 0 6px rgba(122,74,200,0.4); }
+.tl-item.highlight-hun::before { background: var(--hun); border-color: var(--hun); box-shadow: 0 0 6px rgba(74,154,80,0.4); }
+
+footer {
+  text-align: center;
+  padding: 24px;
+  border-top: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--dim);
+  letter-spacing: 0.2em;
+}
+
+/* ══ TIMELINE ══ */
+.timeline { position:relative; padding-left: 28px; margin-bottom: 24px; }
+.timeline::before {
+  content:''; position:absolute; left:8px; top:0; bottom:0;
+  width:1px; background: var(--border);
+}
+.tl-item { position:relative; margin-bottom:20px; }
+.tl-item::before {
+  content:''; position:absolute; left:-24px; top:6px;
+  width:6px; height:6px; border-radius:50%;
+  background: var(--dim); border:1px solid var(--border);
+}
+.tl-item.highlight::before { background: var(--adv); border-color: var(--adv); box-shadow: 0 0 6px rgba(200,146,42,0.4); }
+.tl-item.highlight-bla::before { background: var(--bla); border-color: var(--bla); box-shadow: 0 0 6px rgba(200,64,64,0.4); }
+.tl-year {
+  font-family: var(--mono); font-size:10px; letter-spacing:0.15em;
+  color: var(--dim); margin-bottom:3px;
+}
+.tl-title { font-size:13px; font-weight:600; color:#e8dcc0; margin-bottom:4px; }
+.tl-desc { font-size:12.5px; color:#6a6a60; line-height:1.7; }
+
+/* ══ PERSON CARDS ══ */
+.person-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:10px; margin-bottom:20px;
+}
+.person-card {
+  background: var(--bg2); border:1px solid var(--border);
+  border-top:2px solid; padding:16px;
+  transition: background 0.2s;
+}
+.person-card:hover { background: var(--bg3); }
+.pc-header { display:flex; align-items:baseline; gap:10px; margin-bottom:8px; }
+.pc-name { font-size:14px; font-weight:600; color:#e8dcc0; }
+.pc-rank {
+  font-family:var(--mono); font-size:9px; letter-spacing:0.12em;
+  padding:2px 6px; border:1px solid; opacity:0.7; margin-left:auto;
+}
+.pc-role { font-family:var(--mono); font-size:10px; color:var(--dim); margin-bottom:8px; letter-spacing:0.1em; }
+.pc-desc { font-size:12.5px; color:#6a6a60; line-height:1.75; }
+.pc-note { font-size:11.5px; color:var(--dim); margin-top:8px; font-style:italic; border-top:1px solid var(--border); padding-top:6px; }
+
+/* ══ CULTURE / JARGON CARDS ══ */
+.culture-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:10px; margin-bottom:20px;
+}
+.culture-card {
+  background: var(--bg2); border:1px solid var(--border);
+  border-left:3px solid; padding:14px 16px;
+}
+.cc-term { font-size:14px; font-weight:600; color:#e8dcc0; margin-bottom:3px; }
+.cc-phonetic { font-family:var(--mono); font-size:9px; color:var(--dim); letter-spacing:0.1em; margin-bottom:6px; }
+.cc-desc { font-size:12.5px; color:#6a6a60; line-height:1.7; }
+
+/* ══ LIFE STAGE (rank daily life) ══ */
+.life-stage {
+  display:flex; gap:14px; align-items:stretch; margin-bottom:10px;
+}
+.ls-badge {
+  font-family:var(--mono); font-size:10px; padding:10px 12px;
+  border:1px solid; min-width:72px; text-align:center;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:4px;
+}
+.ls-rank { font-size:15px; font-weight:700; }
+.ls-label { font-size:8px; letter-spacing:0.15em; opacity:0.7; }
+.ls-body {
+  flex:1; background:var(--bg2); border:1px solid var(--border);
+  padding:12px 16px; font-size:13px; line-height:1.8; color:#6a6a60;
+}
+.ls-body strong { color:var(--text); }
+
+/* ══ FACTION CARDS ══ */
+.faction-grid {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:10px; margin-bottom:20px;
+}
+.faction-card {
+  background:var(--bg2); border:1px solid var(--border);
+  border-top:2px solid; padding:16px;
+}
+.fc-name { font-size:14px; font-weight:600; color:#e8dcc0; margin-bottom:4px; }
+.fc-stance { font-family:var(--mono); font-size:9px; color:var(--dim); letter-spacing:0.12em; margin-bottom:8px; text-transform:uppercase; }
+.fc-desc { font-size:12.5px; color:#6a6a60; line-height:1.75; }
+.fc-key { font-size:11.5px; color:var(--dim); margin-top:8px; border-top:1px solid var(--border); padding-top:6px; }
+
+/* ══ DARK SIDE BOX ══ */
+.dark-box {
+  background: rgba(120,20,20,0.08);
+  border:1px solid rgba(180,40,40,0.2);
+  border-left:3px solid #8a2020;
+  padding:14px 16px; margin-bottom:10px;
+  font-size:13px; line-height:1.8; color:#7a5050;
+}
+.dark-box strong { color:#c08080; }
+.dark-box .dark-title {
+  font-family:var(--mono); font-size:9px; letter-spacing:0.25em;
+  color:#8a3030; margin-bottom:8px; text-transform:uppercase;
+}
+
+/* ══ LORE QUOTE ══ */
+.lore-quote {
+  border-left:2px solid var(--dim); padding:10px 16px;
+  margin:16px 0; font-style:italic;
+  font-size:13px; color:#5a5a52; line-height:1.8;
+}
+.lore-quote cite {
+  display:block; font-style:normal; font-family:var(--mono);
+  font-size:9px; color:var(--dim); letter-spacing:0.15em; margin-top:6px;
+}
+
+/* ══ SCHOOL DEEP CARD ══ */
+.school-deep {
+  background:var(--bg2); border:1px solid var(--border);
+  border-left:4px solid; padding:18px; margin-bottom:12px;
+}
+.sd-header { display:flex; align-items:baseline; gap:12px; margin-bottom:10px; flex-wrap:wrap; }
+.sd-icon { font-size:20px; }
+.sd-name { font-size:15px; font-weight:600; color:#e8dcc0; }
+.sd-type { font-family:var(--mono); font-size:9px; padding:2px 8px; border:1px solid; margin-left:auto; opacity:0.7; }
+.sd-body { font-size:13px; color:#6a6a60; line-height:1.8; }
+.sd-body strong { color:var(--text); }
+.sd-body em { color:#9a8a70; font-style:normal; }
+.sd-tags { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+.sd-tag { font-family:var(--mono); font-size:9px; padding:2px 8px; background:var(--bg3); border:1px solid var(--border); color:var(--dim); letter-spacing:0.1em; }
+
+/* ══ RIVALRY TABLE ══ */
+.rivalry-row {
+  display:flex; gap:0; margin-bottom:10px; overflow-x:auto;
+}
+.rv-cell {
+  flex:1; min-width:100px; padding:12px 10px;
+  background:var(--bg2); border:1px solid var(--border); border-right:none;
+  text-align:center; font-size:12px;
+}
+.rv-cell:last-child { border-right:1px solid var(--border); }
+.rv-label { font-family:var(--mono); font-size:8px; letter-spacing:0.15em; color:var(--dim); margin-bottom:4px; }
+.rv-val { font-size:13px; font-weight:600; }
+.rv-desc { font-size:11px; color:var(--dim); margin-top:4px; line-height:1.5; }
+
+/* ══ THREE-COL ══ */
+.three-col {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:10px;
+}
+@media(max-width:700px){ .three-col { grid-template-columns:1fr; } }
+
+/* ══ TIMELINE ══ */
+.timeline { display:flex; flex-direction:column; gap:0; margin-bottom:8px; }
+.tl-item { display:flex; gap:0; position:relative; padding-left:16px; margin-bottom:4px; }
+.tl-item::before { content:''; position:absolute; left:0; top:0; bottom:0; width:2px; background:rgba(255,255,255,0.08); }
+.tl-item::after { content:'●'; position:absolute; left:-5px; top:14px; font-size:8px; color:rgba(255,255,255,0.3); }
+.tl-item.tl-chu::after { color:var(--chu); }
+.tl-item.tl-mag::after { color:var(--mag); }
+.tl-item.tl-mar::after { color:var(--mar); }
+.tl-item.tl-kni::after { color:var(--kni); }
+.tl-item.tl-sha::after { color:var(--sha); }
+.tl-item.tl-hun::after { color:var(--hun); }
+.tl-item.tl-dru::after { color:var(--dru); }
+.tl-year { font-family:var(--mono); font-size:10px; color:var(--dim); min-width:72px; padding-top:14px; letter-spacing:.05em; flex-shrink:0; }
+.tl-content { background:var(--card); border:1px solid var(--border); padding:12px 14px; margin-bottom:6px; font-size:13px; line-height:1.8; color:var(--text); flex:1; }
+.tl-content strong { color:var(--hi); }
+
+/* ══ FACTION GRID ══ */
+.faction-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:10px; margin-bottom:8px; }
+.faction-card { background:var(--card); border:1px solid var(--border); padding:16px 18px; }
+.faction-name { font-size:15px; font-weight:700; color:var(--hi); margin-bottom:2px; }
+.faction-sub { font-family:var(--mono); font-size:9px; color:var(--dim); letter-spacing:.1em; margin-bottom:10px; }
+.faction-desc { font-size:13px; line-height:1.8; color:var(--text); margin-bottom:8px; }
+.faction-stance { font-size:12px; font-style:italic; color:var(--dim); border-top:1px solid var(--border); padding-top:8px; }
+
+/* ══ PERSON GRID ══ */
+.person-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px; margin-bottom:8px; }
+.person-card { background:var(--card); border:1px solid var(--border); padding:16px 18px; }
+.person-rank { font-family:var(--mono); font-size:9px; letter-spacing:.1em; margin-bottom:4px; }
+.person-name { font-size:17px; font-weight:700; color:var(--hi); margin-bottom:2px; }
+.person-en { font-family:var(--mono); font-size:10px; color:var(--dim); margin-bottom:10px; }
+.person-desc { font-size:13px; line-height:1.8; color:var(--text); margin-bottom:8px; }
+.person-trait { font-size:12px; color:var(--dim); border-top:1px solid var(--border); padding-top:8px; font-style:italic; }
+
+/* ══ CULTURE GRID ══ */
+.culture-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin-bottom:8px; }
+.culture-card { background:var(--card); border:1px solid var(--border); padding:14px 16px; }
+.culture-icon { font-size:20px; margin-bottom:8px; }
+.culture-name { font-size:14px; font-weight:700; color:var(--hi); margin-bottom:8px; }
+.culture-desc { font-size:12.5px; line-height:1.8; color:var(--text); }
+
+/* ══ DARK BOX ══ */
+.dark-box { background:rgba(0,0,0,0.3); border:1px solid rgba(255,255,255,0.06); padding:4px; margin-bottom:8px; }
+.dark-item { padding:14px 16px; border-bottom:1px solid rgba(255,255,255,0.04); }
+.dark-item:last-child { border-bottom:none; }
+.dark-title { font-family:var(--mono); font-size:11px; color:#c05050; letter-spacing:.05em; margin-bottom:8px; }
+.dark-desc { font-size:13px; line-height:1.85; color:#888; }
+
+/* ══ QI GRID ══ */
+.qi-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:10px; margin-bottom:8px; }
+.qi-card { background:var(--card); border:1px solid var(--border); padding:16px 18px; }
+.qi-title { font-size:14px; font-weight:700; color:var(--hi); margin-bottom:10px; }
+.qi-desc { font-size:13px; line-height:1.85; color:var(--text); }
+.qi-desc strong { color:var(--hi); }
+</style>
+</head>
+<body>
+<div class="root">
+
+<header>
+  <div class="header-seal">[ REINO DE FERRATH · OFFICIAL REGISTRY ]</div>
+  <h1>費拉斯王國 · 職業公會大典</h1>
+  <p>GUILD & PROFESSION COMPENDIUM · 完整職業體系設定集</p>
+</header>
+
+<!-- NAV -->
+<div class="nav-wrap">
+  <div class="nav-tabs" id="nav">
+    <button class="tab-btn active c-adv" onclick="switchTab(0)" style="border-bottom-color:var(--adv)">總覽</button>
+    <button class="tab-btn" onclick="switchTab(1)" style="">⚔ 冒險者公會</button>
+    <button class="tab-btn" onclick="switchTab(2)">🛡 騎士團</button>
+    <button class="tab-btn" onclick="switchTab(3)">🗡 盜賊公會</button>
+    <button class="tab-btn" onclick="switchTab(4)">🏹 狩獵者同盟</button>
+    <button class="tab-btn" onclick="switchTab(5)">✝ 聖教會</button>
+    <button class="tab-btn" onclick="switchTab(6)">⚔ 刀劍同盟</button>
+    <button class="tab-btn" onclick="switchTab(7)">👊 武藝山門</button>
+    <button class="tab-btn" onclick="switchTab(8)">🔨 手藝人行會</button>
+    <button class="tab-btn" onclick="switchTab(9)">🔮 魔法師學會</button>
+    <button class="tab-btn" onclick="switchTab(10)">🔗 委託關係網</button>
+    <button class="tab-btn" onclick="switchTab(11)">🌿 德魯伊圈</button>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ══════════════════════════════════════════════
+     PANEL 0 · 總覽
+══════════════════════════════════════════════ -->
+<div class="panel active" id="p0">
+  <div class="sec"><span class="sec-label c-adv">OVERVIEW</span><span class="sec-title">九大組織一覽</span><div class="sec-line"></div></div>
+  <div class="overview-grid">
+    <div class="ov-card bt-adv" onclick="switchTab(1)">
+      <div class="ov-icon">⚔️</div>
+      <div class="ov-name">冒險者公會</div>
+      <div class="ov-name-en">ADVENTURERS GUILD</div>
+      <div class="ov-desc">跨職業自由接案，最廣泛的委託媒介組織</div>
+    </div>
+    <div class="ov-card bt-kni" onclick="switchTab(2)">
+      <div class="ov-icon">🛡</div>
+      <div class="ov-name">費拉斯騎士團</div>
+      <div class="ov-name-en">ROYAL KNIGHTS ORDER</div>
+      <div class="ov-desc">王國直屬武力，貴族武士制度的核心</div>
+    </div>
+    <div class="ov-card bt-thi" onclick="switchTab(3)">
+      <div class="ov-icon">🗡</div>
+      <div class="ov-name">影齒盜賊公會</div>
+      <div class="ov-name-en">SHADOW FANG GUILD</div>
+      <div class="ov-desc">情報・竊盜・暗殺的地下秩序維持者</div>
+    </div>
+    <div class="ov-card bt-hun" onclick="switchTab(4)">
+      <div class="ov-icon">🏹</div>
+      <div class="ov-name">翠林狩獵者同盟</div>
+      <div class="ov-name-en">GREENWOOD HUNTERS</div>
+      <div class="ov-desc">弓箭手・追蹤者・野性魔物的守望者</div>
+    </div>
+    <div class="ov-card bt-chu" onclick="switchTab(5)">
+      <div class="ov-icon">✝</div>
+      <div class="ov-name">聖光教會</div>
+      <div class="ov-name-en">HOLY LUMINANT CHURCH</div>
+      <div class="ov-desc">治癒・祈禱・淨化，信仰與神術的守護者</div>
+    </div>
+    <div class="ov-card bt-bla" onclick="switchTab(6)">
+      <div class="ov-icon">⚔</div>
+      <div class="ov-name">鐵血刀劍同盟</div>
+      <div class="ov-name-en">IRON BLADE ALLIANCE</div>
+      <div class="ov-desc">各劍術門派聯盟，武藝傳承與流派競技</div>
+    </div>
+    <div class="ov-card bt-mar" onclick="switchTab(7)">
+      <div class="ov-icon">👊</div>
+      <div class="ov-name">鐵拳武藝山門</div>
+      <div class="ov-name-en">IRON FIST MOUNTAIN GATE</div>
+      <div class="ov-desc">徒手武術・拳法・體術的求道者聖地</div>
+    </div>
+    <div class="ov-card bt-cra" onclick="switchTab(8)">
+      <div class="ov-icon">🔨</div>
+      <div class="ov-name">百工手藝人行會</div>
+      <div class="ov-name-en">CRAFTSMEN GUILD</div>
+      <div class="ov-desc">鐵匠・木匠・裁縫・釀造，生產職業聯合體</div>
+    </div>
+    <div class="ov-card bt-mag" onclick="switchTab(9)">
+      <div class="ov-icon">🔮</div>
+      <div class="ov-name">奧術魔法師學會</div>
+      <div class="ov-name-en">ARCANE MAGES SOCIETY</div>
+      <div class="ov-desc">魔法研究・術式認證・法術職業的最高殿堂</div>
+    </div>
+    <div class="ov-card bt-dru" onclick="switchTab(11)">
+      <div class="ov-icon">🌿</div>
+      <div class="ov-name">蓋亞德魯伊圈</div>
+      <div class="ov-name-en">GAIA DRUID CIRCLE</div>
+      <div class="ov-desc">自然神的代言人，比所有組織都更古老的存在</div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="sec-label c-adv">SYSTEM</span><span class="sec-title">世界觀：組織間關係圖</span><div class="sec-line"></div></div>
+  <div class="info-box">
+    <strong>冒險者公會</strong>是整個委託生態系的<strong>中立樞紐</strong>，任何組織皆可透過公會發佈委託，也接受各組織成員跨界接案。<br><br>
+    <strong>王國</strong>透過<strong>騎士團</strong>行使直接武力，但邊境事務、魔物討伐、情報偵察等高風險任務仍大量仰賴冒險者公會外包處理，因為維持常備騎士的成本遠高於委託費用。<br><br>
+    <strong>聖光教會</strong>與任何組織保持中立，但優先為聖職人員提供補給站服務，同時對盜賊公會的部分行為睜一隻眼閉一隻眼（因為教會也需要情報網絡）。<br><br>
+    <strong>魔法師學會</strong>技術上獨立，但實際上與王國有深度財政往來。各地方門派（刀劍同盟、武藝山門）態度最為獨立，不接受王國直接指揮。
+  </div>
+
+  <div class="sec"><span class="sec-label c-adv">RANK</span><span class="sec-title">冒險者公會 · 通用等級系統</span><div class="sec-line"></div></div>
+  <div class="rank-row">
+    <div class="rank-cell"><div class="rank-icon">⬛</div><div class="rank-name">IRON</div><div class="rank-label" style="color:#888">鐵階</div></div>
+    <div class="rank-cell"><div class="rank-icon">🟫</div><div class="rank-name">BRONZE</div><div class="rank-label" style="color:#c87040">銅階</div></div>
+    <div class="rank-cell"><div class="rank-icon">⬜</div><div class="rank-name">SILVER</div><div class="rank-label" style="color:#aab0c0">銀階</div></div>
+    <div class="rank-cell"><div class="rank-icon">🟡</div><div class="rank-name">GOLD</div><div class="rank-label" style="color:var(--adv)">金階</div></div>
+    <div class="rank-cell"><div class="rank-icon">💠</div><div class="rank-name">PLATINUM</div><div class="rank-label" style="color:#80d0e8">白金</div></div>
+    <div class="rank-cell"><div class="rank-icon">💎</div><div class="rank-name">MITHRIL</div><div class="rank-label" style="color:#a080ff">秘銀</div></div>
+    <div class="rank-cell"><div class="rank-icon">👁</div><div class="rank-name">MYTHIC</div><div class="rank-label" style="color:#ff8060">神話</div></div>
+  </div>
+  <div class="info-box">此等級系統<strong>僅通用於冒險者公會</strong>。各職業組織擁有獨立的晉升制度，但晉升至<strong>銀階以上</strong>的冒險者，持牌等同於各組織的「中級會員」資格，可享受交叉服務（如免費使用教會的初階治療、以折扣價請魔法師附魔等）。</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 1 · 冒險者公會
+══════════════════════════════════════════════ -->
+<div class="panel" id="p1">
+  <div class="guild-hero">
+    <div class="guild-emblem">⚔️</div>
+    <div class="guild-info">
+      <div class="guild-tag c-adv">ADVENTURERS GUILD · 中立民間組織</div>
+      <div class="guild-name" style="color:var(--adv)">冒險者公會</div>
+      <div class="guild-motto">「無論出身，只論實力與信用。」</div>
+      <div class="guild-meta">
+        <span class="meta-item">創立 <span>王曆 214年</span></span>
+        <span class="meta-item">性質 <span>完全中立・跨王國認可</span></span>
+        <span class="meta-item">總部 <span>帝都・克羅薩</span></span>
+        <span class="meta-item">主要收入 <span>委託仲介手續費 (15%)</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="sec-label c-adv">RANKS</span><span class="sec-title">七階等級制度</span><div class="sec-line"></div></div>
+  <table class="rel-table">
+    <tr><th>階位</th><th>代稱</th><th>入門條件</th><th>主要任務範疇</th><th>特殊權限</th></tr>
+    <tr><td>鐵階 F</td><td>新手・無職</td><td>年滿13歲・繳交登記費</td><td>採集、搬運、滅蟲、雜役</td><td>無</td></tr>
+    <tr><td>銅階 E</td><td>見習冒險者</td><td>完成5件鐵階任務・公會考核</td><td>低階魔物討伐、護衛輔助</td><td>公會宿舍折扣</td></tr>
+    <tr><td>銀階 D</td><td>正式冒險者</td><td>中階魔物討伐測試・隊伍推薦</td><td>遺跡探索、中階討伐、護送</td><td>跨組織身份認可</td></tr>
+    <tr><td>金階 C</td><td>熟練冒險者</td><td>獨立任務成功率80%+・公開試煉</td><td>高危地帶勘探、要人護衛</td><td>王都支部入會資格</td></tr>
+    <tr><td>白金 B</td><td>精英冒險者</td><td>高階魔物討伐認定・各組織推薦</td><td>高階魔物・遺跡核心・國際委託</td><td>王國特別任命資格</td></tr>
+    <tr><td>秘銀 A</td><td>傳說冒險者</td><td>公會長直接認可・全票通過</td><td>危機事件・災難級魔物</td><td>冒險者評議會席位</td></tr>
+    <tr><td>神話 S</td><td>英雄</td><td>史詩級功績・跨國認可</td><td>世界威脅等級事件</td><td>不受任何國家管轄</td></tr>
+  </table>
+
+  <div class="sec"><span class="sec-label c-adv">SKILLS</span><span class="sec-title">冒險者職業技能（主要分類）</span><div class="sec-line"></div></div>
+  <div class="skill-grid">
+    <div class="skill-card bl-adv">
+      <div class="sk-top"><span class="sk-icon">⚔</span><span class="sk-name">前線戰鬥</span><span class="sk-rank">VANGUARD</span></div>
+      <div class="sk-desc">近身戰鬥核心職能。包含：<br>・<strong>挑釁</strong>：吸引魔物仇恨，保護後排<br>・<strong>破甲斬</strong>：削減目標防禦值，持續效果<br>・<strong>戰場直覺</strong>：戰鬥中自動鎖定弱點位置<br>・<strong>鬥氣覺醒</strong>：短時大幅提升攻擊力，有冷卻</div>
+      <span class="sk-type c-adv">ACTIVE</span>
+    </div>
+    <div class="skill-card bl-adv">
+      <div class="sk-top"><span class="sk-icon">🏹</span><span class="sk-name">遠程支援</span><span class="sk-rank">RANGER</span></div>
+      <div class="sk-desc">弓箭・投擲・魔法遠程的統合技能組。<br>・<strong>精準狙擊</strong>：停止移動蓄力，射程與穿透大幅提升<br>・<strong>連射術</strong>：一秒內射出三支箭，精度降低<br>・<strong>追蹤箭</strong>：箭矢帶有微量魔力，命中後可感知位置<br>・<strong>陷阱設置</strong>：布置延遲觸發的物理或魔力陷阱</div>
+      <span class="sk-type c-hun">ACTIVE</span>
+    </div>
+    <div class="skill-card bl-adv">
+      <div class="sk-top"><span class="sk-icon">🧪</span><span class="sk-name">生存技術</span><span class="sk-rank">SURVIVAL</span></div>
+      <div class="sk-desc">野外長期作戰的基礎能力組合。<br>・<strong>藥草辨識</strong>：識別可採集植物的等級與效用<br>・<strong>野外紮營</strong>：減少休息所需時間，提升回復效率<br>・<strong>氣息壓制</strong>：降低被魔物察覺的機率<br>・<strong>地形感知</strong>：快速識別地形優勢與逃跑路線</div>
+      <span class="sk-type c-hun">PASSIVE / ACTIVE</span>
+    </div>
+    <div class="skill-card bl-adv">
+      <div class="sk-top"><span class="sk-icon">🛡</span><span class="sk-name">防衛支撐</span><span class="sk-rank">GUARDIAN</span></div>
+      <div class="sk-desc">保護隊友、穩定戰線的專業技能。<br>・<strong>大盾壁</strong>：完全格擋一次攻擊，無視傷害值<br>・<strong>庇護光環</strong>：被動降低周圍友方受到的傷害<br>・<strong>反震</strong>：格擋成功後立即反擊，機率觸發<br>・<strong>鋼鐵意志</strong>：HP歸零時一次保留1點，每天一次</div>
+      <span class="sk-type c-kni">PASSIVE / ACTIVE</span>
+    </div>
+    <div class="skill-card bl-adv">
+      <div class="sk-top"><span class="sk-icon">💉</span><span class="sk-name">補給・輔助</span><span class="sk-rank">SUPPORT</span></div>
+      <div class="sk-desc">非戰鬥職能但不可或缺的支援技能。<br>・<strong>急救處置</strong>：戰鬥中穩定重傷，防止流血死亡<br>・<strong>狀態解除</strong>：清除毒・麻痺・燒傷等異常狀態<br>・<strong>強化藥調配</strong>：利用採集材料臨時調製補強藥劑<br>・<strong>目標分析</strong>：觀察後獲取魔物弱點情報</div>
+      <span class="sk-type c-adv">ACTIVE</span>
+    </div>
+    <div class="skill-card bl-adv">
+      <div class="sk-top"><span class="sk-icon">🎭</span><span class="sk-name">社交・情報</span><span class="sk-rank">SCOUT</span></div>
+      <div class="sk-desc">情報蒐集與社會滲透的灰色技能組。<br>・<strong>諜報術</strong>：在不引起懷疑的情況下套取情報<br>・<strong>偽裝</strong>：改變外貌與舉止，通過簡單身份核查<br>・<strong>街頭情報網</strong>：在城市中快速定位情報販子<br>・<strong>談判術</strong>：提升委託報酬與採購折扣</div>
+      <span class="sk-type c-thi">ACTIVE</span>
+    </div>
+  </div>
+
+  <div class="sec"><span class="sec-label c-adv">EXAM</span><span class="sec-title">升階考核流程（以鐵→銅為例）</span><div class="sec-line"></div></div>
+  <div class="exam-flow">
+    <div class="exam-step"><div class="es-num">STEP 01</div><div class="es-icon">📋</div><div class="es-name">申請資格審查</div><div class="es-desc">確認完成任務數量與信用評分</div></div>
+    <div class="exam-step"><div class="es-num">STEP 02</div><div class="es-icon">📝</div><div class="es-name">筆試</div><div class="es-desc">魔物知識、地圖判讀、規則法規</div></div>
+    <div class="exam-step"><div class="es-num">STEP 03</div><div class="es-icon">⚔</div><div class="es-name">實技考核</div><div class="es-desc">對抗訓練魔物或模擬戰鬥測試</div></div>
+    <div class="exam-step"><div class="es-num">STEP 04</div><div class="es-icon">🗣</div><div class="es-name">面談評審</div><div class="es-desc">公會副長與兩名同階冒險者評審</div></div>
+    <div class="exam-step"><div class="es-num">STEP 05</div><div class="es-icon">🏅</div><div class="es-name">等級牌授予</div><div class="es-desc">儀式性授牌，公告公會佈告欄</div></div>
+  </div>
+  <div class="info-box">
+    <strong>特別規則</strong>：金階以上的升階沒有固定流程，改為「<strong>功績認定制</strong>」——需要完成至少一件具有里程碑意義的事件（討伐高階魔物、解決國家危機等），由公會評議委員會全票通過。<br>
+    <strong>降階規則</strong>：連續三個月無接案、或任務失敗率超過40%、或違反公會守則，均可能被強制降階或吊銷牌照。
+  </div>
+
+  <!-- ── HISTORY ── -->
+  <div class="sec"><span class="sec-label c-adv">HISTORY</span><span class="sec-title">起源與歷史</span><div class="sec-line"></div></div>
+  <div class="timeline">
+    <div class="tl-item highlight">
+      <div class="tl-year">王曆 214年</div>
+      <div class="tl-title">公會創立——「流浪者條約」</div>
+      <div class="tl-desc">費拉斯第二次魔物大潮後，大量失去家園的退伍軍人、流亡貴族與流浪者充斥各城市。王室無力安置，邊境治安崩潰。時任國王與七名代表人物簽訂「流浪者條約」：國家授予組織中立地位，組織承擔邊境魔物討伐與危機應對。公會由此誕生，最初總部設於邊境小城，非帝都。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">王曆 251年</div>
+      <div class="tl-title">「黑牌事件」——第一次內部危機</div>
+      <div class="tl-desc">一支金階隊伍接受封印委託，暗殺了一名貴族。事後查明委託方是另一貴族家族，但公會因「接案自由」原則無法明確拒絕此類委託。事件迫使公會立法：「封印委託禁止以人類為直接傷害目標」。違反者終身除名，委託方列黑名單。此後公會設立獨立仲裁委員會。</div>
+    </div>
+    <div class="tl-item highlight">
+      <div class="tl-year">王曆 312年</div>
+      <div class="tl-title">「三城公約」——跨王國認可</div>
+      <div class="tl-desc">費拉斯、鄰國卡薩蘭、東部城邦聯盟三方共同承認公會的跨境中立地位，公會牌照在三國境內通用。此後公會快速擴張，各大城市設立分部，總部遷至帝都克羅薩。這是公會從「地方組織」變為「大陸級機構」的轉折點。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">王曆 389年</div>
+      <div class="tl-title">「灰色年代」——腐敗高峰期</div>
+      <div class="tl-desc">公會擴張過快，地方分部脫離總部管控。多起金階冒險者與貴族勾結操縱委託報酬、壓低低階冒險者薪資的醜聞曝光。史稱「灰色年代」。公會內部改革派主導清洗，建立信用評分公開制度與分部審計制度，但灰色地帶從未完全消失。</div>
+    </div>
+    <div class="tl-item highlight">
+      <div class="tl-year">王曆 421年（當前）</div>
+      <div class="tl-title">帝國擴張——公會面臨最大壓力</div>
+      <div class="tl-desc">沃爾格拉斯帝國推進，要求各城市公會分部提交成員名冊並接受帝國監管。公會總部以「中立條款」拒絕，但邊境分部已有三處被迫配合。克萊恩分部是目前頂住壓力的最前線之一。</div>
+    </div>
+  </div>
+
+  <!-- ── RANK DAILY LIFE ── -->
+  <div class="sec"><span class="sec-label c-adv">LIFE</span><span class="sec-title">每個等級——真實的生活</span><div class="sec-line"></div></div>
+  <div class="life-stage">
+    <div class="ls-badge c-adv" style="border-color:#555;color:#888;">
+      <span class="ls-rank" style="color:#888">F</span><span class="ls-label">鐵階</span>
+    </div>
+    <div class="ls-body"><strong>麵包錢的人。</strong>大通鋪，六個人一間，搶最靠近爐火的床。接的任務叫「麵包錢委託」——夠今天吃飯，不夠存下明天。大多數鐵階在這裡待不過三個月就離開了，不是升階，是放棄。真正的問題不是危險，是<strong>那種「可能自己根本不適合這行」的沉默懷疑</strong>，每天夜裡都在啃你。真正撐過去的，不是最強的那個，是睡著前最後一個不後悔自己在這裡的那個。</div>
+  </div>
+  <div class="life-stage">
+    <div class="ls-badge c-adv" style="border-color:#c87040;color:#c87040;">
+      <span class="ls-rank">E</span><span class="ls-label">銅階</span>
+    </div>
+    <div class="ls-body"><strong>第一道篩選之後還在的人。</strong>開始有了「我可能真的能在這行待下去」的感覺，但也開始見到鐵階新人的臉，想起自己一個月前的樣子。有人選擇回頭拉一把，有人選擇不看。報酬夠租一張獨立的床了，但大部分人仍然在合租，因為<strong>存錢才是唯一的安全感</strong>。第一次看見同伴受傷，第一次意識到「今天是我，明天可能是你」不是說說而已。</div>
+  </div>
+  <div class="life-stage">
+    <div class="ls-badge c-adv" style="border-color:#aab0c0;color:#aab0c0;">
+      <span class="ls-rank">D</span><span class="ls-label">銀階</span>
+    </div>
+    <div class="ls-body"><strong>身份真正成立的時刻。</strong>跨組織認可讓你第一次感覺到「這個世界把你當個人在對待」——教會可以免費包紮，手藝人行會給你折扣，酒館老闆不再用「你這個冒險者」的語氣叫你。有了自己的房間，也有了自己的裝備，不再是借來的。但也是在這個等級，<strong>第一次有人死在你旁邊</strong>。不是在你看不見的任務，是在你面前，然後你要繼續。</div>
+  </div>
+  <div class="life-stage">
+    <div class="ls-badge c-adv" style="border-color:var(--adv);color:var(--adv);">
+      <span class="ls-rank">C</span><span class="ls-label">金階</span>
+    </div>
+    <div class="ls-body"><strong>稀有到讓人回頭看的等級。</strong>走在街上，普通人不認識你，但同行認識。開始接到「不能失敗」的委託——不是因為會被降階，是因為失敗了後面有真實的人命。你有了選擇接哪個案的資格，這個資格反而比什麼都重。<strong>大多數人在這裡待一輩子</strong>，不是因為不夠強，是因為白金代表的是一條不同的路，很多人在金階想清楚了，不想走那條路。</div>
+  </div>
+  <div class="life-stage">
+    <div class="ls-badge c-adv" style="border-color:#80d0e8;color:#80d0e8;">
+      <span class="ls-rank">B</span><span class="ls-label">白金</span>
+    </div>
+    <div class="ls-body"><strong>不再需要接案的人，但還是會接。</strong>報酬足以在城裡置產，王室任命資格讓你可以拒絕任何你想拒絕的事。真正的問題開始變成：<strong>為什麼繼續？</strong>有些人在這裡找到了答案，那個答案讓他們繼續往上走。有些人找不到，就在白金待著，活得比任何人都好，也比任何人都空。</div>
+  </div>
+  <div class="life-stage">
+    <div class="ls-badge c-adv" style="border-color:#a080ff;color:#a080ff;">
+      <span class="ls-rank">A+</span><span class="ls-label">秘銀/神話</span>
+    </div>
+    <div class="ls-body"><strong>傳說級的孤獨。</strong>這個等級的人，同階者屈指可數，真正能對等交流的更少。能力讓你解決任何問題，但也讓你開始無法關心小問題。世界開始以一種普通人看不見的尺度在你面前展開，那個尺度讓你清醒，也讓你<strong>再也沒辦法回到從前那種簡單的滿足感</strong>。大多數這個等級的人，一生中有過至少一次想放棄所有頭銜、回到鐵階重新開始的念頭。</div>
+  </div>
+
+  <!-- ── FACTIONS ── -->
+  <div class="sec"><span class="sec-label c-adv">FACTIONS</span><span class="sec-title">公會內部三大派系</span><div class="sec-line"></div></div>
+  <div class="faction-grid">
+    <div class="faction-card bt-adv">
+      <div class="fc-name">⚖ 中立務實派</div>
+      <div class="fc-stance">NEUTRALIST · 目前主導派系</div>
+      <div class="fc-desc">公會的最大派系，主張「公會永遠中立，不介入任何政治」。他們的核心信念是：只要公會還有中立地位，任何委託方都還需要它，公會就還有價值和保護。他們是現任公會長的支持基礎，在帝國擴張壓力下，他們傾向配合到最低限度來換取組織的生存。</div>
+      <div class="fc-key">核心人物：公會長・瓦雷諾（Vareno）</div>
+    </div>
+    <div class="faction-card" style="border-top-color:#c84040">
+      <div class="fc-name">🔥 改革擴張派</div>
+      <div class="fc-stance">EXPANSIONIST · 在野勢力</div>
+      <div class="fc-desc">認為公會過度依賴「中立」這塊招牌，是懦弱的偽裝。主張公會應當主動參與政治，支持反抗帝國的城市，以公會的力量影響大陸局勢。在成員中有深厚的草根支持，特別是白金以下、曾在帝國佔領區受過損失的冒險者。被中立派稱為「會讓公會消失的人」。</div>
+      <div class="fc-key">核心人物：白金階・艾雷（Aile），克萊恩分部實際話事人</div>
+    </div>
+    <div class="faction-card" style="border-top-color:#4a70c8">
+      <div class="fc-name">🌑 暗流保守派</div>
+      <div class="fc-stance">OLD GUARD · 幕後勢力</div>
+      <div class="fc-desc">公會最老的一批人，見過「灰色年代」的腐敗與清洗。他們不信任任何理想，認為公會只是一門生意，生意就要利潤最大化。表面上支持中立，實際上和多方勢力都有私下往來。他們是封印委託和灰色委託的主要運作者，也是公會最難被清洗的那部分人。</div>
+      <div class="fc-key">核心人物：不公開，但多為退役高階冒險者轉任的行政職位</div>
+    </div>
+  </div>
+
+  <!-- ── KEY PERSONS ── -->
+  <div class="sec"><span class="sec-label c-adv">PERSONS</span><span class="sec-title">關鍵人物</span><div class="sec-line"></div></div>
+  <div class="person-grid">
+    <div class="person-card bt-adv">
+      <div class="pc-header"><span class="pc-name">雷柏</span><span class="pc-rank c-adv">B · 白金階</span></div>
+      <div class="pc-role">RAIBER · 克萊恩分部頭號戰力</div>
+      <div class="pc-desc">二十年資歷，做過幾乎所有等級的事。性格直接，不說廢話，看人很准。表面上是中立派，但他在乎的不是派系，是人——他認識的人。克萊恩分部的夜間緊急出動幾乎由他主導。對新人少有特別關注，但他注意到卡塔納，說明他在這個年紀已經很少被東西「驚到」了。</div>
+      <div class="pc-note">「二十年在這行，沒見過類似的出刀。」</div>
+    </div>
+    <div class="person-card bt-adv">
+      <div class="pc-header"><span class="pc-name">卡頓</span><span class="pc-rank c-adv">C+ · 金階</span></div>
+      <div class="pc-role">KATON · 克萊恩分部測評主任</div>
+      <div class="pc-desc">短髮，看人的方式像在評估一件工具的使用價值，不帶感情色彩。不是冷漠，是那種「我有限的時間要用在對的地方」的人。對不標準的東西有直覺性的興趣，但不會輕易說出口。是克萊恩分部改革擴張派的重要基層支持者，但她不參與派系政治，只是不信任中立派「拿原則換安全感」的思路。</div>
+      <div class="pc-note">跟蕾娜一樣——評估的眼神，不帶敵意，只是準確。</div>
+    </div>
+    <div class="person-card bt-adv">
+      <div class="pc-header"><span class="pc-name">艾雷</span><span class="pc-rank c-adv">B · 白金階</span></div>
+      <div class="pc-role">AILE · 克萊恩分部實際話事人</div>
+      <div class="pc-desc">名義上是分部副部長，實際上大多數決策都要問過她才算數。三十幾歲，出身帝國邊境的難民家庭，少年時的流亡經歷讓她對帝國的擴張有一種骨子裡的抵觸，帝國官員每次踏進克萊恩公會的大門，她就在那扇門的另一側。是改革擴張派的精神領袖，但她夠聰明，不讓自己變成靶子。</div>
+      <div class="pc-note">她在克萊恩分部的規矩：「你可以不選邊，但你沒辦法假裝沒有邊。」</div>
+    </div>
+    <div class="person-card bt-adv">
+      <div class="pc-header"><span class="pc-name">歐德曼</span><span class="pc-rank c-adv">— · 行政</span></div>
+      <div class="pc-role">OLDMAN · 克萊恩分部資深接待</div>
+      <div class="pc-desc">已在接待台後面站了二十三年的老人，不是冒險者出身。熟悉所有的規則漏洞，也熟悉所有的灰色地帶。他哪個派系的人都認識，哪個派系的事都知道，但他從不開口說別人的事。有人說他是保守派的眼線，有人說他只是個不想惹麻煩的老人。真相可能兩者都是。</div>
+      <div class="pc-note">「我只負責把委託放上板子，結果是你們的事。」</div>
+    </div>
+  </div>
+
+  <!-- ── CULTURE & JARGON ── -->
+  <div class="sec"><span class="sec-label c-adv">CULTURE</span><span class="sec-title">江湖氣與不成文規矩</span><div class="sec-line"></div></div>
+  <div class="info-box">
+    冒險者公會有一套沒有人明文寫下、但每個老手都知道的規矩。新人必須靠觀察和犯錯來學習，因為沒有人會主動教你這些——那是你「是不是這行的人」的篩選器之一。
+  </div>
+  <div class="culture-grid">
+    <div class="culture-card bl-adv">
+      <div class="cc-term">搶板子</div>
+      <div class="cc-phonetic">BOARD-RUSH · 不成文禁忌</div>
+      <div class="cc-desc">在委託板剛更新的時候，搶在別人前面連續取走三張以上委託的行為。技術上合法，但會被視為「不懂規矩」。通常只有在飢餓邊緣的鐵階新人才會這樣做，老手看見了會假裝沒看見，但心裡已經標記了這個人。</div>
+    </div>
+    <div class="culture-card bl-adv">
+      <div class="cc-term">買牌</div>
+      <div class="cc-phonetic">BUYING RANK · 灰色行為</div>
+      <div class="cc-desc">用金錢或關係讓評審委員在考核時放水，達到不應有的等級。在公會是嚴禁行為，但在「灰色年代」後從未完全消失。高階冒險者之間流傳的黑話：「他的牌是買的」意指這個人的實力配不上等級，在野外會是危險的隊友。</div>
+    </div>
+    <div class="culture-card bl-adv">
+      <div class="cc-term">掛單</div>
+      <div class="cc-phonetic">HANGING TICKET · 業界說法</div>
+      <div class="cc-desc">接了委託但長期不完成、也不退回，讓委託懸在空中的行為。會嚴重損傷信用評分，三次掛單等同強制降階。但有些特殊情況（任務超出預期難度、委託方消失）會被仲裁委員會豁免，是公會裡最常見的糾紛來源之一。</div>
+    </div>
+    <div class="culture-card bl-adv">
+      <div class="cc-term">開鍋</div>
+      <div class="cc-phonetic">OPENING THE POT · 隱語</div>
+      <div class="cc-desc">指接受封印委託、但在執行過程中私下向委託方以外的人透露任務內容的行為。嚴重違反公會守則，一旦確認永久除名。但「開鍋」這個詞在私下交流中也被冒險者之間用來形容「說了不該說的事」，不一定是違規語境。</div>
+    </div>
+    <div class="culture-card bl-adv">
+      <div class="cc-term">踩板</div>
+      <div class="cc-phonetic">BOARD STEPPING · 嚴重禁忌</div>
+      <div class="cc-desc">接走另一名冒險者已經「意向但還沒正式取下」的委託。意向取委託是非正式慣例（用手指在委託紙上停留幾秒），不受法規保護，但踩板行為會讓你在整個分部被排斥。是引發公會鬥毆最常見的導火線之一。</div>
+    </div>
+    <div class="culture-card bl-adv">
+      <div class="cc-term">壓艙石</div>
+      <div class="cc-phonetic">BALLAST · 隊伍角色</div>
+      <div class="cc-desc">一支隊伍裡那個沒有明顯特長、但什麼都能做一點的人。表面上是輕蔑，實際上老手知道壓艙石是最難被替換的成員——因為他是讓整支隊伍能在任何情況下不散的那個人。被一支優秀的隊伍稱為「壓艙石」，是真正的稱讚。</div>
+    </div>
+  </div>
+
+  <div class="lore-quote">
+    「委託板是公平的。它不在乎你是誰，只在乎你能做什麼，以及你願不願意去。其他的，都是你自己的事。」
+    <cite>— 不知名的公會接待員，克萊恩分部</cite>
+  </div>
+
+  <!-- ── DARK SIDE ── -->
+  <div class="sec"><span class="sec-label c-adv">SHADOWS</span><span class="sec-title">見不得光的那面</span><div class="sec-line"></div></div>
+  <div class="dark-box">
+    <div class="dark-title">⚠ 信用評分操縱</div>
+    各分部的信用評分系統由分部行政員工手動記錄，在電子化核查機制不存在的費拉斯，這個系統完全依賴人的誠信。保守派掌握多個分部的行政人員，據傳有能力在不留明顯痕跡的情況下，緩慢壓低特定冒險者的信用評分，讓他們慢慢無法接到高級委託，最終被迫離開公會。這種手段從未被正式調查，因為每一筆記錄單獨看都是合規的。
+  </div>
+  <div class="dark-box">
+    <div class="dark-title">⚠ 封印委託的真正用途</div>
+    封印委託制度的設計初衷是保護敏感商業信息，但它實際上是灰色委託最常用的掩護。「物品回收」可能是竊盜，「目標追蹤」可能是預謀傷害，「場所清空」可能是驅趕平民。公會仲裁委員會名義上負責審查，但保守派在委員會裡有足夠的席位，確保大多數有利潤的封印委託能順利通過審核。
+  </div>
+  <div class="dark-box">
+    <div class="dark-title">⚠ 「鐵階清洗」——不被記錄的死亡</div>
+    每年都有一定比例的鐵階冒險者在任務中消失。大多數案例被記錄為「任務失敗・生還未知」，公會依規定等待三個月後關閉案件。但在某些分部，保守派把這個等待期當作灰色委託的消耗品——把高風險、低回報、沒人願意接的危險委託包裝成E級任務，讓毫無經驗的鐵階去做。死了，是統計數字。沒死，算他們運氣好。沒有人被追責，因為委託本身的等級標示是「合規」的。
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 2 · 騎士團
+══════════════════════════════════════════════ -->
+<div class="panel" id="p2">
+  <div class="guild-hero">
+    <div class="guild-emblem">🛡</div>
+    <div class="guild-info">
+      <div class="guild-tag c-kni">ROYAL KNIGHTS ORDER · 王國直屬</div>
+      <div class="guild-name" style="color:var(--kni)">費拉斯皇家騎士團</div>
+      <div class="guild-motto">「以劍護王，以命衛民。」</div>
+      <div class="guild-meta">
+        <span class="meta-item">隸屬 <span>費拉斯王室直轄</span></span>
+        <span class="meta-item">招募 <span>貴族子弟優先，平民需戰功推薦</span></span>
+        <span class="meta-item">分支 <span>皇宮近衛・邊境守備・聖騎士派</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="sec-label c-kni">RANKS</span><span class="sec-title">騎士階位系統</span><div class="sec-line"></div></div>
+  <table class="rel-table">
+    <tr><th>階位</th><th>稱號</th><th>職能</th><th>所需條件</th></tr>
+    <tr><td>見習騎士</td><td>Squire</td><td>服侍騎士・基礎訓練・雜役</td><td>年滿14歲・貴族背景或戰功保薦</td></tr>
+    <tr><td>騎士候補</td><td>Knight Initiate</td><td>邊境巡邏、低階任務協助</td><td>三年見習期・劍術測試合格</td></tr>
+    <tr><td>正式騎士</td><td>Knight</td><td>戰場前線、城鎮守備</td><td>授劍儀式・效忠宣誓</td></tr>
+    <tr><td>騎士中士</td><td>Knight Sergeant</td><td>帶領小隊・基地管理</td><td>五年以上・戰功積累</td></tr>
+    <tr><td>騎士長</td><td>Knight Commander</td><td>地方騎士團指揮</td><td>貴族認可・王室任命</td></tr>
+    <tr><td>皇家聖騎士</td><td>Paladin</td><td>王室護衛・特殊任務</td><td>神術適性・教會認定・王室直選</td></tr>
+    <tr><td>大騎士長</td><td>Grand Commander</td><td>全國騎士團最高指揮</td><td>唯一席位・王命任命</td></tr>
+  </table>
+
+  <div class="sec"><span class="sec-label c-kni">SKILLS</span><span class="sec-title">騎士職業技能</span><div class="sec-line"></div></div>
+  <div class="skill-grid">
+    <div class="skill-card bl-kni">
+      <div class="sk-top"><span class="sk-icon">🛡</span><span class="sk-name">鐵壁防禦</span><span class="sk-rank">GUARDIAN</span></div>
+      <div class="sk-desc">・<strong>聖盾格擋</strong>：格擋魔法攻擊，反射部分傷害<br>・<strong>護衛宣言</strong>：強制轉移指定目標受到的攻擊<br>・<strong>不動如山</strong>：進入完全防禦姿態，移動歸零但免傷</div>
+      <span class="sk-type c-kni">ACTIVE</span>
+    </div>
+    <div class="skill-card bl-kni">
+      <div class="sk-top"><span class="sk-icon">⚔</span><span class="sk-name">騎士劍術</span><span class="sk-rank">SWORD ART</span></div>
+      <div class="sk-desc">・<strong>十字斬</strong>：縱橫兩刀連擊，可破開防禦姿態<br>・<strong>突刺貫穿</strong>：集中力道的直刺，可貫穿薄甲<br>・<strong>旋風劍</strong>：以自身為軸心的範圍攻擊</div>
+      <span class="sk-type c-kni">ACTIVE</span>
+    </div>
+    <div class="skill-card bl-kni">
+      <div class="sk-top"><span class="sk-icon">✨</span><span class="sk-name">聖光神術</span><span class="sk-rank">HOLY · 聖騎士限定</span></div>
+      <div class="sk-desc">・<strong>聖光灼燒</strong>：對不死族與邪魔類魔物造成額外傷害<br>・<strong>神聖庇護</strong>：為指定對象附上短時免傷護盾<br>・<strong>驅魔令</strong>：驅散低階魔物群，範圍效果</div>
+      <span class="sk-type c-chu">ACTIVE · 需信仰值</span>
+    </div>
+    <div class="skill-card bl-kni">
+      <div class="sk-top"><span class="sk-icon">🐎</span><span class="sk-name">騎乘戰術</span><span class="sk-rank">CAVALRY</span></div>
+      <div class="sk-desc">・<strong>突騎衝鋒</strong>：騎馬高速衝入敵陣，附帶擊飛效果<br>・<strong>戰馬共鳴</strong>：與坐騎建立默契，指令傳達無需聲音<br>・<strong>馬上格鬥</strong>：騎乘狀態下的格鬥技不受懲罰</div>
+      <span class="sk-type c-kni">ACTIVE</span>
+    </div>
+  </div>
+
+  <div class="sec"><span class="sec-label c-kni">EXAM</span><span class="sec-title">入團考核</span><div class="sec-line"></div></div>
+  <div class="exam-flow">
+    <div class="exam-step"><div class="es-num">第一關</div><div class="es-icon">📜</div><div class="es-name">出身審查</div><div class="es-desc">貴族推薦書或平民戰功證明文件</div></div>
+    <div class="exam-step"><div class="es-num">第二關</div><div class="es-icon">⚔</div><div class="es-name">武術對抗</div><div class="es-desc">與現役騎士候補進行三回合比武</div></div>
+    <div class="exam-step"><div class="es-num">第三關</div><div class="es-icon">🐎</div><div class="es-name">騎術考核</div><div class="es-desc">馬上衝刺・障礙繞行・急停測試</div></div>
+    <div class="exam-step"><div class="es-num">第四關</div><div class="es-icon">📖</div><div class="es-name">忠誠問答</div><div class="es-desc">騎士精神、王國法規、榮譽守則筆試</div></div>
+    <div class="exam-step"><div class="es-num">授階</div><div class="es-icon">👑</div><div class="es-name">效忠宣誓</div><div class="es-desc">王室代表在場，劍觸雙肩授予稱號</div></div>
+  </div>
+
+  <!-- ── HISTORY ── -->
+  <div class="sec"><span class="sec-label c-kni">HISTORY</span><span class="sec-title">起源與重大事件</span><div class="sec-line"></div></div>
+  <div class="timeline">
+    <div class="tl-item highlight-kni">
+      <div class="tl-year">王曆 41年</div>
+      <div class="tl-title">騎士團建立——「血誓之盟」</div>
+      <div class="tl-desc">費拉斯第一任國王葛雷斯一世在統一戰爭結束後，將十二名並肩作戰的貴族武士召集，在王都聖殿前共同宣誓——效忠王室、保護王土、不以劍謀私利。這十二人的後代至今仍是騎士團最古老的貴族系列，其中三個家族持有「世襲騎士長」的名義頭銜，儘管實際指揮權早已由王室任命。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">王曆 188年</div>
+      <div class="tl-title">「平民之門」——最大的制度衝突</div>
+      <div class="tl-desc">邊境戰役中，一名平民出身的士兵卡羅斯獨自阻擊了一支哥布林先鋒隊，拯救了整個騎士中隊。國王當場宣布破例授予騎士稱號，引發舊貴族派系激烈抗議。最終妥協方案：平民可以「戰功保薦」入團，但晉升速度與資源獲取均不如貴族出身者。這個制度延用至今，裂痕從未修復。</div>
+    </div>
+    <div class="tl-item highlight-kni">
+      <div class="tl-year">王曆 350年</div>
+      <div class="tl-title">「聖光分裂」——與教會的第一次正式決裂</div>
+      <div class="tl-desc">騎士團內部的聖騎士派要求所有騎士必須在教會接受信仰認定，普通騎士派拒絕，認為這是教會滲透軍事系統的陰謀。最終以折衷告終：聖騎士另立獨立指揮體系，名義上歸屬騎士團，實際上向教會的大主教與王室雙向彙報。這個雙頭架構至今是騎士團最大的內部隱患。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">王曆 415年</div>
+      <div class="tl-title">帝國壓境——邊境騎士的最大考驗</div>
+      <div class="tl-desc">沃爾格拉斯帝國的擴張讓費拉斯邊境守備騎士承受前所未有的壓力。帝國軍隊的規模、裝備遠超傳統魔物威脅，部分邊境要塞已被迫戰略性放棄。帝都貴族派系開始質疑邊境騎士的能力，推動削減邊境預算、集中資源守衛帝都。邊境派與帝都派的裂縫因此急速擴大。</div>
+    </div>
+  </div>
+
+  <!-- ── FACTIONS ── -->
+  <div class="sec"><span class="sec-label c-kni">FACTIONS</span><span class="sec-title">三大內部派系</span><div class="sec-line"></div></div>
+  <div class="faction-grid">
+    <div class="faction-card" style="border-top-color:var(--kni)">
+      <div class="fc-name">🏰 帝都貴族派</div>
+      <div class="fc-stance">NOBLE COURT · 目前最有資源</div>
+      <div class="fc-desc">聚集在帝都的舊貴族家族，他們控制著騎士團的預算分配與晉升名單。對他們來說，騎士團首先是政治籌碼，其次才是軍事力量。他們不反對帝國壓境，因為邊境失守可以作為「邊境騎士無能」的理由，合理化把資源重新集中到帝都——也就是他們的地盤。</div>
+      <div class="fc-key">特徵：豪華盔甲、帝都連任、從未在第一線打過仗</div>
+    </div>
+    <div class="faction-card" style="border-top-color:#c87040">
+      <div class="fc-name">⚔ 邊境實戰派</div>
+      <div class="fc-stance">FRONTIER GUARD · 最弱但最硬</div>
+      <div class="fc-desc">長年駐守邊境、真正對抗魔物和帝國先鋒的騎士群體。出身平民和低階貴族居多，對帝都那些人的指指點點憤怒且疲憊。他們相信「只有打過仗的人有資格說話」，但沒有資源讓自己的話被帝都聽見。是目前最有實戰力、政治資源最匱乏的派系。</div>
+      <div class="fc-key">特徵：磨損的盔甲、真實的傷疤、對帝都的憤怒</div>
+    </div>
+    <div class="faction-card" style="border-top-color:var(--chu)">
+      <div class="fc-name">✝ 聖騎士派</div>
+      <div class="fc-stance">TEMPLAR BRANCH · 獨立的第三勢力</div>
+      <div class="fc-desc">名義上屬於騎士團，實際上向教會大主教負責。他們是三個派系裡最難被完全讀懂的——有時候他們支持邊境實戰派，有時候和帝都貴族派合作，沒有人能確定他們真正效忠的是王室、教會，還是他們自己的神術體系帶來的政治影響力。</div>
+      <div class="fc-key">特徵：聖光附魔武器、教會背書、讓人摸不清的立場</div>
+    </div>
+  </div>
+
+  <!-- ── KEY PERSONS ── -->
+  <div class="sec"><span class="sec-label c-kni">PERSONS</span><span class="sec-title">關鍵人物</span><div class="sec-line"></div></div>
+  <div class="person-grid">
+    <div class="person-card" style="border-top-color:var(--kni)">
+      <div class="pc-header"><span class="pc-name">葛雷姆</span><span class="pc-rank c-kni">大騎士長</span></div>
+      <div class="pc-role">GRAYHEM · 費拉斯騎士團最高指揮</div>
+      <div class="pc-desc">六十幾歲，出身邊境低階貴族，是騎士團歷史上第一個非帝都家族出身的大騎士長。帝都貴族派一直在等他犯錯。他知道這件事，所以他每一個決定都謹慎到讓人窒息。他最大的問題不是能力，是資源被帝都扼住，而他的繼任者還沒有足夠的資歷來接替他的政治角色。</div>
+      <div class="pc-note">「騎士的刀是給敵人看的，騎士的背是給王室看的。我只是不確定現在誰才是敵人。」</div>
+    </div>
+    <div class="person-card" style="border-top-color:var(--kni)">
+      <div class="pc-header"><span class="pc-name">瓦倫提</span><span class="pc-rank c-kni">騎士長 · 帝都</span></div>
+      <div class="pc-role">VALENTI · 帝都貴族派代表人物</div>
+      <div class="pc-desc">四十幾歲，帝都最古老騎士家族的第七代繼承人。他從未在邊境待過超過三個月，但他的預算提案永遠先過。他不是壞人——他只是活在一個讓他不需要成為好人的系統裡。他對帝國擴張的立場是「談判優先」，因為他的家族財產有一部分在帝國控制的貿易路線上。</div>
+      <div class="pc-note">「邊境失守是戰術問題，帝都安全是戰略問題。你分不清這兩件事，才會說我不在乎邊境。」</div>
+    </div>
+    <div class="person-card" style="border-top-color:var(--kni)">
+      <div class="pc-header"><span class="pc-name">西拉</span><span class="pc-rank c-kni">騎士中士 · 邊境</span></div>
+      <div class="pc-role">SIRA · 克萊恩附近邊境守備實際負責人</div>
+      <div class="pc-desc">三十幾歲，平民出身，靠戰功升到騎士中士。她帶的小隊是邊境存活率最高的幾個之一，原因不是最強，是她最不讓人去做沒把握的事。她對克萊恩公會的態度是務實的合作——她需要冒險者的情報，冒險者需要她不干涉他們的行動範圍。這個平衡很脆弱，但目前有效。</div>
+      <div class="pc-note">與卡塔納的潛在交集：她在一個委託場合注意到他，但沒有說話。她在觀察。</div>
+    </div>
+  </div>
+
+  <!-- ── DARK SIDE ── -->
+  <div class="sec"><span class="sec-label c-kni">SHADOWS</span><span class="sec-title">見不得光的那面</span><div class="sec-line"></div></div>
+  <div class="dark-box">
+    <div class="dark-title">⚠ 「榮譽審判」的真實用途</div>
+    騎士團有一套內部「榮譽審判」制度，理論上用於處置違反騎士守則的成員。實際上，帝都貴族派已將其轉化為清洗邊境實戰派的工具——只要在邊境作戰中有任何決策在事後被定性為「草率」或「有損騎士榮譽」，就可以啟動審判程序。多名立功的邊境騎士因此被降階或除名，他們的職位由帝都人填補。
+  </div>
+  <div class="dark-box">
+    <div class="dark-title">⚠ 聖騎士的「神諭授權」</div>
+    聖騎士派偶爾以「收到神諭指引」為由，執行未經大騎士長授權的獨立行動，事後以教會背書免責。這個機制在理論上是聖騎士派對抗帝都貴族派的工具，實際上它也被用於在任何派系都不方便出面的情況下處理「麻煩」——包括讓某些人意外從邊境巡邏中沒有回來。
+  </div>
+
+  <div class="lore-quote">
+    「每個騎士入團的時候都說要保護人民。二十年後你問他們在保護誰，答案往往是：保護能讓他繼續做騎士的那個人。」
+    <cite>— 葛雷姆，私下對副官說的話，非公開記錄</cite>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 3 · 盜賊公會
+══════════════════════════════════════════════ -->
+<div class="panel" id="p3">
+  <div class="guild-hero">
+    <div class="guild-emblem">🗡</div>
+    <div class="guild-info">
+      <div class="guild-tag c-thi">SHADOW FANG GUILD · 半地下組織</div>
+      <div class="guild-name" style="color:var(--thi)">影齒盜賊公會</div>
+      <div class="guild-motto">「沒有得不到的情報，只有出不起的價格。」</div>
+      <div class="guild-meta">
+        <span class="meta-item">性質 <span>王國默許的灰色組織</span></span>
+        <span class="meta-item">入會 <span>引薦制，無公開招募</span></span>
+        <span class="meta-item">收益 <span>情報費、竊盜分成、刺殺委託</span></span>
+      </div>
+    </div>
+  </div>
+  <div class="info-box">王國表面上取締盜賊活動，實際上<strong>透過默許協議</strong>讓影齒公會維持地下秩序——防止更混亂的犯罪組織興起。影齒公會嚴格<strong>禁止</strong>傷害平民、破壞王國基礎設施，違者由公會內部處置。與冒險者公會保持情報交換協議。</div>
+
+  <div class="sec"><span class="sec-label c-thi">RANKS</span><span class="sec-title">影齒階位</span><div class="sec-line"></div></div>
+  <table class="rel-table">
+    <tr><th>階位</th><th>稱號</th><th>職能範疇</th></tr>
+    <tr><td>影鼠</td><td>Shadow Rat</td><td>新人觀察期，只做跑腿與基礎情報收集</td></tr>
+    <tr><td>暗貓</td><td>Dark Cat</td><td>竊盜、尾隨、街頭賭局操控</td></tr>
+    <tr><td>夜狐</td><td>Night Fox</td><td>中等委託、複雜情報買賣、短期潛伏</td></tr>
+    <tr><td>灰狼</td><td>Grey Wolf</td><td>高值目標竊盜、政治情報、跨城市行動</td></tr>
+    <tr><td>黑蛇</td><td>Black Serpent</td><td>刺殺、深度臥底、組織間談判</td></tr>
+    <tr><td>影齒首領</td><td>Fang Master</td><td>公會最高決策，通常以代理人行事，真實身份不公開</td></tr>
+  </table>
+
+  <div class="sec"><span class="sec-label c-thi">SKILLS</span><span class="sec-title">盜賊核心技能</span><div class="sec-line"></div></div>
+  <div class="skill-grid">
+    <div class="skill-card bl-thi">
+      <div class="sk-top"><span class="sk-icon">👁</span><span class="sk-name">暗影步</span><span class="sk-rank">STEALTH</span></div>
+      <div class="sk-desc">・<strong>無聲移動</strong>：移動時幾乎不發出聲音，通過聽覺警戒<br>・<strong>貼牆消影</strong>：在陰暗角落與牆面幾乎完全隱形<br>・<strong>影逝</strong>：瞬間移動至10公尺內的陰影處</div>
+      <span class="sk-type c-thi">ACTIVE</span>
+    </div>
+    <div class="skill-card bl-thi">
+      <div class="sk-top"><span class="sk-icon">🔓</span><span class="sk-name">解鎖術</span><span class="sk-rank">LOCKPICK</span></div>
+      <div class="sk-desc">・<strong>撬鎖</strong>：使用工具開啟機械鎖，熟練度決定速度<br>・<strong>魔力鎖感知</strong>：感應魔力封印鎖的結構<br>・<strong>陷阱拆除</strong>：識別並安全拆解物理與魔力陷阱</div>
+      <span class="sk-type c-thi">ACTIVE</span>
+    </div>
+    <div class="skill-card bl-thi">
+      <div class="sk-top"><span class="sk-icon">🗡</span><span class="sk-name">暗殺術</span><span class="sk-rank">ASSASSINATION · 黑蛇限定</span></div>
+      <div class="sk-desc">・<strong>要害一擊</strong>：從背後命中脊椎或頸動脈，必定暈厥<br>・<strong>毒刃塗布</strong>：刀刃塗上麻痺或致死毒素<br>・<strong>瞬殺位</strong>：識別目標即時死亡的最小化攻擊方式</div>
+      <span class="sk-type c-thi">ACTIVE · 違禁使用處決</span>
+    </div>
+    <div class="skill-card bl-thi">
+      <div class="sk-top"><span class="sk-icon">🧠</span><span class="sk-name">情報工作</span><span class="sk-rank">INTEL</span></div>
+      <div class="sk-desc">・<strong>讀唇術</strong>：在視線範圍內理解對方說話內容<br>・<strong>記憶術</strong>：過目不忘，完整記錄看過的文件<br>・<strong>身份偽造</strong>：製作高仿真的身份證明文件</div>
+      <span class="sk-type c-thi">PASSIVE / ACTIVE</span>
+    </div>
+  </div>
+
+  <!-- ── HISTORY ── -->
+  <div class="sec"><span class="sec-label c-thi">HISTORY</span><span class="sec-title">起源與存在的邏輯</span><div class="sec-line"></div></div>
+  <div class="timeline">
+    <div class="tl-item highlight-thi">
+      <div class="tl-year">王曆 160年之前</div>
+      <div class="tl-title">混亂時代——無組織犯罪的黑暗期</div>
+      <div class="tl-desc">費拉斯各城市都有自己的地下犯罪群體，互不統屬，互相殘殺。劫匪、強盜、殺手散布各處，無任何秩序可言。王國的治安系統對城市灰色地帶幾乎完全失控，因為正規騎士無法以「處理犯罪嫌疑人」的理由對平民動用武力而不引發民間反彈。</div>
+    </div>
+    <div class="tl-item highlight-thi">
+      <div class="tl-year">王曆 160年</div>
+      <div class="tl-title">「影齒契約」——王國與地下世界的秘密交易</div>
+      <div class="tl-desc">費拉斯第四任國王的情報顧問（身份從未公開）與當時最大的地下組織首領秘密簽訂協議：地下組織統一各地犯罪群體、建立自律機制、保證不傷害平民、不顛覆王國機構；作為交換，王國默許其存在，不主動清剿，並在某些情況下通過間接管道委託任務。影齒公會由此從混亂的地下世界中秩序化成形。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">王曆 290年</div>
+      <div class="tl-title">「碎齒事件」——公會最接近瓦解的一刻</div>
+      <div class="tl-desc">一名黑蛇刺客在未獲授權的情況下刺殺了費拉斯一名主教，理由是個人恩怨。王國立刻對影齒公會展開公開打壓。公會首領在三天內找到刺客、公開處決，並向王室交出詳細的行動記錄以示清白。事件平息，但從此影齒公會內部多出一條不成文鐵律：沒有任何個人情感可以凌駕於組織秩序之上。違者，公會自行處理。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">王曆 400年後</div>
+      <div class="tl-title">帝國滲透——公會面臨最隱秘的壓力</div>
+      <div class="tl-desc">沃爾格拉斯帝國的情報機構嘗試滲透影齒公會，以龐大的金錢與「在帝國控制區的合法地位」為誘餌，要求公會成員提供費拉斯政要的動態情報。公會高層沒有公開回應，但已有至少兩個城市分部的成員被「以洩露公會情報」為由內部處決。真相到底是拒絕了帝國，還是假裝拒絕帝國，沒有人在外面說得清楚。</div>
+    </div>
+  </div>
+
+  <!-- ── FACTIONS ── -->
+  <div class="sec"><span class="sec-label c-thi">FACTIONS</span><span class="sec-title">內部三大派系</span><div class="sec-line"></div></div>
+  <div class="faction-grid">
+    <div class="faction-card" style="border-top-color:var(--thi)">
+      <div class="fc-name">🐍 秩序守護派</div>
+      <div class="fc-stance">ORDER KEEPERS · 主流</div>
+      <div class="fc-desc">認為影齒公會的核心價值是「可預測的秩序」——委託方知道規則，成員知道規則，王國知道規則，所有人因此能夠信任這個系統。他們是「影齒契約」精神的守護者，對任何可能動搖公會與王國微妙平衡的行動極度保守。寧可少賺，也不讓公會暴露在被清洗的風險下。</div>
+      <div class="fc-key">核心立場：信用比利潤更值錢</div>
+    </div>
+    <div class="faction-card" style="border-top-color:#c87040">
+      <div class="fc-name">💰 擴張逐利派</div>
+      <div class="fc-stance">PROFIT FIRST · 在野</div>
+      <div class="fc-desc">認為公會的「謹慎」是在白白放棄利潤。帝國帶來的混亂和恐慌創造了前所未有的情報需求，有能力提供情報的人可以賺到改變命運的財富。他們不是不在乎規則，是認為規則可以更彈性——只要不被抓到，就是規則允許的範圍內。和帝國情報機構的接觸，主要是這個派系在推動。</div>
+      <div class="fc-key">核心立場：機會不等人，規則是給弱者的</div>
+    </div>
+    <div class="faction-card" style="border-top-color:#606060">
+      <div class="fc-name">👁 暗流獨立派</div>
+      <div class="fc-stance">GREY GHOSTS · 不明勢力</div>
+      <div class="fc-desc">沒有公開的派系名稱，沒有明確的代表人物，只有一些行動模式和一些被內部處決後留下的謎題。據說這是公會成立之初就存在的一條暗線——真正掌握最深層情報、真正決定公會在最關鍵時刻站在哪一邊的那批人。他們不表態，因為他們從不需要表態。</div>
+      <div class="fc-key">核心立場：不明。可能連「派系」這個詞都不適用</div>
+    </div>
+  </div>
+
+  <!-- ── PERSONS ── -->
+  <div class="sec"><span class="sec-label c-thi">PERSONS</span><span class="sec-title">關鍵人物</span><div class="sec-line"></div></div>
+  <div class="person-grid">
+    <div class="person-card" style="border-top-color:var(--thi)">
+      <div class="pc-header"><span class="pc-name">牙主</span><span class="pc-rank c-thi">Fang Master</span></div>
+      <div class="pc-role">FANG MASTER · 真實身份不公開</div>
+      <div class="pc-desc">影齒公會的最高決策者從不以真實面目行事。對外的聯繫通過「代言人」——一個已知身份的灰狼或黑蛇，但這個代言人自己也不知道牙主的全貌。有人說牙主是費拉斯某個貴族家族的閒置成員，有人說是一個已退休的黑蛇，有人說同時有三個人在輪流扮演這個角色。沒有人被確認是對的。</div>
+      <div class="pc-note">「牙主」存在的意義不是一個人，是一個永遠無法被消滅的決策機制。</div>
+    </div>
+    <div class="person-card" style="border-top-color:var(--thi)">
+      <div class="pc-header"><span class="pc-name">灰齒</span><span class="pc-rank c-thi">灰狼</span></div>
+      <div class="pc-role">GREY FANG · 克萊恩分部話事人</div>
+      <div class="pc-desc">五十幾歲，在克萊恩做了三十年各種各樣的事，現在主要扮演「協調人」。他知道城裡幾乎所有人的秘密，但很少用它們——不是因為他善良，是因為他知道秘密最大的價值在於「對方知道你知道」，而不是「你把它說出來」。他對冒險者公會持溫和態度，因為兩個組織的情報交換讓雙方都賺到了。</div>
+      <div class="pc-note">「我不賣情報。我賣的是讓需要某個情報的人知道去哪裡找。」</div>
+    </div>
+    <div class="person-card" style="border-top-color:var(--thi)">
+      <div class="pc-header"><span class="pc-name">零</span><span class="pc-rank c-thi">黑蛇</span></div>
+      <div class="pc-role">ZERO · 現役黑蛇，年齡不詳</div>
+      <div class="pc-desc">公會內部用「零」稱呼他，因為他在任何已知的情報記錄裡不留下任何可以追溯的軌跡。刺殺、臥底、談判，沒有他做不了或不願意做的事。只有一條他不跨越的線：他不接傷害孩子的委託。在一個幾乎沒有原則的地方，這一條原則讓他同時受到尊重和懷疑。</div>
+      <div class="pc-note">沒有人知道零的來歷，包括牙主。這件事本身就是一個問題。</div>
+    </div>
+  </div>
+
+  <!-- ── CULTURE ── -->
+  <div class="sec"><span class="sec-label c-thi">CULTURE</span><span class="sec-title">黑話與不成文規矩</span><div class="sec-line"></div></div>
+  <div class="culture-grid">
+    <div class="culture-card bl-thi">
+      <div class="cc-term">入齒</div>
+      <div class="cc-phonetic">FANG ENTRY · 入會隱語</div>
+      <div class="cc-desc">加入影齒公會的過程不叫「入會」，叫「入齒」。一旦入齒，你就是公會的一部分，公會也是你的一部分。沒有正式的退出機制——想離開的人「消失」，公會對外宣稱他們「已不在組織內」，但沒有人知道消失之後的那個人過著什麼樣的生活，或者還有沒有在過生活。</div>
+    </div>
+    <div class="culture-card bl-thi">
+      <div class="cc-term">白單</div>
+      <div class="cc-phonetic">WHITE TICKET · 免死牌</div>
+      <div class="cc-desc">公會高層可以頒發「白單」給特定的人，意味著此人在某段時間內不得成為公會任何行動的目標，理由不需要解釋。白單不是保護，是暫緩——它有期限，期限結束後跟從來沒有白單一樣。公會裡的人都知道：如果有人給你白單，你應該用這段時間把讓你需要白單的問題解決掉。</div>
+    </div>
+    <div class="culture-card bl-thi">
+      <div class="cc-term">乾洗</div>
+      <div class="cc-phonetic">DRY CLEAN · 內部清洗</div>
+      <div class="cc-desc">公會對違反規則成員的內部處置。「乾洗」的意思是處置乾淨，不留痕跡，不讓外人知道有人被處置過。被乾洗的人可能死，可能被抹去身份，可能被送去某個地方做某些事一輩子，沒有人知道完整的清單。公會用這個詞的頻率非常低，但每個成員從入齒那天起就知道這個詞的意思。</div>
+    </div>
+    <div class="culture-card bl-thi">
+      <div class="cc-term">靜水</div>
+      <div class="cc-phonetic">STILL WATER · 最高禮節</div>
+      <div class="cc-desc">影齒公會成員之間最高的信任表達：「我在靜水裡等你」，意思是我在一個完全沒有防備的狀態等你，你來的時候我不設防。這個說法源於一個古老的說法——水最平靜的時候，才能看清水底。被一個黑蛇對你說「靜水」，是一生中極少出現的時刻。</div>
+    </div>
+  </div>
+
+  <!-- ── DARK SIDE ── -->
+  <div class="sec"><span class="sec-label c-thi">SHADOWS</span><span class="sec-title">見不得光的那面</span><div class="sec-line"></div></div>
+  <div class="dark-box">
+    <div class="dark-title">⚠ 「免責協議」的真實用途</div>
+    影齒公會與王室的默許協議從未被文字化——這是設計，不是疏漏。沒有文字，就沒有責任，任何一方都可以在需要的時候否認這個協議的存在。王室在政治危機時期會「突然宣布打壓地下組織」，通常只是一次公關行動，目標是幾個沒有後台的小角色。公會理解，也配合演出——提供幾個名字，讓王室能有所交代。那些被提供的名字，通常是公會自己也想清理的人。
+  </div>
+  <div class="dark-box">
+    <div class="dark-title">⚠ 兒童網絡——最不能說的秘密</div>
+    影齒公會的街頭情報網部分依賴流浪兒童——他們小、快、不被注意，是天然的情報收集者。公會給他們食物和保護換取情報，名義上沒有讓他們做任何危險的事。實際上，「情報收集」的邊界很模糊，而「保護」的含義在公會體系裡從來不只是字面意思。這是連秩序守護派也不願公開討論的部分，因為討論它意味著要承認這個問題的存在。
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 4 · 狩獵者同盟
+══════════════════════════════════════════════ -->
+<div class="panel" id="p4">
+  <div class="guild-hero">
+    <div class="guild-emblem">🏹</div>
+    <div class="guild-info">
+      <div class="guild-tag c-hun">GREENWOOD HUNTERS · 自治民間組織</div>
+      <div class="guild-name" style="color:var(--hun)">翠林狩獵者同盟</div>
+      <div class="guild-motto">「自然的法則，強者的責任。」</div>
+      <div class="guild-meta">
+        <span class="meta-item">成員 <span>弓手・追蹤者・陷阱師・馴獸師</span></span>
+        <span class="meta-item">地區 <span>邊境森林帶・山地・草原</span></span>
+        <span class="meta-item">委託關係 <span>與冒險者公會最緊密的合作夥伴</span></span>
+      </div>
+    </div>
+  </div>
+  <div class="info-box">狩獵者同盟是<strong>邊境居民最重要的安全守護者</strong>。比起冒險者公會，他們更熟悉特定地區的地形、魔物習性與季節性遷徙路線。許多高階狩獵者同時持有冒險者牌照，兩邊接案。與魔法師學會有<strong>魔物標本提供協議</strong>。</div>
+
+  <div class="sec"><span class="sec-label c-hun">RANKS</span><span class="sec-title">同盟位階</span><div class="sec-line"></div></div>
+  <table class="rel-table">
+    <tr><th>階位</th><th>稱號</th><th>特徵</th></tr>
+    <tr><td>草鹿</td><td>Fawn</td><td>見習，需在資深獵人監督下行動</td></tr>
+    <tr><td>林鷹</td><td>Forest Hawk</td><td>獨立執行採集與低階魔獸獵捕</td></tr>
+    <tr><td>荒狼</td><td>Wild Wolf</td><td>中型魔獸、特殊地形探索</td></tr>
+    <tr><td>山熊</td><td>Mountain Bear</td><td>高危地帶作戰，擁有指定地區的「狩獵長」資格</td></tr>
+    <tr><td>龍鷲</td><td>Griffin Master</td><td>頂階獵人，有馴服大型魔獸資格，同盟代表層</td></tr>
+  </table>
+
+  <div class="sec"><span class="sec-label c-hun">SKILLS</span><span class="sec-title">狩獵者專屬技能</span><div class="sec-line"></div></div>
+  <div class="skill-grid">
+    <div class="skill-card bl-hun">
+      <div class="sk-top"><span class="sk-icon">🏹</span><span class="sk-name">弓術精粹</span><span class="sk-rank">ARCHERY</span></div>
+      <div class="sk-desc">・<strong>風偏修正</strong>：自動計算風向對弓箭的影響<br>・<strong>星矢</strong>：高拋物線射擊，可越過障礙物命中目標<br>・<strong>獵殺箭</strong>：對移動目標的命中率大幅提升</div>
+      <span class="sk-type c-hun">ACTIVE</span>
+    </div>
+    <div class="skill-card bl-hun">
+      <div class="sk-top"><span class="sk-icon">🐾</span><span class="sk-name">追蹤術</span><span class="sk-rank">TRACKING</span></div>
+      <div class="sk-desc">・<strong>足跡讀取</strong>：從足跡判斷魔物種類、體重、移動方向<br>・<strong>氣味感知</strong>：在一定距離內嗅出特定魔物<br>・<strong>習性預判</strong>：根據季節與環境推測目標當前位置</div>
+      <span class="sk-type c-hun">PASSIVE</span>
+    </div>
+    <div class="skill-card bl-hun">
+      <div class="sk-top"><span class="sk-icon">🐺</span><span class="sk-name">馴獸術</span><span class="sk-rank">BEAST TAMING</span></div>
+      <div class="sk-desc">・<strong>共鳴呼喚</strong>：對野生動物發出平息信號，降低攻擊性<br>・<strong>契約馴化</strong>：與低至中階魔獸建立主從契約<br>・<strong>協同作戰</strong>：與契約獸配合，戰鬥時互補弱點</div>
+      <span class="sk-type c-hun">ACTIVE · 需親密度累積</span>
+    </div>
+    <div class="skill-card bl-hun">
+      <div class="sk-top"><span class="sk-icon">⚙</span><span class="sk-name">陷阱工學</span><span class="sk-rank">TRAP CRAFT</span></div>
+      <div class="sk-desc">・<strong>捕獸夾</strong>：低噪音觸發的物理固定陷阱<br>・<strong>落石裝置</strong>：地形利用型陷阱，可造成大範圍壓制<br>・<strong>氣味誘餌</strong>：引誘特定魔物進入預設包圍圈</div>
+      <span class="sk-type c-hun">ACTIVE · 材料消耗型</span>
+    </div>
+  </div>
+
+  <!-- ── HISTORY ── -->
+  <div class="sec"><span class="sec-label c-hun">HISTORY</span><span class="sec-title">起源與歷史</span><div class="sec-line"></div></div>
+  <div class="timeline">
+    <div class="tl-item highlight-hun">
+      <div class="tl-year">王曆 180年前後</div>
+      <div class="tl-title">自發形成——「獵人的記憶」</div>
+      <div class="tl-desc">翠林同盟沒有創始人，也沒有創立儀式。它從邊境地區的獵人之間自然形成——在某個冬天，幾個習慣在同一條河邊打獵的人開始交換情報：哪裡有狼群、哪裡有熊、哪裡的魔物今年特別活躍。這種交換逐漸擴大，漸漸變成一個有結構的知識傳承網絡。它不是被創立的，它是從需要裡長出來的。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">王曆 240年</div>
+      <div class="tl-title">「大焚林事件」——與王室的第一次正面衝突</div>
+      <div class="tl-desc">費拉斯王室命令焚燒一片東部森林，理由是「清除魔物巢穴」。翠林同盟的龍鷲獵人們反對，因為他們知道那片森林有一個高階魔獸群落正在遷徙期，焚燒只會讓它們失去棲地後大規模南下，威脅更多村莊。王室不聽。結果完全如同盟預測。王室在善後時動用了同盟的力量，沒有任何道歉，事後也沒有任何承諾。翠林同盟從那一刻起確立了「不接受王室直接指揮」的原則。</div>
+    </div>
+    <div class="tl-item highlight-hun">
+      <div class="tl-year">王曆 380年</div>
+      <div class="tl-title">「德魯伊衝突」——與蓋亞守護者的第一次大摩擦</div>
+      <div class="tl-desc">德魯伊圈開始在東部樹林劃定「禁獵聖地」，理由是那些地方是自然界的能量節點，不能被狩獵行為破壞。翠林同盟的資深獵人認為這是對他們傳統獵場的無理侵占。雙方至今沒有達成任何正式協議，但發展出一種奇特的默契：各守各的界，誰也不主動越線，但誰也不承認對方的劃定合法。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">王曆 410年後</div>
+      <div class="tl-title">帝國獵場令——最大的生存威脅</div>
+      <div class="tl-desc">沃爾格拉斯帝國在佔領區發布「獵場令」，要求所有狩獵活動必須在帝國登記並繳納稅款，帝國的軍事獵人有優先獵場使用權。翠林同盟在帝國邊境的成員面臨「登記（等於承認帝國管轄）」或「地下作業（成為非法）」的選擇。大多數人選擇了第三條：悄悄遷移到費拉斯境內，讓帝國的獵場令管一片空的森林。</div>
+    </div>
+  </div>
+
+  <!-- ── FACTIONS ── -->
+  <div class="sec"><span class="sec-label c-hun">FACTIONS</span><span class="sec-title">內部兩大分歧</span><div class="sec-line"></div></div>
+  <div class="faction-grid">
+    <div class="faction-card" style="border-top-color:var(--hun)">
+      <div class="fc-name">🏹 傳統獵人派</div>
+      <div class="fc-stance">TRADITIONAL HUNTERS · 多數</div>
+      <div class="fc-desc">認為狩獵是一種古老的技藝，也是一種與自然之間的誠實交易——你取走它的命，你承擔殺死它的重量，你不浪費它的任何一部分。他們對德魯伊的「禁獵聖地」有根本性的反對：不是因為他們不愛護自然，而是因為他們認為自己對自然的了解比任何坐在聖地裡的德魯伊都深得多。</div>
+      <div class="fc-key">座右銘：「自然不需要保護，它需要尊重。」</div>
+    </div>
+    <div class="faction-card" style="border-top-color:#3a8a60">
+      <div class="fc-name">🌿 生態觀察派</div>
+      <div class="fc-stance">ECOLOGISTS · 少數但影響力增長中</div>
+      <div class="fc-desc">年輕一代的獵人，受到德魯伊思想影響，開始認為「可持續狩獵」比「傳統狩獵」更重要。他們主張建立獵場輪休制度，某些瀕危魔獸應該停止獵捕，甚至有人願意接受德魯伊的聖地劃定，只要雙方能達成更清晰的邊界協議。在傳統派眼裡，這群人是被德魯伊「洗腦」的叛徒；在德魯伊圈眼裡，他們是最有可能建立橋梁的一批人。</div>
+      <div class="fc-key">座右銘：「我們獵殺它，是因為我們了解它；我們了解它，所以我們知道什麼時候不能獵殺它。」</div>
+    </div>
+  </div>
+
+  <!-- ── PERSONS ── -->
+  <div class="sec"><span class="sec-label c-hun">PERSONS</span><span class="sec-title">關鍵人物</span><div class="sec-line"></div></div>
+  <div class="person-grid">
+    <div class="person-card" style="border-top-color:var(--hun)">
+      <div class="pc-header"><span class="pc-name">葛林</span><span class="pc-rank c-hun">龍鷲</span></div>
+      <div class="pc-role">GELIN · 卡塔納的委託同伴</div>
+      <div class="pc-desc">卡塔納在狼窩委託的同行者之一。十八天的並肩行動，沒有太多廢話，但他是那種用行動說話的人——卡塔納受傷走出森林的時候，他沒有問「你還好嗎」，直接把卡塔納的手臂搭在自己肩上開始走。翠林同盟的龍鷲等級，熟悉克萊恩周邊地區的幾乎所有地形和魔物習性。</div>
+      <div class="pc-note">「說少一點，走多一點。」——葛林，非正式的行動哲學</div>
+    </div>
+    <div class="person-card" style="border-top-color:var(--hun)">
+      <div class="pc-header"><span class="pc-name">老鷹眼</span><span class="pc-rank c-hun">山熊</span></div>
+      <div class="pc-role">HAWKEYE · 克萊恩地區狩獵長</div>
+      <div class="pc-desc">六十幾歲，一隻眼睛在二十年前的一次魔獸獵捕中受傷，但剩下的那隻眼據說能在黑暗中看見別人需要燭火才能看見的東西。他是翠林同盟在克萊恩地區的最終話事人，也是傳統獵人派的精神領袖。他對德魯伊的態度：「他們不獵殺，所以他們不了解。了解一個東西的最深方式，是知道在什麼時候可以殺死它。」</div>
+      <div class="pc-note">他注意到卡塔納在狼窩委託裡讓母狼和幼狼離開的決定，沉默了很長時間，說：「這個孩子不是獵人，但他懂獵人的事。」</div>
+    </div>
+  </div>
+
+  <!-- ── CULTURE ── -->
+  <div class="sec"><span class="sec-label c-hun">CULTURE</span><span class="sec-title">獵人文化與不成文規矩</span><div class="sec-line"></div></div>
+  <div class="culture-grid">
+    <div class="culture-card bl-hun">
+      <div class="cc-term">獵誌</div>
+      <div class="cc-phonetic">HUNT LOG · 傳統</div>
+      <div class="cc-desc">每個翠林同盟成員都維護一本「獵誌」，記錄自己每一次重要獵捕的詳細信息——天氣、地形、魔物行為、自己的判斷過程和結果。獵誌不只是記錄，是知識傳承的載體。師徒之間最大的傳承不是技巧，是師父把自己的獵誌交給徒弟的那一刻。</div>
+    </div>
+    <div class="culture-card bl-hun">
+      <div class="cc-term">放生禮</div>
+      <div class="cc-phonetic">RELEASE RITE · 獵人準則</div>
+      <div class="cc-desc">翠林同盟的傳統：如果在獵捕過程中發現目標是雌性帶幼的魔獸，獵人有權利（但不是義務）選擇放棄這次獵捕。做出這個選擇的人不會被批評，因為「知道什麼時候不殺」和「知道什麼時候殺」是同等重要的技術。卡塔納在狼窩委託的決定，實際上遵循了這個傳統，儘管他自己不知道。</div>
+    </div>
+    <div class="culture-card bl-hun">
+      <div class="cc-term">越界罰</div>
+      <div class="cc-phonetic">BOUNDARY VIOLATION · 嚴重禁忌</div>
+      <div class="cc-desc">進入其他獵人「已在追蹤」的魔物的獵場而不打招呼，然後搶先獵殺目標。在翠林同盟是極嚴重的失禮。輕則被所在地區的獵人集體排斥，重則被告到同盟仲裁，可能被剝奪特定地區的狩獵資格。越界罰的懲處比你想像的嚴重，因為在野外，互相尊重是所有人安全的基礎。</div>
+    </div>
+  </div>
+
+  <!-- ── DARK SIDE ── -->
+  <div class="sec"><span class="sec-label c-hun">SHADOWS</span><span class="sec-title">見不得光的那面</span><div class="sec-line"></div></div>
+  <div class="dark-box">
+    <div class="dark-title">⚠ 魔物標本黑市</div>
+    翠林同盟與魔法師學會有「魔物標本提供協議」，理論上所有標本必須通過同盟官方管道交付。實際上，有一部分資深獵人同時在向黑市買家出售高價值魔物部位——魔物核心、龍族鱗片、特定腺體。這些東西的市場價格是官方協議的三到十倍。同盟高層知道這件事，但沒有認真調查，因為調查意味著要承認問題的規模。
+  </div>
+  <div class="dark-box">
+    <div class="dark-title">⚠ 德魯伊聖地的真相</div>
+    部分傳統獵人私下相信——並有一些不完整的證據支持——德魯伊劃定的「禁獵聖地」中，有幾處的真實理由不是能量節點，而是德魯伊在那裡進行某種他們不希望被外界看見的儀式或研究。沒有人能確認，因為沒有人被允許進入那幾個地點核查。翠林同盟的老鷹眼說：「一個真的只是在保護自然的地方，沒有理由把人擋在外面。」
+  </div>
+
+  <div class="lore-quote">
+    「我們不比魔物更高貴，我們只是更善於選擇時機。這就是獵人和獵物的全部區別。」
+    <cite>— 翠林同盟傳統口述，師父對新徒弟的第一課</cite>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 5 · 聖教會
+══════════════════════════════════════════════ -->
+<div class="panel" id="p5">
+  <div class="guild-hero">
+    <div class="guild-emblem">✝</div>
+    <div class="guild-info">
+      <div class="guild-tag c-chu">HOLY LUMINANT CHURCH · 宗教組織</div>
+      <div class="guild-name" style="color:var(--chu)">聖光教會</div>
+      <div class="guild-motto">「光所及處，苦難消弭。」</div>
+      <div class="guild-meta">
+        <span class="meta-item">體系 <span>教士 → 祭司 → 司祭 → 主教 → 大主教 → 教皇</span></span>
+        <span class="meta-item">神術來源 <span>信仰值（Faith）× 神明賜福</span></span>
+        <span class="meta-item">武裝分支 <span>聖戰士（Templar）</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="sec-label c-chu">RANKS</span><span class="sec-title">聖職位階</span><div class="sec-line"></div></div>
+  <table class="rel-table">
+    <tr><th>職稱</th><th>英文</th><th>職責</th><th>神術能力</th></tr>
+    <tr><td>初信者</td><td>Acolyte</td><td>教堂雜務、信眾服務、初階禱告</td><td>微弱治癒光・驅除一般汙穢</td></tr>
+    <tr><td>教士</td><td>Cleric</td><td>地方教堂主持、旅行牧靈</td><td>治癒術・淨化術・初階防護結界</td></tr>
+    <tr><td>祭司</td><td>Priest</td><td>儀式主持、隨軍牧靈、區域傳教</td><td>中階治癒・聖光弓矢・復甦術（消耗極大）</td></tr>
+    <tr><td>司祭</td><td>High Priest</td><td>城市教區管理、神跡認定</td><td>群體治癒・淨化詛咒・神聖結界</td></tr>
+    <tr><td>主教</td><td>Bishop</td><td>地方宗教最高權威</td><td>奇蹟級神術・死者短暫溝通</td></tr>
+    <tr><td>大主教</td><td>Archbishop</td><td>王國宗教首席顧問</td><td>神明代言・大規模淨化</td></tr>
+    <tr><td>教皇</td><td>Pope</td><td>跨國最高宗教領袖</td><td>傳說中可直接承接神諭</td></tr>
+  </table>
+
+  <div class="sec"><span class="sec-label c-chu">SKILLS</span><span class="sec-title">聖職技能體系</span><div class="sec-line"></div></div>
+  <div class="skill-grid">
+    <div class="skill-card bl-chu">
+      <div class="sk-top"><span class="sk-icon">💚</span><span class="sk-name">治癒神術</span><span class="sk-rank">HEALING</span></div>
+      <div class="sk-desc">・<strong>聖光治癒</strong>：恢復HP，效果隨信仰值提升<br>・<strong>傷口縫合術</strong>：加速傷口癒合，防止感染<br>・<strong>群體康復</strong>：範圍治癒，效果分散至多目標<br>・<strong>濱死拯救</strong>：大消耗，將瀕死者穩定在1HP</div>
+      <span class="sk-type c-chu">ACTIVE · 消耗信仰值</span>
+    </div>
+    <div class="skill-card bl-chu">
+      <div class="sk-top"><span class="sk-icon">✨</span><span class="sk-name">淨化神術</span><span class="sk-rank">PURIFICATION</span></div>
+      <div class="sk-desc">・<strong>解毒禱告</strong>：清除中毒、詛咒、魔力汙染狀態<br>・<strong>驅魔之光</strong>：對亡靈系魔物持續灼傷效果<br>・<strong>聖域結界</strong>：在指定範圍內阻止低階惡靈進入</div>
+      <span class="sk-type c-chu">ACTIVE</span>
+    </div>
+    <div class="skill-card bl-chu">
+      <div class="sk-top"><span class="sk-icon">⚔</span><span class="sk-name">聖戰士術</span><span class="sk-rank">TEMPLAR · 武裝聖職限定</span></div>
+      <div class="sk-desc">・<strong>聖光灌注</strong>：武器附上神聖屬性，對魔物額外傷害<br>・<strong>審判之錘</strong>：以鈍器附帶神術的強力下砸<br>・<strong>殉道護盾</strong>：被攻擊時有機率反彈傷害給攻擊者</div>
+      <span class="sk-type c-chu">ACTIVE · 需武裝聖職授權</span>
+    </div>
+    <div class="skill-card bl-chu">
+      <div class="sk-top"><span class="sk-icon">🙏</span><span class="sk-name">強化祈禱</span><span class="sk-rank">BLESSING</span></div>
+      <div class="sk-desc">・<strong>英勇祝福</strong>：對目標附加攻擊力提升buff，持續10分鐘<br>・<strong>守護祝福</strong>：提升防禦與抗魔，效果隨信仰值增強<br>・<strong>洞察賜福</strong>：暫時提升感知能力，看穿魔法偽裝</div>
+      <span class="sk-type c-chu">ACTIVE · 需每日禱告充能</span>
+    </div>
+  </div>
+
+  <div class="info-box">
+    <strong>信仰值（Faith）系統</strong>：聖職人員的神術能力由信仰值驅動，而非魔力值。信仰值透過每日禱告、成功治癒、傳教活動來補充。若聖職人員做出違背教義的行為，信仰值可能被神明「剝奪」，導致神術失效。這是聖職職業最獨特的風險機制。
+  </div>
+
+  <!-- ── HISTORY ── -->
+  <div class="sec"><span class="sec-label c-chu">HISTORY</span><span class="sec-title">起源與歷史脈絡</span><div class="sec-line"></div></div>
+  <div class="timeline">
+    <div class="tl-item highlight" style="--hi:var(--chu)">
+      <div class="tl-year">王曆 建國前 · 時間不明</div>
+      <div class="tl-title">光神信仰的誕生——「第一道光」</div>
+      <div class="tl-desc">聖光教會的神學記載，光神在人類最黑暗的時代顯現，以光芒驅散了籠罩大陸的「大闇」——一次規模龐大、成因不明的魔物潮與瘟疫複合災難。第一批獲得信仰力量的人成為聖職者，建立了最初的光神神殿。教會至今將這段歷史作為「光神存在的最直接證明」，但它沒有任何獨立於教會文獻以外的史料佐證。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">王曆 120年</div>
+      <div class="tl-title">「王室加冕授權」——與國家政權的綁定</div>
+      <div class="tl-desc">費拉斯第三代國王在病重康復後，將「加冕儀式需由大主教主持」寫入王國憲章。教會從此不只是宗教機構，更是王權合法性的認定者。這個設計讓雙方互相依賴——王室沒有教會就是「未受神祝福的國王」，教會沒有王室就失去最大庇護者。三百年後的今天，這個關係已複雜到沒有人能輕易切斷。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">王曆 230年</div>
+      <div class="tl-title">「光神宣言」——異端認定體系建立</div>
+      <div class="tl-desc">大主教塔列克發布「光神宣言」：光神是宇宙唯一至高存在，所有其他信仰（自然崇拜、精靈神明、矮人諸神）皆為「未開化的迷信」，需透過傳教「引導」至正信。這份宣言創立了「異端認定委員會」，賦予教會對「不符光神教義的行為」進行調查與懲處的權力。德魯伊圈從此與教會永久決裂。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">王曆 310年</div>
+      <div class="tl-title">「聖戰士令」——教會武裝力量合法化</div>
+      <div class="tl-desc">魔物潮頻率加劇，王室批准教會建立正式武裝部門「聖戰士團（Templar）」，理由是「聖光神術在對抗亡靈系魔物上有無可取代的效果」。這讓教會第一次擁有了合法的軍事力量。聖戰士名義上服從王室指揮，實際上只效忠大主教。騎士團從這一刻開始對教會保持警覺。</div>
+    </div>
+    <div class="tl-item highlight" style="--hi:var(--chu)">
+      <div class="tl-year">王曆 421年（當前）</div>
+      <div class="tl-title">大主教權力的黃昏——繼承危機</div>
+      <div class="tl-desc">費拉斯現任大主教高齡且病重，繼任者問題成為教會最大的政治危機。三個候選人代表三種截然不同的路線——溫和改革、強硬擴張、神秘主義復辟——他們之間的鬥爭已滲透到費拉斯所有城市的教區事務。帝國擴張帶來的難民潮讓傳教機會大增，同時也帶來了帝國自己的宗教傳統，引發新的神學衝突。</div>
+    </div>
+  </div>
+
+  <!-- ── FACTIONS ── -->
+  <div class="sec"><span class="sec-label c-chu">FACTIONS</span><span class="sec-title">三大內部派系</span><div class="sec-line"></div></div>
+  <div class="faction-grid">
+    <div class="faction-card" style="border-top-color:var(--chu)">
+      <div class="fc-name">☀ 光輝正統派</div>
+      <div class="fc-stance">LUMINANT ORTHODOX · 目前掌控大多數主教席位</div>
+      <div class="fc-desc">教義保守，強調「光神的意志體現在既有秩序中」。他們支持維持與王室的現有合作關係，反對任何可能削弱教會制度性權威的改革。對異端的認定標準嚴格，對德魯伊圈的敵意最深。他們把帝國擴張視為傳教機會——佔領的土地就是可以建立新教堂的土地。</div>
+      <div class="fc-key">核心立場：光神秩序即現實秩序，維護它就是維護神的旨意</div>
+    </div>
+    <div class="faction-card" style="border-top-color:#88aaff">
+      <div class="fc-name">🕊 溫光改革派</div>
+      <div class="fc-stance">SOFT LIGHT · 少數派但影響力增長</div>
+      <div class="fc-desc">認為教會應回歸「治癒與服務」的根本使命，減少政治介入。他們對異端認定體系有所保留，認為把其他信仰一律定為「迷信」製造了不必要的敵人。有幾名改革派祭司曾嘗試與德魯伊圈建立對話，被正統派以「有損教義尊嚴」為由阻止。他們的核心支持者多在邊境地區——那裡的人實際上需要與德魯伊和翠林同盟合作才能生存。</div>
+      <div class="fc-key">核心立場：服務光神，而不是服務光神的制度</div>
+    </div>
+    <div class="faction-card" style="border-top-color:#aa8840">
+      <div class="fc-name">🔮 密光神秘派</div>
+      <div class="fc-stance">INNER LIGHT · 最小但最不透明</div>
+      <div class="fc-desc">教義核心是「光神的真實意志只有極少數人能直接接觸」。他們研究被正統派封存的古代神術文獻，相信現有的信仰體系只是光神真實力量的極小部分。聖戰士團裡有不成比例的密光派成員——因為他們願意嘗試其他人不願碰觸的神術實驗。被正統派視為隱患，但從未被正式打壓，因為沒有人確定他們手上掌握了什麼。</div>
+      <div class="fc-key">核心立場：現有教義是殘缺的真理，完整的光等待被重新發現</div>
+    </div>
+  </div>
+
+  <!-- ── KEY PERSONS ── -->
+  <div class="sec"><span class="sec-label c-chu">PERSONS</span><span class="sec-title">關鍵人物</span><div class="sec-line"></div></div>
+  <div class="person-grid">
+    <div class="person-card" style="border-top-color:var(--chu)">
+      <div class="pc-header"><span class="pc-name">維爾納</span><span class="pc-rank c-chu">大主教</span></div>
+      <div class="pc-role">VERNA · 費拉斯宗教最高領袖</div>
+      <div class="pc-desc">七十幾歲，體弱但頭腦清醒。他在任期間刻意讓三個派系保持平衡——不是因為他相信平衡，而是因為任何一個派系過於強大都會讓另外兩個聯合起來反對他。他知道自己快死了，也知道他選出的繼任者會改變整個教會的走向。他還沒有決定，因為他選定的那一天，他的生命就可能縮短很多。</div>
+      <div class="pc-note">「我的信仰很簡單：光是真實的。至於那些聲稱代表光的人，包括我自己，需要非常謹慎地分辨。」</div>
+    </div>
+    <div class="person-card" style="border-top-color:var(--chu)">
+      <div class="pc-header"><span class="pc-name">卡蘭斯</span><span class="pc-rank c-chu">主教 · 正統派代表</span></div>
+      <div class="pc-role">KALANTH · 克萊恩城主教</div>
+      <div class="pc-desc">五十幾歲，正統派的地區代言人。他管轄的克萊恩教區是費拉斯邊境最大的教堂，提供大量難民援助——但這些援助和「接受洗禮、登記教籍」深度綁定。他對冒險者公會保持表面友好，因為冒險者是清除魔物的主力；私下他認為一個「不信光神的人」能活得好，是對教義某種程度的諷刺。</div>
+      <div class="pc-note">注意到卡塔納但不確定如何定性——此人的技術不像是光神賜予的，但也不像是魔法，這讓他不舒服。</div>
+    </div>
+    <div class="person-card" style="border-top-color:var(--chu)">
+      <div class="pc-header"><span class="pc-name">席拉</span><span class="pc-rank c-chu">祭司 · 改革派</span></div>
+      <div class="pc-role">SYRA · 邊境巡迴聖職者</div>
+      <div class="pc-desc">三十幾歲，不在固定教堂任職，在邊境村落之間巡迴提供治癒服務。她接觸過德魯伊圈的成員，認為他們的自然治癒術與聖光治癒在效果上有互補性。這個想法讓她在正統派眼裡是「立場可疑的人」。她的信仰值在費拉斯祭司中屬於異常高——可能因為她真的在治癒人，而不是在維護組織。</div>
+      <div class="pc-note">「光神治癒了傷，德魯伊的草藥讓它不復發。如果這是異端，那我寧可是異端。」</div>
+    </div>
+  </div>
+
+  <!-- ── CULTURE ── -->
+  <div class="sec"><span class="sec-label c-chu">CULTURE</span><span class="sec-title">儀式、節日與不成文規矩</span><div class="sec-line"></div></div>
+  <div class="culture-grid">
+    <div class="culture-card bl-chu">
+      <div class="cc-term">晨曦禱告</div>
+      <div class="cc-phonetic">DAWN PRAYER · 每日強制修行</div>
+      <div class="cc-desc">所有聖職人員從初信者開始，每天日出前必須完成至少一刻鐘的靜默禱告。這不只是宗教行為——它是信仰值補充的主要途徑。跳過晨曦禱告的聖職者，當天神術能力會有明顯衰減。正統派認為這個衰減本身就是神的懲戒；改革派認為這只是信仰值的機制問題，跟道德沒有直接關係。</div>
+    </div>
+    <div class="culture-card bl-chu">
+      <div class="cc-term">聖光節</div>
+      <div class="cc-phonetic">LUMINANT FESTIVAL · 每年夏至</div>
+      <div class="cc-desc">費拉斯最盛大的公共節日。教會在夏至當天於所有城市廣場點燃「永恆聖火」，大主教（或其代理）在王都進行年度「神諭宣讀」，宣布光神對當年重大事件的「態度」。神諭的內容由大主教起草，但所有人都知道這件事，沒有人公開說出來。這是費拉斯最大的政治場合之一。</div>
+    </div>
+    <div class="culture-card bl-chu">
+      <div class="cc-term">赦罪告白</div>
+      <div class="cc-phonetic">CONFESSION · 制度性監控工具</div>
+      <div class="cc-desc">每個月，教徒需要向所在教區的聖職者進行「告白」——坦承自己當月的過失，獲得「赦免」。理論上告白內容保密，實際上祭司以上的聖職者可以在「涉及公共安全」的名義下向主教彙報告白內容。這讓教會掌握了大量普通人不知道自己已經透露的個人信息。</div>
+    </div>
+    <div class="culture-card bl-chu">
+      <div class="cc-term">聖戰士授刃禮</div>
+      <div class="cc-phonetic">TEMPLAR CONSECRATION · 最高儀式</div>
+      <div class="cc-desc">聖戰士的武器由大主教親自賦予聖光祝福，稱為「授刃禮」。這把武器此後只能在執行教會任務時使用——使用「聖化武器」進行非教會認可的暴力，會讓聖戰士的信仰值急速崩潰。這個機制確保聖戰士的武力始終在教會掌控之下，但也意味著一個聖戰士若被教會拋棄，他最強力的武器就成了對他的詛咒。</div>
+    </div>
+  </div>
+
+  <!-- ── DARK SIDE ── -->
+  <div class="sec"><span class="sec-label c-chu">SHADOWS</span><span class="sec-title">見不得光的那面</span><div class="sec-line"></div></div>
+  <div class="dark-box">
+    <div class="dark-title">⚠ 信仰值的真相——光神真的在懲罰人嗎</div>
+    正統派教義聲稱信仰值下降是「神明的不悅」。但教會內部的高階研究發現，信仰值與神明意志的關係遠比教義描述的複雜——心理狀態、對自身行為的主觀評斷，甚至對教義本身是否相信，都會影響信仰值。換句話說：一個不相信教義但真心在幫助他人的祭司，信仰值未必低於一個嚴格遵守教義卻漠視苦難的教士。這個發現被列為機密，因為一旦公開，它會動搖整個信仰體系的理論基礎。
+  </div>
+  <div class="dark-box">
+    <div class="dark-title">⚠ 「異端審判」的政治用途</div>
+    異端認定委員會在理論上是神學裁決機構。實際上，過去兩百年裡，被認定為「異端」的案例有超過三成與神學幾乎無關——它們是政治清洗，目標是擁有土地、反對特定政策、或單純讓某位主教感到威脅的人。被「認定為異端」的人財產可以被教會沒收，家族社會地位崩塌。這個機制至今有效，因為沒有任何世俗法律可以干涉教會的神學裁決。
+  </div>
+  <div class="dark-box">
+    <div class="dark-title">⚠ 密光派的地下實驗室</div>
+    密光神秘派的部分成員在教會的知情默許下，在費拉斯東部山區的一個廢棄聖所進行神術邊界研究——包括「信仰值強制轉移」（將一人的信仰值抽取注入另一人）和「神術記憶印刻」（將高階神術固化在普通人身上）。這些實驗有成功案例，也有更多的失敗案例。失敗的受試者的記錄不在官方文獻裡。德魯伊圈稱這個地方為「光神燒焦的地方」，那裡的自然能量系統已永久受損。
+  </div>
+
+  <div class="lore-quote">
+    「我年輕的時候以為光神存在是因為神術有效。現在我知道神術有效，是因為相信它有效的人足夠多。這讓光神更真實還是更不真實？我不知道。但我繼續禱告，因為那些傷口真的癒合了。」
+    <cite>— 席拉，邊境巡迴祭司，私人日記</cite>
+  </div>
+
+  <!-- CHURCH HISTORY -->
+  <div class="sec"><span class="sec-label c-chu">HISTORY</span><span class="sec-title">歷史脈絡</span><div class="sec-line"></div></div>
+  <div class="timeline">
+    <div class="tl-item tl-chu">
+      <div class="tl-year">第 1 年</div>
+      <div class="tl-content"><strong>「第一次聖光顯現」</strong>——傳說中一名無名朝聖者在荒野中瀕死，聖光神降下神諭治癒其傷。此人後來被奉為「初聖」，但教會內部對其真實身分爭議至今未決。</div>
+    </div>
+    <div class="tl-item tl-chu">
+      <div class="tl-year">第 44 年</div>
+      <div class="tl-content"><strong>「費拉斯立教協定」</strong>——第一任國王與教會簽訂《聖光協定》，教會獲得免稅與土地，換取「為王室提供治癒服務與戰場牧靈」的義務。這份協議奠定了千年恩怨的基礎。</div>
+    </div>
+    <div class="tl-item tl-chu">
+      <div class="tl-year">第 112 年</div>
+      <div class="tl-content"><strong>「異端審判開始」</strong>——教會第三任大主教宣布，凡不奉聖光為唯一神者列為「異端」。大量民間信仰遭清查，德魯伊圈從此由半公開轉為徹底隱匿。</div>
+    </div>
+    <div class="tl-item tl-chu">
+      <div class="tl-year">第 203 年</div>
+      <div class="tl-content"><strong>「聖戰士制度建立」</strong>——正式成立武裝神職分支「聖戰士團」。問題是：聖戰士對大主教的效忠優先於對國王的效忠，王室不安至今。</div>
+    </div>
+    <div class="tl-item tl-chu">
+      <div class="tl-year">第 319 年</div>
+      <div class="tl-content"><strong>「聖光大淨化」</strong>——大規模神聖淨化術清除黑霧佔領的森林。森林淨化了，但德魯伊記載那片土地的地脈從此寸草不生。教會至今否認此說。</div>
+    </div>
+    <div class="tl-item tl-chu">
+      <div class="tl-year">第 388 年</div>
+      <div class="tl-content"><strong>「主教分裂議」</strong>——帝國擴張逼近，三名主教主張合作，兩名主張抵抗。現任大主教以「神未顯諭」為由拖延裁決，教會在帝國問題上立場至今模糊。</div>
+    </div>
+  </div>
+  <div class="sec"><span class="sec-label c-chu">FACTIONS</span><span class="sec-title">內部派系</span><div class="sec-line"></div></div>
+  <div class="faction-grid">
+    <div class="faction-card bl-chu">
+      <div class="faction-name">🕊 慈悲派</div>
+      <div class="faction-sub">Mercy Doctrine · 主流派</div>
+      <div class="faction-desc">堅持教會核心使命是治癒與救苦。認為政治介入是墮落的開始，對帝國問題傾向「保持距離，服務所有人」。擁有多數中低階神職人員支持，但缺乏資金與高位影響力。</div>
+      <div class="faction-stance">「信仰者上門，我們不拒絕任何人。」</div>
+    </div>
+    <div class="faction-card bl-chu">
+      <div class="faction-name">⚔ 神聖秩序派</div>
+      <div class="faction-sub">Holy Order · 強硬派</div>
+      <div class="faction-desc">認為聖光的使命是「清除一切黑暗」。支持擴大聖戰士規模、主動清剿異端。在帝國問題上傾向抵抗，但實際接受帝國資金支援。與騎士團聖殿騎士分支關係曖昧。</div>
+      <div class="faction-stance">「黑暗不會因為你不看它而消失。」</div>
+    </div>
+    <div class="faction-card bl-chu">
+      <div class="faction-name">📜 教義守護派</div>
+      <div class="faction-sub">Orthodoxy · 學術派</div>
+      <div class="faction-desc">控制教會圖書館與典籍解釋權。不直接介入政治，但透過「哪些行為算違背教義」的詮釋權間接影響一切。他們決定什麼是異端，什麼是誤解。</div>
+      <div class="faction-stance">「教義說什麼，要由懂教義的人來說。」</div>
+    </div>
+  </div>
+  <div class="sec"><span class="sec-label c-chu">PERSONS</span><span class="sec-title">關鍵人物</span><div class="sec-line"></div></div>
+  <div class="person-grid">
+    <div class="person-card bl-chu">
+      <div class="person-rank c-chu">大主教 · Archbishop</div>
+      <div class="person-name">賽倫斯·維爾</div>
+      <div class="person-en">Serenus Veil</div>
+      <div class="person-desc">在位三十年，從未公開支持任何派系——這本身就是一種政治手腕。神術已達主教天花板，但他幾乎不使用神術，只讓人「感覺到」他可以。對帝國問題的態度是「等待神諭」，讓雙方都無法放棄拉攏他。</div>
+      <div class="person-trait">⚠ 沒有人知道他真正效忠什麼。包括他自己。</div>
+    </div>
+    <div class="person-card bl-chu">
+      <div class="person-rank c-chu">主教 · Bishop（神聖秩序派）</div>
+      <div class="person-name">阿格努斯·弗蘭</div>
+      <div class="person-en">Agnus Fran</div>
+      <div class="person-desc">聖戰士出身，教會裡少數實際上過戰場的高層。「聖光弓矢」術式聞名，親身清剿過三十餘個魔物巢穴。是最強硬的抵抗帝國派，但帝國使者卻曾私下拜訪他兩次，原因不明。</div>
+      <div class="person-trait">⚠ 他不信任不曾流過血的人，包括大主教。</div>
+    </div>
+    <div class="person-card bl-chu">
+      <div class="person-rank c-chu">司祭 · High Priest（慈悲派）</div>
+      <div class="person-name">伊薩·白燭</div>
+      <div class="person-en">Issa Whitcandle</div>
+      <div class="person-desc">克萊因城教區負責人，40多歲，出身貧苦農村。在城內設立免費診療所，是底層居民最信任的人。她清楚教會高層的腐敗，但選擇留在底層繼續做事。與冒險者公會關係出人意料地好——她不在乎你信仰什麼，只在乎你有沒有受傷。</div>
+      <div class="person-trait">最可能與卡塔納接觸的聖職人員。</div>
+    </div>
+  </div>
+  <div class="sec"><span class="sec-label c-chu">CULTURE</span><span class="sec-title">文化與儀式</span><div class="sec-line"></div></div>
+  <div class="culture-grid">
+    <div class="culture-card bl-chu">
+      <div class="culture-icon">🌅</div>
+      <div class="culture-name">晨禱與暮禱</div>
+      <div class="culture-desc">每名神職人員每天必須進行晨禱（日出）與暮禱（日落）各半小時。省略晨禱當天信仰值上限降低20%，省略三天以上有信仰值「衰退」風險。信仰需要每天打磨。</div>
+    </div>
+    <div class="culture-card bl-chu">
+      <div class="culture-icon">🕯</div>
+      <div class="culture-name">聖光燭典</div>
+      <div class="culture-desc">每月滿月前一天，教士點燃代表自己治癒過人數的蠟燭，在聖壇前朗讀他們的名字。傳說由初聖訂立。在戰亂年代，有教士面對的是空燭架。</div>
+    </div>
+    <div class="culture-card bl-chu">
+      <div class="culture-icon">✋</div>
+      <div class="culture-name">授職之手</div>
+      <div class="culture-desc">晉升儀式的核心——上級以雙手握住晉升者雙手，傳遞「信仰之溫」。信仰值低的高層握手時，新人感受不到溫度，但沒有人會說出來。</div>
+    </div>
+    <div class="culture-card bl-chu">
+      <div class="culture-icon">📖</div>
+      <div class="culture-name">年度懺悔書寫</div>
+      <div class="culture-desc">每年年底，每名神職人員需向直屬上級書面懺悔當年違背教義的想法或行為。理論上保密，但教義守護派負責保管所有懺悔書。沒有人認為這純粹是精神修行。</div>
+    </div>
+  </div>
+  <div class="sec"><span class="sec-label c-chu">DARK SIDE</span><span class="sec-title">他們在隱藏什麼</span><div class="sec-line"></div></div>
+  <div class="dark-box">
+    <div class="dark-item">
+      <div class="dark-title">⬛ 「聖光淨化」的代價</div>
+      <div class="dark-desc">聖光神術的「淨化」功能清除的不只是魔物，而是一切「非聖光認定的靈性存在」。大規模淨化後的土地，德魯伊記錄顯示地脈能量完全消散，需要數百年才能恢復。教義守護派知道這一點，相關記錄被列為絕密。</div>
+    </div>
+    <div class="dark-item">
+      <div class="dark-title">⬛ 信仰值「剝奪」機制</div>
+      <div class="dark-desc">教義中說神明會剝奪違背信仰者的神術能力。但實際上教義守護派掌握「信仰封印禱文」術式，可人為降低目標神職人員的信仰值上限。用它除去「不聽話的祭司」比公開審判安靜得多。它從未被公開承認存在。</div>
+    </div>
+    <div class="dark-item">
+      <div class="dark-title">⬛ 懺悔書的真正用途</div>
+      <div class="dark-desc">懺悔書原由教皇直屬機構保管，三代前已由教義守護派接管。魔法師學會的幾名高階魔法師、騎士團帕拉丁分支、某些冒險者公會主管——都在懺悔書裡留下了把柄。沒有人直接威脅他們，但他們表現得出奇合作。</div>
+    </div>
+    <div class="dark-item">
+      <div class="dark-title">⬛ 「復甦術」的黑市</div>
+      <div class="dark-desc">高位神職人員據說掌握真正的「死者復甦術」——不只是穩定瀕死，而是讓已死之人短暫回來。費拉斯城內有一個極小圈子的貴族，定期向某名不知名司祭支付大量金幣，換取什麼，外界無從得知。</div>
+    </div>
+  </div>
+
+  <!-- ── FORBIDDEN THEOLOGY ── -->
+  <div class="sec"><span class="sec-label c-chu">FORBIDDEN</span><span class="sec-title">禁忌神學——教會不承認的問題</span><div class="sec-line"></div></div>
+  <div class="school-deep" style="border-left:3px solid var(--chu); background:var(--bg2); padding:20px; margin-bottom:12px;">
+    <div class="sd-header" style="margin-bottom:14px;">
+      <span class="sd-name" style="font-size:15px; font-weight:700; color:#e8dcc0;">「大闇」的真實記錄問題</span>
+    </div>
+    <div style="font-size:13px; color:#6a6a60; line-height:1.85; margin-bottom:14px;">
+      聖光教會最核心的神話是「大闇」——光神降臨驅散的那場複合災難，整個信仰體系的正當性基礎。問題是：除了教會自己的文獻以外，沒有任何同期獨立史料記錄過「大闇」的存在。德魯伊圈的口述傳承提到了一場遠古的魔物潮，但他們的描述裡沒有「神的降臨」，只有「某種巨大的力量失去了平衡，然後恢復了」。矮人工程師公會的石刻年表有那個時期的記錄：「地脈動盪期，部分礦脈氣場紊亂，持續約八十年」。
+    </div>
+    <table class="rel-table">
+      <tr><th>版本</th><th>來源</th><th>描述</th><th>與教義的差異</th></tr>
+      <tr><td>教會官方版</td><td>《聖光起源錄》</td><td>光神降臨，七日神蹟，大闇消滅，初聖受命</td><td>——</td></tr>
+      <tr><td>德魯伊口傳</td><td>根脈長老回憶</td><td>地脈失衡，自然系能量崩亂，數代後緩慢自行恢復</td><td>沒有神的介入，是自然過程</td></tr>
+      <tr><td>矮人年表</td><td>岩城石刻第七卷</td><td>地下氣場紊亂期，對應地面魔物行為異常增加</td><td>與時間點吻合，但描述的是純地質現象</td></tr>
+      <tr><td>精靈族記憶</td><td>目前無法取得</td><td>精靈族已從費拉斯大範圍撤退，記憶可能存在但無從比對</td><td>未知，也是教會最不想調查的一塊</td></tr>
+    </table>
+    <div style="margin-top:12px; padding:10px 14px; background:rgba(200,192,64,0.06); border:1px solid rgba(200,192,64,0.2); font-size:12.5px; color:#a09030;">
+      ⚑ 異端認定委員會不成文的第一優先項目：任何試圖「考證大闇史料」的人，在取得任何結論之前就會因「散布疑神論調」被提請調查。三百年來沒有人完成過這項研究並公開發表，不是因為沒人嘗試過。
+    </div>
+  </div>
+
+  <div class="school-deep" style="border-left:3px solid var(--chu); background:var(--bg2); padding:20px; margin-bottom:12px;">
+    <div class="sd-header" style="margin-bottom:14px;">
+      <span class="sd-name" style="font-size:15px; font-weight:700; color:#e8dcc0;">神術效力的四個令人不舒服的真相</span>
+    </div>
+    <div class="culture-grid" style="margin-top:0;">
+      <div class="culture-card bl-chu">
+        <div class="cc-term">信念依賴性</div>
+        <div class="cc-desc">聖光治癒術的效果和施術者「相信它會有效」的程度高度相關。當祭司開始懷疑，治癒成功率明顯下降——即使儀式動作完全相同。密光派稱此為「主觀引導的客觀效果」。這讓神術看起來更像是高強度的意志與能量互動，而非外部神明的直接介入。正統派的回應：「懷疑本身就是信仰不足的表現，所以效果下降是神在懲罰懷疑。」這個循環論證沒有人敢公開挑戰。</div>
+      </div>
+      <div class="culture-card bl-chu">
+        <div class="cc-term">跨信仰的治癒現象</div>
+        <div class="cc-desc">費拉斯東部邊境有記錄的案例：一名信仰帝國本地神明的難民醫士，在緊急情況下展現了與初級聖光治癒幾乎完全相同的效果，但他從未接觸過教會體系。這份報告存在於密光派檔案室。卡蘭斯主教每六個月親自確認它仍在保密狀態，從未閱讀完整內容——因為他知道自己讀完以後無法假裝沒讀過。</div>
+      </div>
+      <div class="culture-card bl-chu">
+        <div class="cc-term">大淨化的土地代價</div>
+        <div class="cc-desc">大規模聖光淨化術清除魔物效果顯著，但被高強度聖光洗禮過的土地，地脈能量受到永久性干擾。這不只是德魯伊的聲稱，是魔法師學會的測定儀器數值：三片「已淨化」廢棄地帶，魔力密度至今是正常土地的三分之一，植物無法自然生長。教會的官方立場是「那是原本就受到污染的土地，淨化只是把損壞顯現出來了」。</div>
+      </div>
+      <div class="culture-card bl-chu">
+        <div class="cc-term">神諭的起草過程</div>
+        <div class="cc-desc">費拉斯大主教夏至宣讀的「神諭」，起草分三階段：各地主教提交年度報告 → 辦公室草稿 → 三天獨自禱告後「修正」。密光派的私下觀點：那三天是大主教讓自己相信這是神的意志的過程。這是真誠的，大主教真的在嘗試接收神諭，只是外界無從驗證接收的是什麼——以及是否被接收到了任何東西。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── SYRA FIELD RECORD ── -->
+  <div class="sec"><span class="sec-label c-chu">FIELD RECORD</span><span class="sec-title">席拉的邊境觀察——接觸點人物深度</span><div class="sec-line"></div></div>
+  <div class="lore-quote" style="border-left-color:var(--chu);">
+    「我在費拉斯邊境走了五年。我治療過兩百多個人，其中有三個，我不知道我做了什麼，因為照我學到的方式，那個傷不應該好得那麼快。我問過其中一個人，他說他沒有特別的信仰，他只是『相信我會幫他』。所以治癒了他的，是光神，是我，還是他自己？我繼續禱告，是因為我沒有更好的答案，不是因為我確定了什麼。」
+    <cite>— 席拉，邊境日誌，第三年第七月</cite>
+  </div>
+  <div class="info-box" style="border-left:3px solid var(--chu);">
+    <strong>席拉的當前處境：</strong>她的信仰值在費拉斯所有巡迴祭司中排名前三，但她的神學立場如果被正式記錄，足以讓她面臨「教義審查」。卡蘭斯主教知道她和德魯伊成員有過接觸，但沒有動她——因為她的治癒紀錄是轄區最高的，邊境難民中的聲望讓她成為一張難以替換的牌。她對卡塔納的刀術沒有任何神學上的不適感，因為她早就知道光神不是唯一能產生神蹟的東西。她是整個克萊恩地區唯一一個見到主角後不會先想「他信什麼、我能不能幫他」而是先想「他受傷了嗎、我能幫他嗎」的聖職人員。
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 6 · 刀劍同盟
+══════════════════════════════════════════════ -->
+<div class="panel" id="p6">
+  <div class="guild-hero">
+    <div class="guild-emblem">⚔</div>
+    <div class="guild-info">
+      <div class="guild-tag c-bla">IRON BLADE ALLIANCE · 民間武術聯盟</div>
+      <div class="guild-name" style="color:var(--bla)">鐵血刀劍同盟</div>
+      <div class="guild-motto">「一劍之道，窮盡一生。」</div>
+      <div class="guild-meta">
+        <span class="meta-item">組成 <span>費拉斯境內各劍術流派聯盟</span></span>
+        <span class="meta-item">性質 <span>完全民間自治，不受王國直接管轄</span></span>
+        <span class="meta-item">創立 <span>王曆 89年・「諸派和議」</span></span>
+        <span class="meta-item">主要活動 <span>流派傳承、武術競技、鑑定評估</span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── HISTORY ── -->
+  <div class="sec"><span class="sec-label c-bla">HISTORY</span><span class="sec-title">起源與「大流派戰爭」</span><div class="sec-line"></div></div>
+  <div class="timeline">
+    <div class="tl-item highlight-bla">
+      <div class="tl-year">王曆 89年以前</div>
+      <div class="tl-title">諸派割據時代——劍術即地盤</div>
+      <div class="tl-desc">費拉斯各地劍術流派各自為政，互不相讓。一個流派的道場就是一個勢力範圍，弟子在對方的城市行走甚至會引發衝突。城市雇用的護衛、傭兵隊的主流劍術，都意味著真實的金錢和市場份額。流派之間的比武有時候不只是比武，是生死相搏，是一個流派的終結。</div>
+    </div>
+    <div class="tl-item highlight-bla">
+      <div class="tl-year">王曆 89年</div>
+      <div class="tl-title">「大流派戰爭」與諸派和議</div>
+      <div class="tl-desc">赤炎劍派試圖用武力統一劍術界，發動針對蒼流劍派和數個中小流派的系列「切磋」。死亡十七人，滅門三個小流派。費拉斯王室介入，以「戰亂影響邊境安全」為由，強制要求各流派簽訂和議——即「諸派和議」，刀劍同盟由此誕生。和議確立：流派競爭改為公開競技，禁止以滅門為目的的挑戰，鑑定師制度成立，由中立鑑定師評斷流派技術高下。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">王曆 140年</div>
+      <div class="tl-title">影刃流加入——最大的政治爭議</div>
+      <div class="tl-desc">影刃流的源頭一直被正統流派認為與盜賊公會有關，其技術哲學「欺敵、虛實」被認為「不正派」。影刃流申請加入同盟被否決兩次，第三次以「技術評核滿分」強行通過——鑑定師制度的設計決定了技術本身才是標準，不是出身。蒼流劍派為此杯葛同盟大會整整十年。這個裂痕至今沒有完全癒合。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">王曆 380年</div>
+      <div class="tl-title">「滅燈事件」——流派史上最大謎案</div>
+      <div class="tl-desc">霜刃流，當時公認的第三大流派，在一個冬天突然全體沉寂——掌門失蹤，各地道場關閉，弟子離散。官方記錄為「自然消亡」，但同盟內部至今流傳幾個版本的說法：被赤炎劍派報復清洗、被帝國情報機構滲透瓦解、掌門自己解散了流派後隱居。霜刃流的技術文獻被同盟收存，「滅燈事件」成為同盟不成文的禁忌話題。</div>
+    </div>
+    <div class="tl-item highlight-bla">
+      <div class="tl-year">王曆 421年（當前）</div>
+      <div class="tl-title">奧托的「異例評定」與無心流初現</div>
+      <div class="tl-desc">鑑定師奧托在克萊恩分支正式記錄了費拉斯史上第一份「異例」等級評定，對象是十七歲的難民出身冒險者卡塔納，技術體系尚未命名。同盟高層對此評定保持觀察，流派保守派已有人提出「未知流派須接受同盟審查認定」的議案。</div>
+    </div>
+  </div>
+
+  <!-- ── SCHOOLS DEEP ── -->
+  <div class="sec"><span class="sec-label c-bla">SCHOOLS</span><span class="sec-title">四大流派——深度設定</span><div class="sec-line"></div></div>
+
+  <div class="school-deep bl-bla" style="border-left-color:#4a80c8">
+    <div class="sd-header">
+      <span class="sd-icon">🌊</span>
+      <span class="sd-name">蒼流劍派</span>
+      <span class="sd-type" style="color:#4a80c8;border-color:#4a80c8">主流 · 最大流派</span>
+    </div>
+    <div class="sd-body">
+      <strong>哲學核心：「水無常形，劍無常式」</strong><br>
+      蒼流的精髓不是任何一個招式，而是讓招式與招式之間不存在停頓——換句話說，讓對方永遠找不到你「下一刀從哪裡來」的規律。蒼流弟子從入門起就被要求練習一件事：在劍與劍的銜接處消除所有猶豫。<br><br>
+      <strong>歷史地位：</strong>費拉斯最古老的正統流派之一，門下弟子遍布各大城市守備軍，是騎士團傳統劍術的基礎參考來源。在大流派戰爭中是被赤炎攻擊的一方，至今對赤炎劍派保持表面和平、實際不信任的態度。<br><br>
+      <em>已知弱點：對突然改變節奏的對手（如赤炎的爆發）或完全不按套路的對手（如無名流派）適應較慢，因為蒼流的「讀對手」建立在預測下一步，而不是應對當下。</em>
+    </div>
+    <div class="sd-tags"><span class="sd-tag">輕劍特化</span><span class="sd-tag">連擊流暢</span><span class="sd-tag">最大門派</span><span class="sd-tag">與赤炎世仇</span></div>
+  </div>
+
+  <div class="school-deep bl-bla" style="border-left-color:#c84040">
+    <div class="sd-header">
+      <span class="sd-icon">🔥</span>
+      <span class="sd-name">赤炎劍派</span>
+      <span class="sd-type" style="color:#c84040;border-color:#c84040">主流 · 最強爆發</span>
+    </div>
+    <div class="sd-body">
+      <strong>哲學核心：「一刀之力，勝過千刀」</strong><br>
+      赤炎不相信「流暢」，他們相信「終結」。每一個赤炎弟子訓練的目標是：在最短的時間裡把最多的力量送出去，然後結束戰鬥。他們的劍法難以防禦，因為他們根本不在乎防禦——他的邏輯是，如果你砍得夠快夠重，對方根本沒有機會反擊。<br><br>
+      <strong>歷史地位：</strong>大流派戰爭的發動者，在同盟裡至今是「被監視的勢力」。在軍事傭兵市場上最受歡迎，因為赤炎劍士面對魔物的短期輸出驚人。但在政治上，他們被其他流派聯合壓制，無法取得同盟的主導地位。<br><br>
+      <em>已知弱點：氣力消耗極快，戰鬥超過十分鐘優勢急速下降。對需要細膩判斷的戰場（城市戰、護衛任務）適應差，因為他們的訓練邏輯是「摧毀目標」，不是「控制局面」。</em>
+    </div>
+    <div class="sd-tags"><span class="sd-tag">重劍特化</span><span class="sd-tag">極限爆發</span><span class="sd-tag">大流派戰爭發動者</span><span class="sd-tag">與蒼流世仇</span></div>
+  </div>
+
+  <div class="school-deep bl-bla" style="border-left-color:#7a4ac8">
+    <div class="sd-header">
+      <span class="sd-icon">🌑</span>
+      <span class="sd-name">影刃流</span>
+      <span class="sd-type" style="color:#7a4ac8;border-color:#7a4ac8">精英少數 · 最具爭議</span>
+    </div>
+    <div class="sd-body">
+      <strong>哲學核心：「讓對手先輸，再讓他看見輸了」</strong><br>
+      影刃流不比力量，也不比速度，他們比的是「讓對方產生錯誤判斷」的能力。影刃弟子訓練的第一件事不是劍法，是讀人——讀對方的眼睛、呼吸、重心習慣，然後給他看他想看的東西，在他確信自己判斷正確的瞬間，把刀送進去。<br><br>
+      <strong>歷史地位：</strong>加入同盟的過程充滿爭議，至今被蒼流和磐石劍派認為是「不正統」的存在。他們的弟子數量極少，但幾乎每個人都有超出等級的實戰能力。據傳影刃流和影齒盜賊公會至今保持非正式的技術交流，但同盟從未正式調查，因為調查的代價是影刃流退出同盟。<br><br>
+      <em>已知弱點：對無法被「讀」的對手（本能型戰鬥者、無心狀態）極度不適應，因為整個流派的戰術建立在對方「做出可預測的錯誤」上。遇到一個沒有心理弱點可以利用的對手，影刃流劍士往往手足無措。</em>
+    </div>
+    <div class="sd-tags"><span class="sd-tag">雙刀・短劍</span><span class="sd-tag">心理戰</span><span class="sd-tag">與盜賊公會淵源</span><span class="sd-tag">同盟爭議戶</span></div>
+  </div>
+
+  <div class="school-deep bl-bla" style="border-left-color:#709040">
+    <div class="sd-header">
+      <span class="sd-icon">⛰</span>
+      <span class="sd-name">磐石大劍派</span>
+      <span class="sd-type" style="color:#709040;border-color:#709040">防守型 · 最穩固</span>
+    </div>
+    <div class="sd-body">
+      <strong>哲學核心：「讓對方的力量成為你的力量」</strong><br>
+      磐石不主動攻擊，磐石等待。他們的劍法設計是把對方的每一次進攻轉化為自己的機會——格擋不只是防禦，格擋是下一刀的蓄力。磐石弟子的體能和耐力訓練比任何流派都嚴苛，因為他們需要在被打的同時保持清醒和準確。<br><br>
+      <strong>歷史地位：</strong>大流派戰爭中保持中立，是最早支持「諸派和議」的流派之一。在同盟內政治立場最穩健，通常是各派系達成妥協的仲裁方。磐石弟子在邊境守備和護衛任務上的表現最穩定，是貴族和商人最願意雇用的長期護衛來源。<br><br>
+      <em>已知弱點：速度慢是公認的弱點，面對赤炎的高速爆發需要更多格擋次數才能找到反擊節奏。對飛行型或遠程魔物幾乎無效，因為格擋反擊的邏輯需要近身接觸。</em>
+    </div>
+    <div class="sd-tags"><span class="sd-tag">大劍特化</span><span class="sd-tag">格擋反擊</span><span class="sd-tag">同盟仲裁方</span><span class="sd-tag">最耐久</span></div>
+  </div>
+
+  <!-- ── RANKS ── -->
+  <div class="sec"><span class="sec-label c-bla">RANKS</span><span class="sec-title">同盟段位制度</span><div class="sec-line"></div></div>
+  <table class="rel-table">
+    <tr><th>段位</th><th>稱號</th><th>取得方式</th><th>實際含義</th></tr>
+    <tr><td>白帶</td><td>入門者</td><td>入門考核通過</td><td>你進了門，但你什麼都不是</td></tr>
+    <tr><td>黃帶</td><td>學徒</td><td>流派基礎招式全數習得</td><td>你能重複老師的動作了，但還不是你的動作</td></tr>
+    <tr><td>藍帶</td><td>劍士</td><td>擊敗三名同門挑戰者</td><td>你能贏同流派的同輩，但流派外的人不在乎</td></tr>
+    <tr><td>赤帶</td><td>劍師</td><td>流派公開競技前三名</td><td>你有了名字，其他流派開始記得你</td></tr>
+    <tr><td>黑帶</td><td>劍聖候補</td><td>跨流派比武獲勝・師父認可</td><td>你已經超出了流派本身，你在和整個同盟對話</td></tr>
+    <tr><td>金帶</td><td>劍聖</td><td>同盟大會全場公認・唯一稱號</td><td>費拉斯不超過五人。稱號之後是孤獨，不是榮耀。</td></tr>
+  </table>
+
+  <!-- ── KEY PERSONS ── -->
+  <div class="sec"><span class="sec-label c-bla">PERSONS</span><span class="sec-title">關鍵人物</span><div class="sec-line"></div></div>
+  <div class="person-grid">
+    <div class="person-card" style="border-top-color:var(--bla)">
+      <div class="pc-header"><span class="pc-name">奧托</span><span class="pc-rank c-bla">鑑定師 · 第三級</span></div>
+      <div class="pc-role">OTTO · 克萊恩分支代表鑑定師</div>
+      <div class="pc-desc">五十幾歲，白髮束得整齊，衣著素樸但剪裁精確。三十八年的鑑定資歷，見過一百二十三種已知流派。他說話的方式讓你不想讓他說第二次。他在乎的只有一件事：那個人手裡的刀是不是真的。他對卡塔納的「異例」評定，是他三十八年裡第一次寫下這個等級。</div>
+      <div class="pc-note">「你叫它什麼？」——奧托，在評估結束之後，對著空氣問的問題</div>
+    </div>
+    <div class="person-card" style="border-top-color:var(--bla)">
+      <div class="pc-header"><span class="pc-name">塔烏斯</span><span class="pc-rank c-bla">鑑定師 · 見習</span></div>
+      <div class="pc-role">TAUS · 奧托的學生</div>
+      <div class="pc-desc">二十幾歲，懶散的姿態，不懶散的眼神。跟在奧托身邊三年，已經能準確判斷赤帶以下所有段位的劍士。他的特長是「把看到的東西說清楚」——他的觀察記錄比奧托更詳細，雖然奧托不說這件事。遇到卡塔納之後，他的記錄本上第一次有幾行他劃掉又重寫了很多次的句子。</div>
+      <div class="pc-note">「師父說他剛摸到邊。我覺得師父在那個時候可能低估了他。」</div>
+    </div>
+    <div class="person-card" style="border-top-color:var(--bla)">
+      <div class="pc-header"><span class="pc-name">卡蘭</span><span class="pc-rank c-bla">金帶 · 劍聖</span></div>
+      <div class="pc-role">KARAN · 蒼流劍派現任掌門・同盟大會主席</div>
+      <div class="pc-desc">六十幾歲，費拉斯當代五名劍聖之一，也是其中最具政治影響力的。他用蒼流劍法把自己推上了劍聖的位置，但用的更多是談判和妥協。表面上是奧托評定的支持者，實際上他在觀察「無名流派」是否會打破同盟現有的勢力平衡。對卡塔納的興趣，不只是武術上的。</div>
+      <div class="pc-note">蒼流座右銘：「讓對方找不到你的下一刀，也讓對方找不到你的下一句話。」</div>
+    </div>
+    <div class="person-card" style="border-top-color:var(--bla)">
+      <div class="pc-header"><span class="pc-name">伊格納</span><span class="pc-rank c-bla">黑帶 · 劍聖候補</span></div>
+      <div class="pc-role">IGNA · 赤炎劍派繼承人</div>
+      <div class="pc-desc">三十幾歲，赤炎劍派下一任掌門的最有力候選人。他知道大流派戰爭的歷史，也知道那段歷史讓赤炎至今被其他流派用有色眼鏡看待。他的目標是讓赤炎在同盟裡重新站上主導位置，但他選擇的方式是「強到讓人無法無視」，而不是政治。聽說他對奧托的「異例評定」的反應是：「那把刀，我想見一見。」</div>
+      <div class="pc-note">「一刀決勝，沒有第二次機會。——赤炎不道歉。」</div>
+    </div>
+  </div>
+
+  <!-- ── CULTURE ── -->
+  <div class="sec"><span class="sec-label c-bla">CULTURE</span><span class="sec-title">同盟黑話與流派禁忌</span><div class="sec-line"></div></div>
+  <div class="culture-grid">
+    <div class="culture-card bl-bla">
+      <div class="cc-term">認門</div>
+      <div class="cc-phonetic">SCHOOL RECOGNITION · 流派間禮節</div>
+      <div class="cc-desc">兩名不同流派的劍士相遇時，先說出自己的流派歸屬，然後做出本流派的基礎起手式——這是一種「我在明處，你也在明處」的禮節。不認門就直接動刀，是極大的失禮，通常意味著你認為對方不值得被當作劍術同道對待。</div>
+    </div>
+    <div class="culture-card bl-bla">
+      <div class="cc-term">走刀</div>
+      <div class="cc-phonetic">BLADE WALK · 非正式比武</div>
+      <div class="cc-desc">兩名同盟成員之間的非正式切磋，沒有評審，沒有記錄，也沒有勝負的官方認定。走刀的結果只存在於兩個人的記憶裡，但在江湖層面，走刀的結果傳得比正式競技快得多。「他走刀輸過誰」是同盟裡評估一個人最直接的方式。</div>
+    </div>
+    <div class="culture-card bl-bla">
+      <div class="cc-term">破門技</div>
+      <div class="cc-phonetic">SCHOOL-BREAKING MOVE · 最高禁忌</div>
+      <div class="cc-desc">在正式競技場上，故意使用會讓對方所屬流派的核心技術在公眾面前徹底失效的攻擊方式。技術上合法，但這是「宣布你想讓那個流派在同盟裡失去公信力」。大流派戰爭裡赤炎對蒼流的最後一戰就是這樣結束的。諸派和議後，破門技實際上成為了不成文的禁忌，使用者會面臨同盟其他流派的聯合壓制。</div>
+    </div>
+    <div class="culture-card bl-bla">
+      <div class="cc-term">絕技封存</div>
+      <div class="cc-phonetic">SEALED TECHNIQUE · 存在但不使用</div>
+      <div class="cc-desc">每個流派都有一些技術被掌門人「封存」——存在技術文獻裡，但沒有弟子被傳授，因為那些技術太危險，或太容易被用於非武術目的。赤炎有三個封存絕技，蒼流有兩個，霜刃流的全部技術文獻現在都被同盟以「待鑑定」為由封存。沒有人知道「待鑑定」什麼時候會結束。</div>
+    </div>
+    <div class="culture-card bl-bla">
+      <div class="cc-term">無門客</div>
+      <div class="cc-phonetic">GATELESS WANDERER · 卡塔納目前的身份</div>
+      <div class="cc-desc">技術明顯達到流派水準，但沒有任何流派歸屬的劍術使用者。在同盟的傳統觀點裡，「無門客」是不完整的存在——技術沒有傳承，沒有人對你的行為負責，也沒有任何流派的集體信譽保護你。但在鑑定師系統裡，「無門客」有一個更中性的稱呼：「獨立技術源」，等待鑑定師認定其歸屬或確認為新流派。</div>
+    </div>
+    <div class="culture-card bl-bla">
+      <div class="cc-term">問刀</div>
+      <div class="cc-phonetic">ASKING THE BLADE · 奧托的習慣</div>
+      <div class="cc-desc">鑑定師術語，指在不要求對方展示技術的情況下，只觀察他握刀的方式、站立的重心、呼吸的節奏，從中判斷一個人的刀術體系和潛力上限。奧托是費拉斯目前「問刀」水準最高的鑑定師，他說「真正的刀在靜止的時候比在揮動的時候說的話更多」。</div>
+    </div>
+  </div>
+
+  <div class="lore-quote">
+    「同盟不是為了讓劍術和平共存而成立的。它是為了讓流派在相互競爭的同時不互相滅門。這是一個很小的區別，但它是唯一重要的那個。」
+    <cite>— 諸派和議原文序言，王曆 89年</cite>
+  </div>
+
+  <!-- ── DARK SIDE ── -->
+  <div class="sec"><span class="sec-label c-bla">SHADOWS</span><span class="sec-title">見不得光的那面</span><div class="sec-line"></div></div>
+  <div class="dark-box">
+    <div class="dark-title">⚠ 滅燈事件的真相——未解之謎</div>
+    霜刃流消失的那個冬天，有三個人在場：赤炎掌門（當時的上一代）、影刃流當時的首席弟子、以及一個身份從未被確認的人物，在多份目擊者證詞裡被描述為「穿著同盟鑑定師服裝」。奧托在三十年前曾試圖調查此事，調查在取到第四份文件的時候被同盟高層以「超出鑑定師職權範圍」為由叫停。那第四份文件的內容，奧托至今沒有說出來過。
+  </div>
+  <div class="dark-box">
+    <div class="dark-title">⚠ 金帶劍聖的真實代價</div>
+    全費拉斯不超過五名劍聖，但在同盟的非公開記錄裡，近兩百年內曾有過九名劍聖——其中四名「自然老死」以外，另有兩名在神秘情況下失蹤，一名在自己的道場被殺，死因至今未確認。剩下一名在成為劍聖後的第二年，主動宣布放棄稱號，下山後不知去向。劍聖是最高榮耀，也是同盟政治最危險的位置。
+  </div>
+  <div class="dark-box">
+    <div class="dark-title">⚠ 鑑定師制度的腐敗節點</div>
+    鑑定師系統理論上是最中立的——技術評核不應受派系影響。但鑑定師的培訓和晉升由同盟高層管理，高層目前以蒼流為主導。有數個案例顯示，赤炎弟子在鑑定中的段位被系統性低估，而蒼流弟子在邊界線上往往得到更有利的判定。奧托是目前同盟裡最後一個敢於寫「赤炎黑帶候補，應評金帶」的鑑定師——為此，他在同盟高層的人緣很差，在所有劍士裡的聲譽卻是最好的。
+  </div>
+
+  <!-- ── KATANA CONNECTION ── -->
+  <div class="sec"><span class="sec-label c-bla">ORIGIN</span><span class="sec-title">無心流——新流派的誕生</span><div class="sec-line"></div></div>
+  <div class="info-box" style="border-left:3px solid var(--bla);">
+    <strong>卡塔納與刀劍同盟的關係進展</strong><br><br>
+    目前身份：<strong>無門客・異例評定持有者</strong><br><br>
+    奧托的正式記錄中，卡塔納的技術體系被命名為「待鑑定：獨立技術源 #07」。同盟高層收到報告的反應分為三派：<br><br>
+    ・<strong>蒼流（卡蘭）</strong>：觀察。等他長成，再決定是威脅還是機會。<br>
+    ・<strong>赤炎（伊格納）</strong>：想親自確認。「那個出刀的速度，我想用我自己的刀測試。」<br>
+    ・<strong>磐石</strong>：沉默。磐石的立場是「讓他先在公會體系裡被看清楚，再做決定」。<br>
+    ・<strong>影刃流</strong>：私下非常感興趣，但不表態，因為他們在同盟裡從不首先開口。<br><br>
+    如果卡塔納的技術在成長後被確認為獨立完整的流派，同盟有義務發出正式邀請——但「義務」不代表「歡迎」。那個邀請會是費拉斯近百年來最具爭議的流派認定事件。
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 7 · 武藝山門
+══════════════════════════════════════════════ -->
+<div class="panel" id="p7">
+  <div class="guild-hero">
+    <div class="guild-emblem">👊</div>
+    <div class="guild-info">
+      <div class="guild-tag c-mar">IRON FIST MOUNTAIN GATE · 修行組織</div>
+      <div class="guild-name" style="color:var(--mar)">鐵拳武藝山門</div>
+      <div class="guild-motto">「身即武器，道即修行。」</div>
+      <div class="guild-meta">
+        <span class="meta-item">位置 <span>費拉斯東部山脈，與世隔絕</span></span>
+        <span class="meta-item">入門 <span>自願求道，無論出身</span></span>
+        <span class="meta-item">特色 <span>唯一接受任何人入門的組織</span></span>
+      </div>
+    </div>
+  </div>
+  <div class="info-box">山門不在乎出身、魔力高低、財富背景，唯一的標準是<strong>「求道的意志」</strong>。這裡是許多人的最後去處——被其他組織拒於門外的人、受重傷後無法使用魔法的人、逃離戰場的士兵。山門也是費拉斯境內與外來文化交流最多的地方，因為旅行修行者帶來了各地的武術體系。</div>
+
+  <!-- ── HISTORY ── -->
+  <div class="sec"><span class="sec-label c-mar">HISTORY</span><span class="sec-title">山門的誕生與演變</span><div class="sec-line"></div></div>
+  <div class="timeline">
+    <div class="tl-item highlight" style="--hi:var(--mar)">
+      <div class="tl-year">王曆 200年前後</div>
+      <div class="tl-title">第一代山主「石拳」——「所有人的最後門」</div>
+      <div class="tl-desc">武藝山門的創立者只留下綽號「石拳」，沒有記錄本名。他是一個在戰場失去雙腿後被軍隊遣散的老兵，在費拉斯東部山脈找到一塊平地，開始自己修煉，吸引了同樣無處可去的人來到這裡。他定下的第一條規矩只有一句話：「不問來路，只看你能不能站起來繼續走。」這句話至今刻在山門正門右側的岩壁上。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">王曆 280年</div>
+      <div class="tl-title">「氣勁論」的系統化——第三代山主的貢獻</div>
+      <div class="tl-desc">第三代山主「鐵指」花三十年將各地流傳的氣勁修煉方法進行整理與實驗，寫成《山門氣勁論》——費拉斯第一份系統性記錄「氣勁」現象的文獻。這份文獻讓氣勁從「玄學經驗」變成「可以傳授的技術」。魔法師學會曾申請取得原稿，被第三代山主拒絕，理由是：「你們用來研究它，我們用來活在它裡面，這是兩件不同的事。」</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">王曆 350年</div>
+      <div class="tl-title">「刀術者的到來」——外來技術體系的衝擊</div>
+      <div class="tl-desc">一名來自遙遠東方的旅行劍客在山門停留了七年。他帶來的劍術體系與費拉斯的任何流派截然不同——他強調的「間」（距離感知）和「機」（時機判斷）讓山門弟子驚訝地發現，這些概念和氣勁論裡的某些核心觀念驚人地接近，卻從完全不同的方向抵達同樣的地方。這段歷史催生了山門至今最獨特的分支：「器勁合一」研究，探索武器與氣勁的融合可能。</div>
+    </div>
+    <div class="tl-item highlight" style="--hi:var(--mar)">
+      <div class="tl-year">王曆 420年後</div>
+      <div class="tl-title">帝國難民潮——山門的最大考驗</div>
+      <div class="tl-desc">帝國擴張驅動的難民潮讓山門面臨空前壓力——大量失去一切的人來到這裡，不是因為他們有「求道意志」，而是因為他們沒有別的地方可以去。山門內部對是否繼續執行「不問來路」的創立原則有嚴重分歧：純粹派認為這樣會稀釋山門的修煉品質，包容派認為石拳的精神本來就是「給最後一無所有的人」。這場爭論尚未結束。</div>
+    </div>
+  </div>
+
+  <!-- ── QI THEORY ── -->
+  <div class="sec"><span class="sec-label c-mar">QI THEORY</span><span class="sec-title">氣勁論——理論體系深度</span><div class="sec-line"></div></div>
+  <div class="info-box" style="border-left:3px solid var(--mar)">
+    氣勁不是魔力，不是神術信仰值，是第三種能量系統。山門的定義是：<strong>「生命體在極度專注與身體極限之間產生的自然凝聚力」</strong>。它不需要天賦魔力值，不需要信仰，需要的是——極度的身體鍛鍊，極度的意識專注，以及長時間的兩者同步。
+  </div>
+
+  <div class="school-deep" style="border-left:3px solid var(--mar); background:var(--bg2); padding:20px; margin-bottom:12px;">
+    <div class="sd-header" style="margin-bottom:14px;">
+      <span class="sd-icon" style="font-size:20px; margin-right:8px;">💨</span>
+      <span class="sd-name" style="font-size:15px; font-weight:700; color:#e8dcc0;">氣勁的五個層次</span>
+    </div>
+    <table class="rel-table">
+      <tr><th>層次</th><th>名稱</th><th>體現</th><th>與刀術的融合可能</th></tr>
+      <tr><td>第一層</td><td>「氣感」</td><td>感受到體內有某種流動的東西。大多數人終其一生只到這裡，很多人甚至沒有到達。</td><td>握刀時偶爾感受到「手與刀合為一體」的短暫感覺</td></tr>
+      <tr><td>第二層</td><td>「氣聚」</td><td>可以主動將氣勁集中到身體特定部位，強化那個部位的力量與速度。</td><td>刀刃的衝擊力可以超越純物理力量的上限</td></tr>
+      <tr><td>第三層</td><td>「氣放」</td><td>氣勁可以超出皮膚向外延伸，形成短暫的外放衝擊或持續的護體層。</td><td>刀氣——氣勁沿刀刃向外延伸，攻擊範圍超過刀本身</td></tr>
+      <tr><td>第四層</td><td>「氣感知」</td><td>透過外放的氣勁感知周圍空間的存在與動靜，超越五感的感知範圍。</td><td>在視線之外感受對方的殺意與動作意圖，提前0.5秒反應</td></tr>
+      <tr><td>第五層</td><td>「氣融」</td><td>傳說境界。氣勁不再是「使用的工具」，而是「存在的狀態」——持續不消耗，攻防同步。</td><td>理論上刀術可達到「起手即終手」——看不到動作但結果已成立</td></tr>
+    </table>
+  </div>
+
+  <div class="school-deep" style="border-left:3px solid var(--mar); background:var(--bg2); padding:20px; margin-bottom:12px;">
+    <div class="sd-header" style="margin-bottom:14px;">
+      <span class="sd-icon" style="font-size:20px; margin-right:8px;">⚔</span>
+      <span class="sd-name" style="font-size:15px; font-weight:700; color:#e8dcc0;">氣勁 × 刀術——「器勁合一」理論</span>
+    </div>
+    <div style="font-size:13px; color:#6a6a60; line-height:1.85; margin-bottom:12px;">
+      山門的「器勁合一」研究認為，刀術與氣勁的融合之所以特別有潛力，是因為刀是「延長身體意識的工具」。握刀的人如果進入足夠深的專注狀態，刀不只是刀，它是身體感知的延伸——氣勁可以沿著這個延伸流動，產生純粹體術做不到的效果。
+    </div>
+    <table class="rel-table">
+      <tr><th>融合狀態</th><th>對應氣勁層次</th><th>效果描述</th><th>風險</th></tr>
+      <tr><td>刀氣初成</td><td>第三層氣放</td><td>每次揮刀帶有衝擊波，有效傷害範圍超出刀刃10-30cm</td><td>氣勁消耗快，無法持續</td></tr>
+      <tr><td>刀氣凝聚</td><td>第三層精熟</td><td>氣勁集中於刀刃前端，切割力提升，可傷及常規武器無法穿透的魔物外皮</td><td>需要平靜心境，情緒波動時效果不穩定</td></tr>
+      <tr><td>殺意感知</td><td>第四層氣感知</td><td>感受對方攻擊意圖，起手即反應，不需視覺確認</td><td>感知過強時容易因周圍所有「殺意」而混亂</td></tr>
+      <tr><td>無想流顯形</td><td>第四至第五層之間</td><td>放空思維時刀術與氣勁自動同步，動作不需意識指令，身體直接回應</td><td>事後無法完全記憶自己做了什麼，無法刻意重現</td></tr>
+    </table>
+    <div style="margin-top:12px; padding:10px 14px; background:rgba(200,146,42,0.08); border:1px solid rgba(200,146,42,0.25); font-size:12.5px; color:#b08820;">
+      ⚑ 與卡塔納的關聯：他的「無想流」觸發本質上接近第四層氣感知的邊界效應，但他不是透過氣勁修煉抵達的，而是透過刀術的極度專注自然觸碰到這個狀態。山門的器勁合一理論，是他目前最接近「系統化自己的力量」的理論框架。
+    </div>
+  </div>
+
+  <!-- ── FACTIONS ── -->
+  <div class="sec"><span class="sec-label c-mar">FACTIONS</span><span class="sec-title">山門內部的路線分歧</span><div class="sec-line"></div></div>
+  <div class="faction-grid">
+    <div class="faction-card" style="border-top-color:var(--mar)">
+      <div class="fc-name">👊 純粹體術派</div>
+      <div class="fc-stance">PURE BODY · 傳統主流</div>
+      <div class="fc-desc">認為武藝山門的根本是「身體本身是武器」，任何對外來技術（刀術、魔法融合）的引入都是偏離核心。他們修煉最純粹的氣勁體術，拒絕使用任何武器——理由是「武器是彌補身體不足的工具，山門弟子不應有不足」。他們對器勁合一研究持公開批評態度。</div>
+      <div class="fc-key">「刀是鐵，身體是肉。鐵斷了，肉還在。」</div>
+    </div>
+    <div class="faction-card" style="border-top-color:#a86030">
+      <div class="fc-name">⚔ 器勁合一派</div>
+      <div class="fc-stance">WEAPON-QI · 少數派但增長中</div>
+      <div class="fc-desc">山門裡最有爭議的研究方向。他們認為武術的本質是「效率」，武器是效率的延伸，氣勁沿武器流動是氣勁的自然延伸。他們接觸和研究各種武器術，包括刀術、矛術，甚至弓術。純粹派認為他們「不是真正的山門弟子」，山主態度曖昧——不明確反對，但也不給予官方認可。</div>
+      <div class="fc-key">「氣勁沒有形狀，它只找最好的路走。」</div>
+    </div>
+    <div class="faction-card" style="border-top-color:#606090">
+      <div class="fc-name">🌊 無為靜修派</div>
+      <div class="fc-stance">STILLNESS · 最小、最沉默</div>
+      <div class="fc-desc">認為氣勁最高境界不是力量，而是靜——徹底放空、不動、不爭，讓氣勁自然達到最高密度。他們很少參與實戰，更少說話，但偶爾有人在山門比武中以奇異的方式讓攻擊「消失」，沒有人能清楚解釋發生了什麼。山門有傳說：第五境武聖走的就是這條路。</div>
+      <div class="fc-key">「最強的一擊，是讓對方自己打自己。」</div>
+    </div>
+  </div>
+
+  <!-- ── PERSONS ── -->
+  <div class="sec"><span class="sec-label c-mar">PERSONS</span><span class="sec-title">關鍵人物</span><div class="sec-line"></div></div>
+  <div class="person-grid">
+    <div class="person-card" style="border-top-color:var(--mar)">
+      <div class="pc-header"><span class="pc-name">岩手</span><span class="pc-rank c-mar">現任山主 · 第四境</span></div>
+      <div class="pc-role">GANSHYU · 武藝山門最高話事人</div>
+      <div class="pc-desc">六十幾歲，純粹體術派的代表，外表像一塊雕刻成人形的岩石。他沒有第五境的光環，沒有讓人一眼就驚嘆的傳說，只有五十年日復一日的修煉積累出的第四境穩固。他對器勁合一派的態度是「沉默」——既不壓制，也不承認，讓他們在山門邊緣做自己的研究。他真正擔心的是帝國難民帶來的山門定性問題：如果山門收了太多「沒有求道意志只是沒有出路」的人，山門還是山門嗎？</div>
+      <div class="pc-note">「石拳說『不問來路』，他沒說『不看去路』。」</div>
+    </div>
+    <div class="person-card" style="border-top-color:var(--mar)">
+      <div class="pc-header"><span class="pc-name">鋒刃</span><span class="pc-rank c-mar">器勁合一派 · 第三境</span></div>
+      <div class="pc-role">FONGRIN · 山門最有爭議的弟子</div>
+      <div class="pc-desc">三十幾歲，第三境氣放層次，器勁合一研究的實際推動者。他的氣勁刀術在山門內部示範時讓純粹派沉默了——他們找不到技術上批評的點，因為效果是真實的。他對外來刀術技術極度感興趣，曾在克萊恩城附近活動時聽說過卡塔納的異例評定，認為那是他必須見到的人。</div>
+      <div class="pc-note">如果見到卡塔納：他不會叫對方加入山門，他會提出「交流研究」——他需要卡塔納，卡塔納可能也需要他。</div>
+    </div>
+    <div class="person-card" style="border-top-color:var(--mar)">
+      <div class="pc-header"><span class="pc-name">空手</span><span class="pc-rank c-mar">無為靜修派 · 境界不明</span></div>
+      <div class="pc-role">KUSHU · 山門的謎題</div>
+      <div class="pc-desc">沒有人確定他多大，很多資深弟子說他在他們入門的時候就已經「看起來這個樣子」。他不參與山門任何派系爭論，不收弟子，有時候幾個月不出現在任何人視野裡。唯一有記錄的是：有人在一次和他的「切磋」中出手七十二次，沒有任何一次碰到他，而且沒有辦法解釋自己的攻擊去哪了。岩手說他可能是第五境，但補充說「也可能他根本不在修煉的框架裡」。</div>
+      <div class="pc-note">「他的境界不是更高，是不同。」——岩手，這是他說過關於空手最長的一段話。</div>
+    </div>
+  </div>
+
+  <!-- ── CULTURE ── -->
+  <div class="sec"><span class="sec-label c-mar">CULTURE</span><span class="sec-title">山門文化與不成文規矩</span><div class="sec-line"></div></div>
+  <div class="culture-grid">
+    <div class="culture-card bl-mar">
+      <div class="cc-term">站樁</div>
+      <div class="cc-phonetic">STANDING MEDITATION · 每日基礎</div>
+      <div class="cc-desc">每個山門弟子每天的修煉從「站樁」開始——以特定姿勢靜止站立，從一刻鐘到數小時不等。這不是懲罰，是修煉的核心基礎。站樁讓身體學會「在完全靜止的狀態下調動氣勁」，是所有更高境界技術的根基。新人最常犯的錯誤是覺得這太簡單然後沒做好，資深弟子會說：「你站樁的時候想的事情多，說明你境界不夠。」</div>
+    </div>
+    <div class="culture-card bl-mar">
+      <div class="cc-term">問拳</div>
+      <div class="cc-phonetic">ASKING FIST · 非正式交流禮儀</div>
+      <div class="cc-desc">山門弟子之間想交流技術時，不說「我想跟你切磋」，而是伸出一個拳頭放在胸前說「問拳」。對方可以接受也可以拒絕，拒絕不需要給理由，也不丟臉。接受了就找個空地，沒有規則，沒有裁判，打到一方說「夠了」。問拳的精神是「這是交流，不是勝負」，所以傷了對方要道歉，但輸了不需要道歉。</div>
+    </div>
+    <div class="culture-card bl-mar">
+      <div class="cc-term">空手離山</div>
+      <div class="cc-phonetic">LEAVE EMPTY-HANDED · 畢業儀式</div>
+      <div class="cc-desc">山門弟子沒有「畢業」的概念，但有「離山」——當一個弟子覺得是時候離開去外面的世界繼續修煉，他向山主告別，山主沒有問題要問，只說一句「空手離山」。意思是：你從這裡得到的一切你已經帶在身上了，你不需要帶任何有形的東西走。離山的弟子隨時可以回來，不需要重新入門。</div>
+    </div>
+  </div>
+
+  <!-- ── DARK SIDE ── -->
+  <div class="sec"><span class="sec-label c-mar">SHADOWS</span><span class="sec-title">見不得光的那面</span><div class="sec-line"></div></div>
+  <div class="dark-box">
+    <div class="dark-title">⚠ 第五境的代價——沒有人說清楚的事</div>
+    山門歷史上記錄的三名武聖，沒有一個自然老死。第一個在試圖對抗高階魔物時內力反噬，第二個在某一天宣布「要去更遠的地方」後消失，第三個據說在第五境完全穩定後，某天靜坐之後沒有醒來——但臉上沒有任何痛苦的表情，而且有弟子說他們看到他的房間有一段時間溫度異常高。山門從來不公開討論這些細節，純粹派認為這是他們「回歸於道」，器勁合一派私下認為第五境本身有某種我們還不理解的結構性問題。
+  </div>
+  <div class="dark-box">
+    <div class="dark-title">⚠ 「求道意志」的實際篩選</div>
+    山門對外宣稱「不問來路，只看求道意志」，但「求道意志」的判斷標準在實際上由接待弟子主觀決定。過去十年的記錄顯示：帝國難民的入門許可率是費拉斯本地申請者的約三分之一。沒有明文規定，沒有人承認有歧視，但數字是數字。純粹派認為這反映了「真正有求道意志的人比例差異」，包容派認為這是山門正在背叛石拳的精神而沒有人願意說出口。
+  </div>
+
+  <div class="lore-quote">
+    「氣勁是你的，不是你學來的。你學的只是怎麼停止阻礙它。」
+    <cite>— 鐵指，第三代山主，《山門氣勁論》第一頁</cite>
+  </div>
+
+  <div class="info-box"><strong>與卡塔納的關聯</strong>：他的「無想流」觸發本質上接近第四層氣感知的邊界效應，但他不是透過氣勁修煉抵達的，而是透過刀術的極度專注自然觸碰到這個狀態。山門的器勁合一理論，是他目前最接近「系統化自己的力量」的理論框架。器勁合一派的鋒刃，是最有可能主動找上他的人。</div>
+
+  <!-- MARTIAL HISTORY -->
+  <div class="sec"><span class="sec-label c-mar">HISTORY</span><span class="sec-title">歷史脈絡</span><div class="sec-line"></div></div>
+  <div class="timeline">
+    <div class="tl-item tl-mar">
+      <div class="tl-year">建山前</div>
+      <div class="tl-content"><strong>「開山祖師的流亡」</strong>——傳說中創立者「無名老人」曾是某王國的宮廷武師，因拒絕在宮廷政鬥中選邊而被流放。在費拉斯東部山脈獨居二十年，將體悟刻在山壁上而非書寫成冊——因為他認為文字會讓人讀死，而山壁的字需要你自己爬上去看。</div>
+    </div>
+    <div class="tl-item tl-mar">
+      <div class="tl-year">第 89 年</div>
+      <div class="tl-content"><strong>「第一次開門收徒」</strong>——無名老人收下第一批七名弟子，全部是被其他地方拒絕的人：兩名殘疾、一名前重刑犯、一名女性、一名魔力值為零的貴族子弟。他的收徒標準只有一句話：「你還想學嗎？」</div>
+    </div>
+    <div class="tl-item tl-mar">
+      <div class="tl-year">第 178 年</div>
+      <div class="tl-content"><strong>「氣勁理論成文」</strong>——第三代弟子首次系統整理氣勁功法。爭議隨即出現：一派認為氣勁來自「身體的極限突破」，另一派認為來自「心念的純粹化」。這個爭論影響了山門此後所有的教學路線。</div>
+    </div>
+    <div class="tl-item tl-mar">
+      <div class="tl-year">第 267 年</div>
+      <div class="tl-content"><strong>「與刀劍同盟的衝突」</strong>——刀劍同盟主張「使用武器才算武藝」，山門被排除在正式武藝體系之外。雙方衝突以一場山門弟子徒手擊敗持劍武士的公開比試告終。雙方從此保持冷淡的相互尊重。</div>
+    </div>
+    <div class="tl-item tl-mar">
+      <div class="tl-year">第 355 年</div>
+      <div class="tl-content"><strong>「第一個武聖出現」</strong>——岩掌禪師，據說能以氣勁硬擋高階火焰魔法而不退。死前留言廣為流傳：「我修了一輩子，最後發現最難的不是氣勁，是不動心。」</div>
+    </div>
+    <div class="tl-item tl-mar">
+      <div class="tl-year">現今</div>
+      <div class="tl-content"><strong>「武聖之位空缺百年」</strong>——現任最高境界者均停在第四境。部分人認為現代弟子的求道意志已不如古代純粹；部分人認為武聖的誕生需要特定的「極境考驗」，而和平年代難以觸發。</div>
+    </div>
+  </div>
+
+  <!-- QI THEORY -->
+  <div class="sec"><span class="sec-label c-mar">QI THEORY</span><span class="sec-title">氣勁的深度——理論基礎</span><div class="sec-line"></div></div>
+  <div class="info-box" style="border-color:var(--mar); background:rgba(180,80,40,0.05);">
+    <strong>氣勁的本質爭論</strong>——山門兩派對「氣勁是什麼」的爭論從未停止。<br><br>
+    <strong>「身派」</strong>：氣勁是身體極限狀態下的生理現象，是肌肉、神經、骨骼在極度鍛鍊後的「超限輸出」。修煉到更高境界不需要開悟，只需要更多的肉體摧毀與重建。<br><br>
+    <strong>「心派」</strong>：氣勁是「心念的物質化」，是意志強度達到臨界點後自然溢出的能量。純肉體訓練只能到達第二境，第三境以上的氣勁外放必須有「心念統一」才能穩定。<br><br>
+    <strong>實際觀察</strong>：身派出身者晉升速度快但在第三境停滯的多；心派出身者晉升慢但一旦突破第三境往往進展連續。也有少數人兩派理論都不符合，就這樣不知為何突破了。
+  </div>
+  <div class="qi-grid">
+    <div class="qi-card bl-mar">
+      <div class="qi-title">⚡ 氣勁的五個層次</div>
+      <div class="qi-desc">
+        <strong>第一層·氣感</strong>——察覺到體內有「某種東西」存在。大多數人需要三到六個月，少數人天生就有。<br><br>
+        <strong>第二層·氣聚</strong>——能將氣勁聚集到指定部位，強化攻擊或防禦。第二境煉體者的標誌。<br><br>
+        <strong>第三層·氣發</strong>——氣勁能夠離體外放，形成短距離衝擊波。第三境的分水嶺，也是突破率最低的一關。身派修煉者在此大量停滯。<br><br>
+        <strong>第四層·氣流</strong>——氣勁在體內形成循環，不再需要刻意聚集，進入「持續運作」狀態。第四境武道家的標誌。<br><br>
+        <strong>第五層·氣化</strong>——傳說中的第五境。氣勁與使用者意識完全合一。據說此境界者可以「感知到對方的氣勁意圖」，感知的不是殺意，而是「念頭本身」。
+      </div>
+    </div>
+    <div class="qi-card bl-mar">
+      <div class="qi-title">🗡 氣勁 × 刀術——器道一脈</div>
+      <div class="qi-desc">山門傳統是徒手，但歷史上三名弟子嘗試將氣勁導入武器。問題是：徒手氣勁的釋放點是身體各部位，武器只是延伸，氣勁在到達刀刃前有50-70%損耗。<br><br>
+        唯一例外的記錄：若使用者的氣勁與武器之間形成「共鳴頻率」，損耗可降至接近零。需要武器與使用者長期磨合，且使用者心念需達到「刀即身，身即刀」的狀態。山門稱之為<strong>「器我一致」</strong>，目前無人達成。<br><br>
+        <strong>刀氣（刀劍同盟體系）與氣勁的根本差異</strong>：刀氣是刀術與內力結合的技術結果，依賴武器，離開武器後不存在。氣勁是身體本源能量的直接外放，不依賴武器，理論上可導入任何物品，但有損耗。<br><br>
+        <strong>理論融合路線「器道一脈」</strong>：若一人同時掌握刀氣的技術精準度和氣勁的能量完整輸出，理論上可產生零損耗的武器導入。至今只存在於推導中。<br><br>
+        <strong>卡塔納的居合術天生接近這個狀態</strong>——他的刀術不是在「用刀」，而是在「成為刀的一部分」，讓山門長老在看過他的戰鬥報告後，罕見地主動聯絡冒險者公會詢問其下落。
+      </div>
+    </div>
+  </div>
+
+  <!-- MARTIAL FACTIONS & PERSONS -->
+  <div class="sec"><span class="sec-label c-mar">PERSONS</span><span class="sec-title">關鍵人物與派別</span><div class="sec-line"></div></div>
+  <div class="faction-grid">
+    <div class="faction-card bl-mar">
+      <div class="faction-name">💪 身派</div>
+      <div class="faction-sub">Body School · 現任主導派</div>
+      <div class="faction-desc">目前山門第四境者全部出身身派。訓練法以「摧毀再重建」為核心，對刀劍同盟持藐視態度，認為依賴武器是身體修煉的逃避。</div>
+      <div class="faction-stance">「你的身體就是你最誠實的老師。」</div>
+    </div>
+    <div class="faction-card bl-mar">
+      <div class="faction-name">🧘 心派</div>
+      <div class="faction-sub">Mind School · 少數傳承</div>
+      <div class="faction-desc">人數少，掌握山門最古老的修煉典籍。認為現代山門偏離了開山祖師的本意。與身派的衝突不激烈——因為心派弟子通常沉默，他們知道爭論本身就違背了心派的修行原則。</div>
+      <div class="faction-stance">「心不動，氣自足。」</div>
+    </div>
+  </div>
+  <div class="person-grid" style="margin-top:12px;">
+    <div class="person-card bl-mar">
+      <div class="person-rank c-mar">武道家（第四境）· 山門長老</div>
+      <div class="person-name">鐵山·寬</div>
+      <div class="person-en">Tessen Kan</div>
+      <div class="person-desc">現任山門最高境界，60多歲，身派出身。身體被數十年修煉摧殘得傷痕累累，卻比多數壯年人更強壯。對「武聖空缺百年」有所自責，始終認為是自己的修煉路線阻礙了第五境的出現。看過卡塔納的情報後，第一次對一個局外人產生了「想親眼見見」的念頭。</div>
+      <div class="person-trait">⚠ 他不言說理論，他只看你的身體記憶了什麼。</div>
+    </div>
+    <div class="person-card bl-mar">
+      <div class="person-rank c-mar">氣勁師（第三境）· 心派傳承人</div>
+      <div class="person-name">無言·靜水</div>
+      <div class="person-en">Mugen Seisui</div>
+      <div class="person-desc">30多歲，山門唯一的心派傳承者，通過第三境的速度是有記錄以來最快的——但她從不以此自誇，她認為那只是「心念剛好到達了」。她聽說卡塔納「在瀕死中放空」的戰鬥描述後，認為那就是心派所說的「無念發動」的自然形態。</div>
+      <div class="person-trait">最可能與卡塔納進行有意義對話的山門成員。</div>
+    </div>
+  </div>
+
+  <!-- MARTIAL CULTURE -->
+  <div class="sec"><span class="sec-label c-mar">CULTURE</span><span class="sec-title">文化與儀式</span><div class="sec-line"></div></div>
+  <div class="culture-grid">
+    <div class="culture-card bl-mar">
+      <div class="culture-icon">🌄</div>
+      <div class="culture-name">破曉站樁</div>
+      <div class="culture-desc">每天破曉前一小時，所有弟子在山頂靜止站樁，面對還未升起的太陽。新足弟子通常第一個月不明白意義。有人第二個月感受到氣感。有人站了三年什麼都感覺不到，但繼續站著。山門對此不給解釋。</div>
+    </div>
+    <div class="culture-card bl-mar">
+      <div class="culture-icon">🪨</div>
+      <div class="culture-name">山壁閱讀</div>
+      <div class="culture-desc">開山祖師的教誨刻在後山石壁上，字跡在海拔較高處，需要攀爬才能看到。山門不提供輔助工具。弟子通常要修煉到第二境才有能力看到全部字跡。最高處的字跡，目前全山門只有兩人看清過。</div>
+    </div>
+    <div class="culture-card bl-mar">
+      <div class="culture-icon">👁</div>
+      <div class="culture-name">境界見證</div>
+      <div class="culture-desc">晉升境界沒有考試，只有「見證」。弟子請求長老「看一眼」，長老靜靜看著展示，然後說一個字：「是」或「不是」。從未有人知道長老在看什麼，也從未有人知道有沒有人被冤判。</div>
+    </div>
+    <div class="culture-card bl-mar">
+      <div class="culture-icon">🚪</div>
+      <div class="culture-name">不問離山</div>
+      <div class="culture-desc">山門允許任何人在任何時候離開，無需理由，無需告別。若有一天想回來，山門的門是開著的——但要重新從新足開始，不論之前到了哪個境界。沒有人被強迫離開，也沒有人可以用「以前修到第三境」來省略過程。</div>
+    </div>
+  </div>
+
+  <!-- MARTIAL DARK SIDE -->
+  <div class="sec"><span class="sec-label c-mar">DARK SIDE</span><span class="sec-title">他們在隱藏什麼</span><div class="sec-line"></div></div>
+  <div class="dark-box">
+    <div class="dark-item">
+      <div class="dark-title">⬛ 第五境的真正代價</div>
+      <div class="dark-desc">岩掌禪師對外公開的遺言是「不動心」。未公開的部分是：第五境之後「自我」的邊界開始模糊——你與周圍環境的氣勁分界逐漸消融。岩掌禪師記錄說，他晚年開始很難分清哪些念頭是自己的，哪些是「從周圍流入的」。他最後「坐化」，而非死亡，沒有人知道差異在哪裡。</div>
+    </div>
+    <div class="dark-item">
+      <div class="dark-title">⬛ 鐵山·寬的停滯之謎</div>
+      <div class="dark-desc">鐵山·寬三十年前曾達到第四境極限，認為自己接近第五境——然後在一次任務中，他面對一個他有能力殺死的人，選擇了手下留情。之後他的氣勁停止了進步。他從未對任何人說過這件事，但他認為停滯與那個選擇有關。這個信念本身可能才是問題所在，但他也知道自己無法不這樣想。</div>
+    </div>
+    <div class="dark-item">
+      <div class="dark-title">⬛ 山壁最高處的字</div>
+      <div class="dark-desc">開山祖師在最高石壁上只刻了一行字，目前有記錄攀達並看清楚的人只有兩個：岩掌禪師，以及無言·靜水。兩人都沒有告訴任何人寫了什麼。靜水的理由是「說出來就改變了它的意義」。岩掌禪師去世時未留下相關記述。整個山門沒有其他人知道最高處的字是什麼。</div>
+    </div>
+  </div>
+
+  <!-- ── QI PHILOSOPHY ── -->
+  <div class="sec"><span class="sec-label c-mar">PHILOSOPHY</span><span class="sec-title">氣勁的哲學根基——「為什麼這樣有效」</span><div class="sec-line"></div></div>
+  <div class="school-deep" style="border-left:3px solid var(--mar); background:var(--bg2); padding:20px; margin-bottom:12px;">
+    <div class="sd-header" style="margin-bottom:14px;">
+      <span class="sd-name" style="font-size:15px; font-weight:700; color:#e8dcc0;">山門的世界觀：氣勁為什麼是第三種能量</span>
+    </div>
+    <div style="font-size:13px; color:#6a6a60; line-height:1.85; margin-bottom:14px;">
+      魔法師學會認為魔力是「宇宙結構的組成部分」，可以被學習和操作。教會認為神術信仰值是「神明的賜予」，透過奉獻換取。山門的立場不同：<strong>氣勁不是外部的東西，它就是生命本身在正確狀態下的自然狀態。</strong>
+    </div>
+    <div class="culture-grid" style="margin-top:0;">
+      <div class="culture-card bl-mar">
+        <div class="cc-term">「分離假說」——三種能量的關係</div>
+        <div class="cc-desc">第三代山主鐵指的未公開筆記裡有一段推測：魔力、信仰值、氣勁可能是同一種能量以三種不同「模式」存在的表現——分別是「外部借用」、「外部承接」、「內部自生」。這個假說從未公開，因為鐵指本人認為它只是思考框架，還不是真理。但它解釋了為什麼極罕見的情況下，氣勁高手可以短暫抵禦魔法攻擊——不是因為防禦了外部能量，而是因為他們的內部能量密度夠高。</div>
+      </div>
+      <div class="culture-card bl-mar">
+        <div class="cc-term">「身體記憶」勝過「意識指令」</div>
+        <div class="cc-desc">山門所有修煉的根本哲學：意識太慢了。一個人的意識做出「閃避」的決定，到命令傳到肌肉，再到肌肉實際行動，這段延遲在面對真實危機時是致命的。氣勁修煉的最終目的不是讓意識更快，而是讓身體在意識決策之前就已經在正確位置了——不是反射，是「身體知道正確的地方在哪」。這就是第四境氣感知的本質：感知不在腦，在氣勁本身。</div>
+      </div>
+      <div class="culture-card bl-mar">
+        <div class="cc-term">「刀是身體的誠實」</div>
+        <div class="cc-desc">器勁合一派對刀術的核心理解：刀不會騙人。人可以假裝身體放鬆，但氣勁在刀上的分佈會顯示真實的緊張狀態。山門有一個訓練方式：讓弟子握刀站樁，老師不看人的臉，只看刀——刀的微顫、角度偏移、握柄的汗跡，都是氣勁狀態的外部顯示。「你的刀比你更誠實。讓你的人追上你的刀。」這是鋒刃對入門弟子說的第一句話。</div>
+      </div>
+      <div class="culture-card bl-mar">
+        <div class="cc-term">無為靜修派的反論</div>
+        <div class="cc-desc">無為派對器勁合一的哲學批評：「你說刀是身體的延伸，但身體本身也可以是多餘的延伸。」他們的核心論點是：氣勁在沒有任何工具和意圖的情況下達到最高密度，因為意圖本身就是阻礙。空手能在七十二次攻擊中讓對手無法碰到他，不是因為他擋住了什麼，而是因為他「沒有讓自己成為一個可以被碰到的存在」。這句話在山門被討論了數十年，目前沒有人能確定它的意思，也沒有人敢說它是錯的。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── FIFTH REALM RECORDS ── -->
+  <div class="sec"><span class="sec-label c-mar">LOST RECORDS</span><span class="sec-title">消失的第五境——歷史記錄與謎題</span><div class="sec-line"></div></div>
+  <div class="school-deep" style="border-left:3px solid var(--mar); background:var(--bg2); padding:20px; margin-bottom:12px;">
+    <div class="sd-header" style="margin-bottom:14px;">
+      <span class="sd-name" style="font-size:15px; font-weight:700; color:#e8dcc0;">山門歷史上第五境的三筆記錄</span>
+    </div>
+    <table class="rel-table">
+      <tr><th>人物</th><th>時代</th><th>記錄來源</th><th>第五境的表現</th><th>最終下落</th></tr>
+      <tr>
+        <td><strong>石拳</strong><br><small>創始人</small></td>
+        <td>王曆200年前</td>
+        <td>口述傳說，無文字記錄</td>
+        <td>傳說在建立山門前，他在山上獨處十年，之後回來時「看起來沒有重量」。沒有人記錄他展示過任何具體的第五境能力</td>
+        <td>某日清晨離開，沒有說要去哪，沒有回來，身後留下「不問來路，只看你能不能站起來繼續走」這句話刻在門口</td>
+      </tr>
+      <tr>
+        <td><strong>岩掌禪師</strong><br><small>第五代山主</small></td>
+        <td>王曆320年</td>
+        <td>弟子筆記，部分保存</td>
+        <td>弟子記錄他「曾以單掌制止一頭魔物衝撞，魔物碰到他的手掌後自己後退了」。岩掌禪師本人從不討論這件事，認為弟子「記錯了」</td>
+        <td>九十七歲自然辭世，辭世前一週在山頂獨坐，未進食，死時面朝山谷，面色平靜</td>
+      </tr>
+      <tr>
+        <td><strong>空手</strong><br><small>現在·境界不明</small></td>
+        <td>當前</td>
+        <td>現役弟子的目擊描述</td>
+        <td>七十二次攻擊無一命中。偶爾數月不出現在任何人視野中，沒有人知道他去哪了也沒有人知道他怎麼回來的</td>
+        <td>仍在山門，或「仍在某處」</td>
+      </tr>
+    </table>
+    <div style="margin-top:14px; padding:12px 16px; background:rgba(200,112,64,0.06); border:1px solid rgba(200,112,64,0.2); font-size:13px; color:#7a5535; line-height:1.8;">
+      <strong>岩手（現任山主）的私下觀點：</strong>「我認為第五境不是氣勁更強，而是氣勁和自我的邊界消失了。石拳說他失去了重量，可能是字面意思——他的氣勁不再有中心點，他就是氣勁，氣勁就是他。如果是這樣，從第四境到第五境的距離不是修煉可以跨越的，而是某種根本性的……放棄。我修煉了五十年，我越來越強，但我越來越清楚我的邊界在哪。這可能正是問題所在。」
+    </div>
+  </div>
+
+  <!-- ── KATANA CONNECTION ── -->
+  <div class="sec"><span class="sec-label c-mar">STORY LINK</span><span class="sec-title">與卡塔納的潛在關聯</span><div class="sec-line"></div></div>
+  <div class="info-box" style="border-left:3px solid var(--mar);">
+    <strong>鋒刃的評估（聽說卡塔納的異例評定後）：</strong>「一個人在沒有接受氣勁修煉的情況下，透過刀術的極度專注觸碰到了氣感知邊界效應——這不是天賦，天賦是你有某種能力可以學。這是另一件事：他的刀術本身就在教他氣勁，他只是不知道那叫什麼。如果有人告訴他那個狀態叫什麼，他可能在三個月內到達第二境，而大多數山門弟子要三年。」<br><br>
+    <strong>空手的評估（如果他碰巧聽到這件事）：</strong>「有趣。他沒有從身體出發，他從刀出發，然後走回到了身體。路不同，到的地方可能一樣。也可能不一樣。」——然後他離開了，沒有人知道他有沒有認真說這句話還是在隨口說。
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 8 · 手藝人行會
+══════════════════════════════════════════════ -->
+<div class="panel" id="p8">
+  <div class="guild-hero">
+    <div class="guild-emblem">🔨</div>
+    <div class="guild-info">
+      <div class="guild-tag c-cra">CRAFTSMEN GUILD · 生產職業聯合體</div>
+      <div class="guild-name" style="color:var(--cra)">百工手藝人行會</div>
+      <div class="guild-motto">「巧手出精品，精品換天下。」</div>
+      <div class="guild-meta">
+        <span class="meta-item">分支 <span>鐵匠・木匠・製革・釀造・紡織・製藥・刻印師</span></span>
+        <span class="meta-item">委託來源 <span>冒險者公會 / 騎士團 / 魔法師學會 / 貴族</span></span>
+        <span class="meta-item">對健的重要性 <span>★★★★★ 直接身份歸屬</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="sec-label c-cra">RANKS</span><span class="sec-title">行會認證等級</span><div class="sec-line"></div></div>
+  <table class="rel-table">
+    <tr><th>等級</th><th>稱號</th><th>考核標準</th><th>特殊待遇</th></tr>
+    <tr><td>學徒</td><td>Apprentice</td><td>師父推薦 + 基礎技術測試</td><td>行會工坊使用權（限時）</td></tr>
+    <tr><td>職人</td><td>Journeyman</td><td>獨立完成認證作品 + 三名顧客好評</td><td>市集攤位申請資格</td></tr>
+    <tr><td>匠師</td><td>Craftsman</td><td>品質評審委員會認定 + 特殊材料使用能力</td><td>皇家採購名單入列資格</td></tr>
+    <tr><td>大匠</td><td>Master Craftsman</td><td>創作出具突破性意義的作品 + 同業全票認可</td><td>行會分部領導資格、免稅</td></tr>
+    <tr><td>傳說工匠</td><td>Legendary Smith</td><td>製作出傳說級裝備（需魔法師學會認證）</td><td>稱號由王室頒授，史上極少</td></tr>
+  </table>
+
+  <div class="sec"><span class="sec-label c-cra">SKILLS</span><span class="sec-title">工匠職業技能（以鐵匠為核心）</span><div class="sec-line"></div></div>
+  <div class="skill-grid">
+    <div class="skill-card bl-cra">
+      <div class="sk-top"><span class="sk-icon">🔥</span><span class="sk-name">爐火掌控</span><span class="sk-rank">FORGE MASTERY</span></div>
+      <div class="sk-desc">・<strong>溫度直覺</strong>：憑視覺與感覺判斷金屬最適鍛打溫度<br>・<strong>淬煉精通</strong>：在淬火工序中提升成品硬度與韌性<br>・<strong>異種金屬融合</strong>：成功率地合金兩種不同材料</div>
+      <span class="sk-type c-cra">PASSIVE</span>
+    </div>
+    <div class="skill-card bl-cra">
+      <div class="sk-top"><span class="sk-icon">⚒</span><span class="sk-name">型鑄技法</span><span class="sk-rank">SMITHING</span></div>
+      <div class="sk-desc">・<strong>精密錘法</strong>：以最小誤差成型，提升武器平衡性<br>・<strong>刀刃研磨</strong>：專精於刀類武器的開刃與修復<br>・<strong>特殊造型</strong>：可製作出現有圖鑑之外的武器形態</div>
+      <span class="sk-type c-cra">ACTIVE · 對健尤其重要</span>
+    </div>
+    <div class="skill-card bl-cra">
+      <div class="sk-top"><span class="sk-icon">✨</span><span class="sk-name">魔力附魔</span><span class="sk-rank">ENCHANTING · 高階</span></div>
+      <div class="sk-desc">・<strong>元素注入</strong>：在鍛造時將魔力灌入金屬，附加屬性<br>・<strong>符文刻印</strong>：在成品表面刻入魔法符文，啟動特殊效果<br>・<strong>耐久強化</strong>：以魔力強化金屬結構，延長使用壽命數倍</div>
+      <span class="sk-type c-cra">ACTIVE · 需魔法師學會認定</span>
+    </div>
+    <div class="skill-card bl-cra">
+      <div class="sk-top"><span class="sk-icon">🔍</span><span class="sk-name">鑑定眼</span><span class="sk-rank">APPRAISAL</span></div>
+      <div class="sk-desc">・<strong>品質判定</strong>：一眼判斷武器等級與製作者水準<br>・<strong>材料鑑別</strong>：識別稀有礦石與魔物素材的真偽與價值<br>・<strong>修復評估</strong>：快速判斷損毀武器的可修復性</div>
+      <span class="sk-type c-cra">PASSIVE</span>
+    </div>
+  </div>
+  <div class="info-box"><strong>健的獨特優勢</strong>：健的「前世知識」讓他掌握此世界未知的<strong>日本折疊鋼技術（玉鋼工法）</strong>——反覆折疊鍛打讓刀刃兼具硬度與韌性。這在費拉斯是前所未見的工藝，會讓他的武器遠超同價格帶的普通鐵製武器，也是他最重要的生存資本與名聲來源。</div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 9 · 魔法師學會
+══════════════════════════════════════════════ -->
+<div class="panel" id="p9">
+  <div class="guild-hero">
+    <div class="guild-emblem">🔮</div>
+    <div class="guild-info">
+      <div class="guild-tag c-mag">ARCANE MAGES SOCIETY · 學術研究機構</div>
+      <div class="guild-name" style="color:var(--mag)">奧術魔法師學會</div>
+      <div class="guild-motto">「知識即力量，無知即危險。」</div>
+      <div class="guild-meta">
+        <span class="meta-item">分支 <span>元素系・召喚系・附魔系・禁術研究院（半秘密）</span></span>
+        <span class="meta-item">入會門檻 <span>魔力值測定 + 筆試 + 師父推薦</span></span>
+        <span class="meta-item">與王國關係 <span>名義獨立，實際財政依賴王室</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec"><span class="sec-label c-mag">RANKS</span><span class="sec-title">學會階位</span><div class="sec-line"></div></div>
+  <table class="rel-table">
+    <tr><th>階位</th><th>稱號</th><th>能力範疇</th><th>特徵</th></tr>
+    <tr><td>見習</td><td>Apprentice Mage</td><td>初階單屬性法術</td><td>需導師全程監督</td></tr>
+    <tr><td>初級魔法師</td><td>Junior Mage</td><td>同屬性全系法術</td><td>可獨立接受委託</td></tr>
+    <tr><td>中級魔法師</td><td>Mage</td><td>跨屬性複合術式</td><td>學會圖書館完整使用權</td></tr>
+    <tr><td>高級魔法師</td><td>Senior Mage</td><td>大範圍術式、禁術邊界研究</td><td>教授資格，研究室分配</td></tr>
+    <tr><td>法術大師</td><td>Archmage</td><td>創造新術式、禁術使用許可</td><td>學會理事席位</td></tr>
+    <tr><td>魔法師長</td><td>Grand Archmage</td><td>無上限</td><td>唯一席位，兼任王室首席魔法顧問</td></tr>
+  </table>
+
+  <!-- ── HISTORY ── -->
+  <div class="sec"><span class="sec-label c-mag">HISTORY</span><span class="sec-title">學會的誕生與演變</span><div class="sec-line"></div></div>
+  <div class="timeline">
+    <div class="tl-item highlight" style="--hi:var(--mag)">
+      <div class="tl-year">王曆 55年</div>
+      <div class="tl-title">「魔力爆炸事件」——學會存在的起源</div>
+      <div class="tl-desc">費拉斯建國初期，沒有任何機構管理魔法師的行為。一名試圖自學召喚術的民間魔法師在王都西區引發魔力爆炸，夷平三個街區，死傷數百人。費拉斯第二代國王在事後三週內批准成立「奧術學會」，授權其對「具有危險性的魔法研究與實踐」進行管理。學會的建立不是為了推廣魔法，而是為了管控它——這個起源至今定義了學會的核心性格：知識本身不危險，不受管控的知識才危險。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">王曆 130年</div>
+      <div class="tl-title">「禁術分類法」——第一份知識管制框架</div>
+      <div class="tl-desc">第三任魔法師長費利安花二十年整理了費拉斯已知的所有魔法術式，建立第一份「禁術分類法」：將術式按危險性與可控性分為五個等級，最高等級（禁術）需魔法師長親自批准方可研究。這份分類法本身成為費拉斯最嚴密保管的文獻之一——不是因為裡面全是危險的東西，而是因為它詳細說明了每種危險術式的原理，等同於一份完整的禁術說明書。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">王曆 290年</div>
+      <div class="tl-title">「奧術大戰爭」——學會史上最大的內部裂變</div>
+      <div class="tl-desc">兩名理事級Archmage對「魔力的本質」產生根本性神學式分歧：一方認為魔力是宇宙結構的組成部分，另一方認為魔力是可以被完全理解與掌控的自然力量。這場看似學術的爭論最終演變為學會分裂——支持「自然力量論」的一批魔法師出走，在帝國境內建立了「奧術研究院」。奧術研究院至今是帝國魔法力量的核心，也是費拉斯學會最大的對手與潛在威脅。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">王曆 380年</div>
+      <div class="tl-title">「附魔協議」——與王室的財政深度綁定</div>
+      <div class="tl-desc">費拉斯與周邊勢力的長期衝突讓王室對魔法附魔武器的需求急劇上升。學會與王室簽訂「皇室附魔協議」，由學會附魔師定期為騎士團武器進行魔力強化，王室以巨額研究資金作為回報。這份協議讓學會在財務上獲得了穩定，也讓學會在政治上陷入了麻煩——王室開始把學會的部分研究方向視為「可以指定」的事，而不只是「可以資助」的事。</div>
+    </div>
+    <div class="tl-item highlight" style="--hi:var(--mag)">
+      <div class="tl-year">王曆 421年（當前）</div>
+      <div class="tl-title">帝國奧術研究院滲透疑雲</div>
+      <div class="tl-desc">近兩年，費拉斯學會有三名中級魔法師在沒有任何預兆的情況下失蹤，事後在帝國境內現身。學會理事會有人認為這是帝國奧術研究院的定向挖角行動，也有人認為這三人是主動出走。目前沒有人公開表態——因為公開表態意味著承認學會無法留住自己的人。魔法師長的態度是「個人選擇，學會不追究」，但圖書館部分資料的存取權限已在三個月前悄悄收緊了。</div>
+    </div>
+  </div>
+
+  <!-- ── FACTIONS ── -->
+  <div class="sec"><span class="sec-label c-mag">FACTIONS</span><span class="sec-title">學會內部的研究路線之爭</span><div class="sec-line"></div></div>
+  <div class="faction-grid">
+    <div class="faction-card" style="border-top-color:var(--mag)">
+      <div class="fc-name">🔬 應用術式派</div>
+      <div class="fc-stance">APPLIED MAGIC · 多數，資金最充裕</div>
+      <div class="fc-desc">關注魔法在現實中的具體應用：附魔、戰鬥術式、治療輔助、農業水利。他們是學會的財政支柱，因為他們的研究成果直接可以賣錢。他們與王室關係最密切，也最容易被王室的需求左右研究方向。他們私下被理論派稱為「服務員」，他們回稱理論派為「圖書館員」。</div>
+      <div class="fc-key">「知識有用才有意義。」</div>
+    </div>
+    <div class="faction-card" style="border-top-color:#7060c0">
+      <div class="fc-name">📚 理論探索派</div>
+      <div class="fc-stance">THEORETICAL · 少數，影響深遠</div>
+      <div class="fc-desc">研究魔力的本質、術式的基礎結構、魔力與其他能量系統（氣勁、神術信仰值）的關係。他們的研究成果不能直接賣錢，但長期來看影響所有人的工作。他們對氣勁現象非常感興趣，曾多次嘗試與武藝山門建立研究合作，每次都被禮貌地拒絕——後來他們發現武藝山門的拒絕其實是因為不想讓學會把他們的東西「分類定義」。</div>
+      <div class="fc-key">「理解它，比使用它更重要。」</div>
+    </div>
+    <div class="faction-card" style="border-top-color:#404040">
+      <div class="fc-name">🚫 禁術研究院</div>
+      <div class="fc-stance">RESTRICTED RESEARCH · 半秘密，學會默許</div>
+      <div class="fc-desc">技術上存在於學會架構內，實際上在一棟學會總部地下室獨立運作。他們研究分類法的最高等級術式——不是為了使用，而是為了理解為什麼它們危險，以及如何防禦它們。至少官方說法是這樣。理事會裡沒有人完全確定他們在做什麼，因為進入地下室需要魔法師長的授權，而魔法師長只給了三個人這個授權，都不是理事。</div>
+      <div class="fc-key">「不理解的危險比理解的危險更危險。」</div>
+    </div>
+  </div>
+
+  <!-- ── PERSONS ── -->
+  <div class="sec"><span class="sec-label c-mag">PERSONS</span><span class="sec-title">關鍵人物</span><div class="sec-line"></div></div>
+  <div class="person-grid">
+    <div class="person-card" style="border-top-color:var(--mag)">
+      <div class="pc-header"><span class="pc-name">奧瑟斯</span><span class="pc-rank c-mag">魔法師長</span></div>
+      <div class="pc-role">OTHUS · 費拉斯最高魔法權威</div>
+      <div class="pc-desc">六十幾歲，理論派出身，但在魔法師長任內學會了做應用派的事。他清楚學會的財政結構，也清楚王室的依賴是雙向的——學會需要王室的錢，王室需要學會的附魔。他最大的擔憂是帝國奧術研究院：那邊的研究自由度比費拉斯學會高，因為帝國不在乎如果有人在研究過程中死掉。如果研究院的水準超越學會，費拉斯在技術上就真的落後了。</div>
+      <div class="pc-note">「最好的研究環境是安全但有壓力。帝國有壓力但不安全。我們安全但可能壓力不夠。」</div>
+    </div>
+    <div class="person-card" style="border-top-color:var(--mag)">
+      <div class="pc-header"><span class="pc-name">艾蕾諾·薇恩</span><span class="pc-rank c-mag">見習魔法師</span></div>
+      <div class="pc-role">ELEANOR VANE · 卡塔納的隊友</div>
+      <div class="pc-desc">落魄分支家族出身，魔力感知超群，風魔法術式天賦。話多、冒失，但在真正需要分析情況時往往比任何人都快一步。她對卡塔納的「零魔力刀術」有強烈的理論好奇心——因為她的知識告訴她這應該不可能運作，但事實是它在運作，這對她而言是個她無法忽視的謎題。她不知道「無想流」觸碰到的可能是氣勁層面的某種現象，但她懷疑那個方向。</div>
+      <div class="pc-note">「如果魔力值是零，但那個人就是打到你了，那麼你的理論哪裡錯了？這才是有趣的問題。」</div>
+    </div>
+    <div class="person-card" style="border-top-color:var(--mag)">
+      <div class="pc-header"><span class="pc-name">德拉克</span><span class="pc-rank c-mag">高級魔法師 · 應用術式派</span></div>
+      <div class="pc-role">DRAK · 克萊恩分部負責人</div>
+      <div class="pc-desc">四十幾歲，應用派的實務代表，克萊恩城學會分部的最高負責人。他的工作是為騎士團和富裕商人提供附魔服務，維持學會的地方財政。他注意到了卡塔納打造的薄刃短刀——那個刀型讓他困惑，因為他無法評估要用什麼術式附魔才能最大化那種刀的特性。他的好奇心是技術性的，不是個人性的——但技術性好奇心在他身上往往比個人好奇心更持久。</div>
+      <div class="pc-note">一個學會魔法師主動找鐵匠問工藝問題，這在費拉斯幾乎從未發生過。</div>
+    </div>
+  </div>
+
+  <!-- ── CULTURE ── -->
+  <div class="sec"><span class="sec-label c-mag">CULTURE</span><span class="sec-title">學會文化與不成文規矩</span><div class="sec-line"></div></div>
+  <div class="culture-grid">
+    <div class="culture-card bl-mag">
+      <div class="cc-term">術式記錄義務</div>
+      <div class="cc-phonetic">DOCUMENTATION MANDATE · 最基本的規矩</div>
+      <div class="cc-desc">學會成員在研究或使用任何非標準術式時，必須提交「術式記錄」——詳細描述術式的構成、效果、消耗、失敗案例。這不是自願的，是強制的。記錄不完整的學會成員會被降低圖書館存取權限。這個制度的原意是建立集體知識庫，副產品是學會的圖書館可能是費拉斯資訊密度最高的單一場所。</div>
+    </div>
+    <div class="culture-card bl-mag">
+      <div class="cc-term">魔法師的尊稱規矩</div>
+      <div class="cc-phonetic">TITLE PROTOCOL · 社會等級的具體化</div>
+      <div class="cc-desc">學會內部的稱謂非常精確：見習稱「學生」，初級稱「術師」，中級以上才稱「魔法師」，高級稱「導師」，Archmage稱「大師」。用錯稱謂——尤其是高稱低——在學會裡是嚴重的失禮。這個規矩的存在讓外部人員感到困惑，學會成員的解釋通常是「準確的稱謂讓溝通更有效率」，實際原因是學會的等級制度比任何組織都更依賴稱謂來維繫。</div>
+    </div>
+    <div class="culture-card bl-mag">
+      <div class="cc-term">奧術觀摩日</div>
+      <div class="cc-phonetic">OPEN DEMONSTRATION · 每季一次</div>
+      <div class="cc-desc">每季度，費拉斯主要城市的學會分部對外舉辦「奧術觀摩日」，展示學會近期的研究成果。這是學會最重要的公關活動，也是招募見習生的主要場合。觀摩日展示的內容由分部負責人精心挑選——足夠驚人到引發興趣，但不涉及任何真正核心的研究成果。有一個不成文的說法：「在觀摩日看到的越精彩，說明他們隱藏的越多。」</div>
+    </div>
+  </div>
+
+  <!-- ── DARK SIDE ── -->
+  <div class="sec"><span class="sec-label c-mag">SHADOWS</span><span class="sec-title">見不得光的那面</span><div class="sec-line"></div></div>
+  <div class="dark-box">
+    <div class="dark-title">⚠ 「零階失敗者」名單——學會最不想提的記錄</div>
+    學會建立近四百年，有一份從不公開展示的內部文件：歷年「術式研究意外死亡」記錄。這份記錄裡不是戰場上的魔法師，是在學會自己的研究室裡死亡的研究員——因為術式失控、因為禁術邊界測試、因為「自願參與的實驗」。學會把這份記錄稱為「研究的代價」，批評者稱它為「隱藏的屠場」。它存在，所有理事知道它存在，沒有人提議公開它。
+  </div>
+  <div class="dark-box">
+    <div class="dark-title">⚠ 帝國奧術研究院的技術真相</div>
+    費拉斯學會公開聲稱自己的術式水準領先帝國研究院。這在二十年前是事實。現在，從三名出走魔法師帶走的知識水準來判斷，帝國研究院至少在「人體魔力強化」和「術式無詠唱化」兩個領域已經超越費拉斯。這個判斷存在於魔法師長的私人備忘錄裡，沒有進入任何公開文件，因為一旦公開，學會的政治地位和王室的財政投入都可能受影響。
+  </div>
+  <div class="dark-box">
+    <div class="dark-title">⚠ 禁術研究院的第六等級</div>
+    費利安的「禁術分類法」定義了五個等級。地下室的研究員之間流傳一個說法：存在「第六等級」——術式本身已超出「危險可控」的框架，它們的使用不會傷害施法者，而是傷害施法者周圍的現實結構。沒有任何官方文件承認第六等級的存在。但魔法師長的研究室裡有一個保險箱，沒有人知道裡面是什麼，只知道他每隔幾個月會獨自進去看一次，每次出來臉色都比進去時更差。
+  </div>
+
+  <div class="lore-quote">
+    「魔力不是工具，是對話。你問它能做什麼，它告訴你代價是什麼。問題是有些人在聽到代價之前就已經用了。」
+    <cite>— 費利安，第三任魔法師長，《禁術分類法》序言（原稿，非公開版本）</cite>
+  </div>
+
+  <!-- MAGE HISTORY -->
+  <div class="sec"><span class="sec-label c-mag">HISTORY</span><span class="sec-title">歷史脈絡</span><div class="sec-line"></div></div>
+  <div class="timeline">
+    <div class="tl-item tl-mag">
+      <div class="tl-year">第 67 年</div>
+      <div class="tl-content"><strong>「學會建立」</strong>——費拉斯第二任國王資助七名頂級魔法師成立研究機構，目的是研究邊境魔物的魔力來源。七人各自帶來不同魔法體系，理論衝突在建立當天就開始了。</div>
+    </div>
+    <div class="tl-item tl-mag">
+      <div class="tl-year">第 145 年</div>
+      <div class="tl-content"><strong>「禁術定義事件」</strong>——一名法術大師意外開啟「空間裂縫」，釋放未知維度生物，造成三人死亡。學會首次制定「禁術目錄」：涉及次元溝通、生死逆轉、時間干涉的術式全部列入禁術。問題隨之而來：誰能研究禁術？</div>
+    </div>
+    <div class="tl-item tl-mag">
+      <div class="tl-year">第 230 年</div>
+      <div class="tl-content"><strong>「禁術研究院秘密成立」</strong>——以「需要有人了解禁術才能防範禁術」為由，秘密成立編制三至七人的禁術研究院。官方從未公告，但王室知道且定期撥款。</div>
+    </div>
+    <div class="tl-item tl-mag">
+      <div class="tl-year">第 334 年</div>
+      <div class="tl-content"><strong>「元素派與術式派分裂」</strong>——長達十年的「魔法本質是元素還是概念」大辯論。雙方各建獨立研究路線，對峙至今。表面是學術問題，實際上是誰能拿到研究經費。</div>
+    </div>
+    <div class="tl-item tl-mag">
+      <div class="tl-year">第 401 年</div>
+      <div class="tl-content"><strong>「帝國滲透調查」</strong>——內部調查發現至少兩名中級魔法師在向帝國提供術式。調查結果從未公開，兩人被以「研究方向不符」靜默除名。帝國如何接觸他們，至今未查明。</div>
+    </div>
+  </div>
+  <div class="sec"><span class="sec-label c-mag">FACTIONS</span><span class="sec-title">內部派系</span><div class="sec-line"></div></div>
+  <div class="faction-grid">
+    <div class="faction-card bl-mag">
+      <div class="faction-name">🔥 元素實用派</div>
+      <div class="faction-sub">Elemental School · 主流派</div>
+      <div class="faction-desc">認為魔法的價值在於實際應用——戰鬥、建設、農業、工業。對純理論研究不感興趣，與冒險者公會關係最好，因為他們的術式最容易商業化。人數最多但平均段位偏低。</div>
+      <div class="faction-stance">「能用的魔法才是好魔法。」</div>
+    </div>
+    <div class="faction-card bl-mag">
+      <div class="faction-name">🌀 奧術理論派</div>
+      <div class="faction-sub">Arcane Theory · 少數精英派</div>
+      <div class="faction-desc">認為魔法的本質是「概念操縱」，元素只是概念的低層表達。研究方向偏向術式推導、時空干涉邊界、意識與魔力的關係。人數少但段位高，幾乎壟斷法術大師以上職位。與禁術研究院關係密切。</div>
+      <div class="faction-stance">「不了解魔法的邊界，就不了解魔法本身。」</div>
+    </div>
+    <div class="faction-card bl-mag">
+      <div class="faction-name">🔗 王室服務派</div>
+      <div class="faction-sub">Crown Service · 現實派</div>
+      <div class="faction-desc">不在乎哪個學術派系，只在乎「讓王室滿意以維持學會運作」。在帝國問題上最靈活——只要學會能繼續存在，和誰合作都可以商量。現任魔法師長出身此派。</div>
+      <div class="faction-stance">「學會不在了，所有研究都是空談。」</div>
+    </div>
+  </div>
+  <div class="sec"><span class="sec-label c-mag">PERSONS</span><span class="sec-title">關鍵人物</span><div class="sec-line"></div></div>
+  <div class="person-grid">
+    <div class="person-card bl-mag">
+      <div class="person-rank c-mag">魔法師長 · Grand Archmage</div>
+      <div class="person-name">歐洛斯·陶恩</div>
+      <div class="person-en">Auros Tawn</div>
+      <div class="person-desc">60多歲，王室服務派最高代表。個人魔法水準據說只是「高級魔法師下限」，但行政與外交能力讓學會在三次王朝更迭中存活。公開立場是「學術機構保持中立」，但接受過帝國的大筆「研究贊助」。</div>
+      <div class="person-trait">⚠ 他賣給帝國的不一定是術式，可能是人才資訊。</div>
+    </div>
+    <div class="person-card bl-mag">
+      <div class="person-rank c-mag">法術大師 · Archmage（奧術理論派）</div>
+      <div class="person-name">薇妮·卡爾薩</div>
+      <div class="person-en">Veni Karsa</div>
+      <div class="person-desc">30多歲，史上最年輕的法術大師，禁術研究院非官方負責人。研究方向是「刀術與魔力的共鳴可能性」。她注意到卡塔納在克萊因的刀術報告，請求親自見面被官方否決，但她從未停止追蹤相關情報。</div>
+      <div class="person-trait">最可能主動接觸卡塔納的學會成員。</div>
+    </div>
+    <div class="person-card bl-mag">
+      <div class="person-rank c-mag">中級魔法師 · Mage（元素實用派）</div>
+      <div class="person-name">托爾斯·奈曼</div>
+      <div class="person-en">Torrs Neiman</div>
+      <div class="person-desc">克萊因城學會分部唯一常駐魔法師，40多歲，個性隨和，把大部分時間花在替居民修理魔法道具和鑑定魔物材料。對理論問題完全不感興趣。他是卡塔納最容易遇見的學會人員——也是讓卡塔納對「魔法師都是精英」的刻板印象產生動搖的人。</div>
+      <div class="person-trait">平凡但可靠，克萊因的魔法服務窗口。</div>
+    </div>
+  </div>
+  <div class="sec"><span class="sec-label c-mag">CULTURE</span><span class="sec-title">文化與儀式</span><div class="sec-line"></div></div>
+  <div class="culture-grid">
+    <div class="culture-card bl-mag">
+      <div class="culture-icon">📐</div>
+      <div class="culture-name">術式論文晉升制</div>
+      <div class="culture-desc">每次晉升必須提交「術式論文」，由三名同級或上級魔法師審查。論文被否決三次，晉升通道永久關閉。此制度造就精英，也製造了大量一輩子卡在中級的優秀魔法師。</div>
+    </div>
+    <div class="culture-card bl-mag">
+      <div class="culture-icon">🔵</div>
+      <div class="culture-name">魔力烙印</div>
+      <div class="culture-desc">加入時每名成員的魔力特徵被「烙印記錄」，存入中央檔案庫。理論上用於「識別術式來源，防止濫用」——但這也意味著學會可隨時追蹤任何成員施展術式的地點與強度。</div>
+    </div>
+    <div class="culture-card bl-mag">
+      <div class="culture-icon">📚</div>
+      <div class="culture-name">導師制度</div>
+      <div class="culture-desc">每名見習魔法師必須由中級以上導師收為弟子。名義上是教學，實際上形成派系脈絡——元素派導師培養元素派弟子，奧術派在學術高層廣泛佈局。沒有導師的見習生幾乎不可能在學會存活超過兩年。</div>
+    </div>
+    <div class="culture-card bl-mag">
+      <div class="culture-icon">🌙</div>
+      <div class="culture-name">夜間研究傳統</div>
+      <div class="culture-desc">學會不成文規矩：「真正的研究在夜裡做。」白天是教學、行政、對外服務。深夜的研究室才是各派系真正的戰場。學會最重要的決定從來不在白天的會議室裡發生。</div>
+    </div>
+  </div>
+  <div class="sec"><span class="sec-label c-mag">DARK SIDE</span><span class="sec-title">他們在隱藏什麼</span><div class="sec-line"></div></div>
+  <div class="dark-box">
+    <div class="dark-item">
+      <div class="dark-title">⬛ 禁術研究院的實際研究</div>
+      <div class="dark-desc">官方說法是「研究禁術以防範禁術」。薇妮·卡爾薩的最新研究項目是「意識轉移術式的可行性」——把一個人的記憶與意識轉移到另一具身體。研究已進行七年，目前進度是「理論完整，缺少合適的實驗對象」。</div>
+    </div>
+    <div class="dark-item">
+      <div class="dark-title">⬛ 魔力烙印的追蹤範圍</div>
+      <div class="dark-desc">學會追蹤的不只是魔法師。只要你的魔力特徵曾被「魔力面板」儀式掃描過，你就在監控範圍內。卡塔納的面板顯示ERROR——學會的烙印系統無法識別他，這讓薇妮·卡爾薩非常感興趣。</div>
+    </div>
+    <div class="dark-item">
+      <div class="dark-title">⬛ 被「除名」的魔法師去哪了</div>
+      <div class="dark-desc">學會歷史上有記錄的「靜默除名」超過二十件，大多數人確實只是離開。但有三件除名記錄，後續追蹤欄位是空白的。歐洛斯·陶恩知道這三件的真相，但他從不提起。</div>
+    </div>
+    <div class="dark-item">
+      <div class="dark-title">⬛ 帝國「研究贊助」的條件</div>
+      <div class="dark-desc">帝國每年向學會提供的「研究贊助金」是王室撥款的兩倍，條件從未白紙黑字寫下。近十年來，學會對帝國擴張的公開反對聲音越來越少，曾發表批評帝國論文的三名魔法師，先後以「研究方向調整」轉移到偏遠分部。</div>
+    </div>
+  </div>
+
+  <!-- ── QI VS MANA THEORY ── -->
+  <div class="sec"><span class="sec-label c-mag">THEORY CLASH</span><span class="sec-title">氣勁 vs 魔力——學會最感興趣也最無法下手的謎題</span><div class="sec-line"></div></div>
+  <div class="school-deep" style="border-left:3px solid var(--mag); background:var(--bg2); padding:20px; margin-bottom:12px;">
+    <div class="sd-header" style="margin-bottom:14px;">
+      <span class="sd-name" style="font-size:15px; font-weight:700; color:#e8dcc0;">理論探索派的研究困境</span>
+    </div>
+    <div style="font-size:13px; color:#6a6a60; line-height:1.85; margin-bottom:14px;">
+      魔法師學會對氣勁現象有系統性的研究嘗試，結果是令人沮喪的：所有量測工具都能確認氣勁存在（測定儀器在氣勁高手附近顯示異常能量密度），但沒有任何工具能確認它的來源或機制——因為氣勁的特性之一就是「使用者越強，能量越不服從外部測量」。
+    </div>
+    <table class="rel-table">
+      <tr><th>研究方向</th><th>已確認的事</th><th>無法確認的事</th><th>當前狀態</th></tr>
+      <tr>
+        <td>氣勁的能量本質</td>
+        <td>能量確實存在，密度可測定，不同於魔力頻率</td>
+        <td>來源機制、為何因「極度專注」產生、為何不能直接學習</td>
+        <td>卡在「確認存在，無法解釋」</td>
+      </tr>
+      <tr>
+        <td>氣勁與魔力的關係</td>
+        <td>高氣勁密度者對純魔法攻擊有一定天然抗性</td>
+        <td>是因為不同能量互相干擾，還是同一能量的不同相態</td>
+        <td>理論框架三個，互相矛盾，都有實驗支持</td>
+      </tr>
+      <tr>
+        <td>氣勁的可傳授性</td>
+        <td>可以教方法，無法教「感覺」——沒有感受到氣感的人無論怎麼練都到不了第一境</td>
+        <td>氣感是否可以被人工誘發（魔法手段）</td>
+        <td>有一次成功案例，結果不穩定，受試者此後精神狀態持續不穩</td>
+      </tr>
+      <tr>
+        <td>「刀氣」現象</td>
+        <td>確認氣勁可以沿武器延伸，有效傷害範圍超出物理邊界</td>
+        <td>這是氣勁在「用」刀，還是刀在「引導」氣勁</td>
+        <td>武藝山門拒絕合作研究，自行摸索中</td>
+      </tr>
+    </table>
+    <div style="margin-top:12px; padding:10px 14px; background:rgba(100,80,180,0.07); border:1px solid rgba(100,80,180,0.25); font-size:12.5px; color:#8060a0; line-height:1.8;">
+      ⚑ 艾蕾諾對卡塔納好奇的核心原因：他的「無想流」在她的魔力感知下顯示為「魔力值為零，但能量密度在觸發瞬間有短暫異常峰值」。這個峰值的頻率不是魔力，也不完全符合她學過的氣勁能量頻率描述——它更像是兩者之間某個未被命名的東西。對一個視「未分類現象」為最高優先研究對象的見習魔法師，這個謎題的吸引力超過了任何已知術式。
+    </div>
+  </div>
+
+  <!-- ── SIXTH LEVEL ── -->
+  <div class="sec"><span class="sec-label c-mag">RESTRICTED</span><span class="sec-title">禁術第六等級——「現實損傷」類術式</span><div class="sec-line"></div></div>
+  <div class="school-deep" style="border-left:3px solid #404040; background:rgba(20,20,24,0.9); padding:20px; margin-bottom:12px;">
+    <div class="sd-header" style="margin-bottom:14px;">
+      <span class="sd-name" style="font-size:15px; font-weight:700; color:#a0a0a0;">以下內容不存在於任何公開文件</span>
+    </div>
+    <div style="font-size:13px; color:#505050; line-height:1.85; margin-bottom:14px;">
+      費利安的分類法定義到第五等級：「危險且極難控制的術式，需魔法師長批准方可研究」。地下室的少數研究員之間，「第六等級」是一個沒有正式定義但所有人都知道指涉什麼的詞——術式本身超出了「危險可控」的框架，它們的使用不傷害施法者或目標，而是傷害施法者周圍的<strong>現實結構本身</strong>。
+    </div>
+    <div class="culture-grid" style="margin-top:0;">
+      <div class="culture-card" style="border-left:3px solid #404040; background:rgba(30,30,35,0.95);">
+        <div class="cc-term" style="color:#808080;">已記錄的「第六類」現象</div>
+        <div class="cc-desc" style="color:#505050;">三起事件，三起都是意外。第一起：一名禁術研究員在嘗試術式時，實驗室內發生了約十分鐘的「時間擠壓」——室外的人看到室內靜止了十分鐘，室內的人認為過了三天。研究員出來後無法解釋發生了什麼，三週後自請停止研究並轉職。第二起：術式啟動後，目標物件消失，但沒有任何魔力殘留——物件不是被摧毀，它從現實中被移除了。第三起，沒有文字記錄，但奧瑟斯保險箱裡有一份草稿，是他在事後立即寫下的，他認為如果不立刻寫下來他會主動遺忘它。</div>
+      </div>
+      <div class="culture-card" style="border-left:3px solid #404040; background:rgba(30,30,35,0.95);">
+        <div class="cc-term" style="color:#808080;">奧瑟斯的保險箱</div>
+        <div class="cc-desc" style="color:#505050;">沒有人知道裡面是什麼，只知道他每隔幾個月獨自進去看一次，每次出來臉色都比進去時更差。他說過一句話，被他的助理記下來：「有些問題，答案比問題更危險。有些答案，知道它之後你寧可不知道。問題是你已經知道了，你無法不知道。」他沒有解釋他在說什麼。</div>
+      </div>
+    </div>
+    <div style="margin-top:14px; padding:12px 16px; background:rgba(40,30,40,0.9); border:1px solid #303030; font-size:12.5px; color:#606050; line-height:1.8;">
+      ⚑ 與德魯伊圈的關聯：德魯伊的「蓋亞震怒」（地脈紊亂、魔物潮行為異變）有時候對應的時間節點，和地下室記錄的第六類事件觸發時間高度接近。奧瑟斯注意到了這個時間關聯，但他沒有對任何人提起，也沒有寫進任何文件，因為一旦提起，他就必須解釋他為什麼在追蹤這些時間節點。
+    </div>
+  </div>
+
+  <!-- ── OTHUS REAL CALCULATION ── -->
+  <div class="sec"><span class="sec-label c-mag">PORTRAIT</span><span class="sec-title">奧瑟斯的真實盤算</span><div class="sec-line"></div></div>
+  <div class="lore-quote" style="border-left-color:var(--mag);">
+    「我年輕的時候想做純理論研究。後來我發現純理論研究在費拉斯活不下去，因為沒有人付錢給你思考。所以我做應用研究。後來我當魔法師長，我發現我的工作是讓兩組不同的人都相信學會做的事值得他們支持。這很累，但也是真實的工作。問題是現在我同時還必須管一個我不完全知道在做什麼的地下室，對抗一個在技術上可能已經超過我們的帝國研究院，而且確保這些事情不同時崩潰。我不睡很好。」
+    <cite>— 奧瑟斯，理事會後私下對話，目擊者：零（這段話是他獨自說的，沒有人確認是否真實）</cite>
+  </div>
+  <div class="info-box" style="border-left:3px solid var(--mag);">
+    <strong>奧瑟斯的三個真實優先項目（推測，非公開）：</strong><br><br>
+    <strong>1. 不能讓帝國研究院的技術優勢被公開知道。</strong>如果費拉斯王室知道學會已經在關鍵技術上落後，王室可能直接從帝國「採購」魔法服務，學會的財政基礎崩潰。所以他必須一邊追上帝國，一邊讓所有人相信自己仍然領先。<br><br>
+    <strong>2. 管控地下室，但不能關閉它。</strong>他知道地下室在研究危險的東西。他也知道，如果那些東西真的重要，費拉斯需要有人先理解它而不是帝國。所以他給了三個人地下室的門禁，確保那三個人是他信任的人，然後避免知道太多細節——這樣如果出了事，他可以說他不知道。<br><br>
+    <strong>3. 氣勁是他最後的技術突破口。</strong>魔力研究已接近費拉斯現有理論框架的上限。氣勁是一個完全不同的能量體系，如果能建立理論橋梁，可能打開現有框架觸及不到的領域。武藝山門不合作——但有其他方式取得資料。他在等一個自然出現的氣勁使用者主動走進他的研究視野。
+  </div>
+
+</div>
+
+<!-- ══════════════════════════════════════════════
+     PANEL 10 · 委託關係網
+══════════════════════════════════════════════ -->
+<div class="panel" id="p10">
+  <div class="sec"><span class="sec-label c-adv">SYSTEM</span><span class="sec-title">冒險者公會 · 委託系統詳解</span><div class="sec-line"></div></div>
+  <div class="info-box">
+    冒險者公會是費拉斯<strong>唯一的跨組織中立委託仲介平台</strong>。任何個人、組織、王室機構均可向公會張貼委託，公會收取<strong>15%仲介手續費</strong>。委託系統最大的設計核心是「<strong>接案自由，但信用強制</strong>」——違約者的信用評分會被公開記錄，影響未來接案機會。
+  </div>
+
+  <div class="sec"><span class="sec-label c-adv">TIERS</span><span class="sec-title">委託等級與各組織發案範疇</span><div class="sec-line"></div></div>
+
+  <div class="comm-tier">
+    <div class="ct-badge c-adv">F級</div>
+    <div class="ct-body"><strong>適合</strong>：鐵階冒險者 ・ 發案方：一般平民、農民、商人<br>內容：蔬菜採集・搬運・低階害蟲清除・信件遞送・尋找失蹤家畜</div>
+  </div>
+  <div class="comm-tier">
+    <div class="ct-badge c-adv">E級</div>
+    <div class="ct-body"><strong>適合</strong>：銅階冒險者 ・ 發案方：村鎮長、小型商會、狩獵者同盟<br>內容：低階魔物討伐（哥布林・狼型）・護衛短途商隊・採集特定藥草</div>
+  </div>
+  <div class="comm-tier">
+    <div class="ct-badge c-adv">D級</div>
+    <div class="ct-body"><strong>適合</strong>：銀階冒險者 ・ 發案方：城鎮長・貴族・手藝人行會・教會<br>內容：中階魔物討伐・遺跡初層探索・護衛貴族旅行・珍稀材料採集</div>
+  </div>
+  <div class="comm-tier">
+    <div class="ct-badge c-adv">C級</div>
+    <div class="ct-body"><strong>適合</strong>：金階冒險者 ・ 發案方：騎士團・魔法師學會・大商會<br>內容：高危地帶勘探・要人護衛・特殊素材取得（魔物核心等）・遺跡深層</div>
+  </div>
+  <div class="comm-tier">
+    <div class="ct-badge c-adv">B級</div>
+    <div class="ct-body"><strong>適合</strong>：白金階冒險者 ・ 發案方：王室・各大組織首領・跨國委託<br>內容：高階魔物討伐・國家安全相關任務・封印破除・遺跡完全攻略</div>
+  </div>
+  <div class="comm-tier">
+    <div class="ct-badge c-adv">A/S</div>
+    <div class="ct-body"><strong>適合</strong>：秘銀・神話階 ・ 發案方：多國聯合・教皇廳・跨世界事件<br>內容：滅世級魔物討伐・國家危機事件・古代禁術封印・史詩級遺跡</div>
+  </div>
+
+  <div class="sec"><span class="sec-label c-adv">RELATIONS</span><span class="sec-title">各組織與冒險者公會的委託關係</span><div class="sec-line"></div></div>
+  <table class="rel-table">
+    <tr><th>組織</th><th>發案頻率</th><th>主要委託類型</th><th>特殊條件</th><th>接案限制</th></tr>
+    <tr><td>🛡 騎士團</td><td class="dot-yes">★★★★</td><td>高危地帶勘探・情報偵察・臨時兵力補充</td><td>金階以上優先・身份核查</td><td>不可同時接沃爾格委託</td></tr>
+    <tr><td>🗡 盜賊公會</td><td class="dot-lim">★★</td><td>物品回收・情報護送・特定人物追蹤</td><td>銀階以上・無犯罪記錄</td><td>內容刻意模糊，需自行判斷</td></tr>
+    <tr><td>🏹 狩獵者同盟</td><td class="dot-yes">★★★★★</td><td>魔物討伐・素材採集・地區巡邏</td><td>無特殊限制</td><td>無</td></tr>
+    <tr><td>✝ 聖光教會</td><td class="dot-yes">★★★</td><td>護衛巡禮・亡靈討伐・遺址淨化</td><td>不得為敵對宗教勢力服務</td><td>禁術相關委託拒接</td></tr>
+    <tr><td>⚔ 刀劍同盟</td><td class="dot-lim">★★</td><td>武術競技護衛・師父保護・門派文件遞送</td><td>武術職業優先</td><td>無</td></tr>
+    <tr><td>👊 武藝山門</td><td class="dot-no">★</td><td>幾乎不發案，偶爾委託護送門下弟子下山</td><td>銅階以上</td><td>無</td></tr>
+    <tr><td>🔨 手藝人行會</td><td class="dot-yes">★★★★</td><td>材料採集・工坊保護・稀有礦石開採</td><td>無特殊限制</td><td>無</td></tr>
+    <tr><td>🔮 魔法師學會</td><td class="dot-yes">★★★★</td><td>魔物標本取得・遺跡調查・護衛研究隊</td><td>識字能力・基礎魔力感知優先</td><td>禁止擅自使用發現的魔法器具</td></tr>
+  </table>
+
+  <div class="sec"><span class="sec-label c-adv">SPECIAL</span><span class="sec-title">特殊委託機制</span><div class="sec-line"></div></div>
+  <div class="two-col">
+    <div class="info-box">
+      <strong>🔒 封印委託</strong><br>委託方要求不公開委託目的與地點，只列出報酬與等級要求。接案後才會被告知細節。報酬通常偏高，風險也偏高，是有道德爭議的制度漏洞。
+    </div>
+    <div class="info-box">
+      <strong>🤝 跨組織聯合委託</strong><br>由兩個以上的組織聯合發案，通常是重大事件。公會不介入委託內容審查，但有權拒絕明顯非法的聯合委託。
+    </div>
+    <div class="info-box">
+      <strong>⚠ 緊急委託（緊急令）</strong><br>魔物突然入侵或自然災害時，公會可發出「緊急令」，在場所有冒險者必須強制應對，報酬事後由城鎮或王國補繳。違反緊急令者永久除名。
+    </div>
+    <div class="info-box">
+      <strong>📋 長期契約委託</strong><br>委託方與特定冒險者或隊伍簽訂長期服務合約，公會提供法律保障。是穩定收入來源，但限制了接其他案的自由度。
+    </div>
+  </div>
+</div>
+
+</div><!-- /content -->
+<!-- ══════════════════════════════════════════════
+     PANEL 11 · 蓋亞德魯伊圈
+══════════════════════════════════════════════ -->
+<div class="panel" id="p11">
+  <div class="guild-hero">
+    <div class="guild-emblem">🌿</div>
+    <div class="guild-info">
+      <div class="guild-tag c-dru">GAIA DRUID CIRCLE · 自然神的代言人</div>
+      <div class="guild-name" style="color:var(--dru)">蓋亞德魯伊圈</div>
+      <div class="guild-motto">「自然不需要人的許可，它只需要人不要忘記它的存在。」</div>
+      <div class="guild-meta">
+        <span class="meta-item">性質 <span>有共識但無強制約束的鬆散圓圈</span></span>
+        <span class="meta-item">起源 <span>費拉斯王曆之前・確切時間不明</span></span>
+        <span class="meta-item">信仰 <span>蓋亞——自然界本身的意志，非人格化神明</span></span>
+        <span class="meta-item">與教會關係 <span>根本性對立・互不承認對方的神學合法性</span></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-box" style="border-left:3px solid var(--dru)">
+    德魯伊圈不是一個組織，更像是一個<strong>共識場域</strong>——散布在費拉斯各地的德魯伊之間沒有命令鏈，沒有強制規則，沒有懲處機制。他們聚在一起，是因為他們共享同一個認知：<strong>自然界有它自己的意志，這個意志比任何王國、任何神明、任何組織都更古老，也更重要。</strong><br><br>
+    他們之中沒有最高領袖，只有「大圈」——在特定時機聚集的資深德魯伊圓圈會議，討論重大事項，但達成的「共識」沒有約束力，每個德魯伊仍然可以選擇自己的路。這讓他們既難被摧毀，也難被統一。
+  </div>
+
+  <!-- ── HISTORY ── -->
+  <div class="sec"><span class="sec-label c-dru">HISTORY</span><span class="sec-title">起源——比文明更古老的記憶</span><div class="sec-line"></div></div>
+  <div class="timeline">
+    <div class="tl-item highlight-dru">
+      <div class="tl-year">費拉斯建國前・時間不明</div>
+      <div class="tl-title">第一個德魯伊——「蓋亞的第一聲」</div>
+      <div class="tl-desc">德魯伊的口述傳統說，在人類開始建立第一個城市之前，有一個人在林間聽見了自然界的聲音——不是風聲，不是動物的叫聲，而是某種更底層的東西，像是大地在呼吸。這個人沒有名字被記錄下來，因為德魯伊的傳統認為「名字是人類區分彼此的方式，而蓋亞不需要區分」。他只是「第一個聽見的人」。後來聽見同樣聲音的人，彼此找到了對方。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">王曆 89年（同期）</div>
+      <div class="tl-title">大圈第一次記錄——回應刀劍同盟的成立</div>
+      <div class="tl-desc">刀劍同盟成立的那一年，大圈第一次在有文字記錄的歷史中出現——不是因為他們對刀劍同盟有什麼想法，而是因為「諸派和議」帶來的和平讓更多人類活動擴張到林間，他們需要討論如何應對。這份記錄至今保存在大圈最古老的聖地之一，以德魯伊的自然符文書寫，目前沒有任何非德魯伊的人可以完整解讀。</div>
+    </div>
+    <div class="tl-item highlight-dru">
+      <div class="tl-year">王曆 230年</div>
+      <div class="tl-title">「光神宣言」——與聖光教會的永久決裂</div>
+      <div class="tl-desc">聖光教會發布「光神宣言」，宣稱光神是宇宙唯一的至高存在，所有其他信仰（包括自然崇拜）皆為「未開化的原始迷信」。德魯伊圈的回應是沉默——他們沒有任何公開聲明，因為他們認為不值得辯論。但從那一年起，大圈在聖光教會進駐的地區系統性撤退，聖地被掩藏或遷移，德魯伊不再出現在有教堂的城市。這種撤退至今未逆轉。聖光教會把這解讀為「異端的屈服」；德魯伊把它解讀為「我們不跟不值得對話的人說話」。</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">王曆 380年</div>
+      <div class="tl-title">「禁獵聖地劃定」——與翠林同盟的持續摩擦</div>
+      <div class="tl-desc">大圈在費拉斯各地劃定十七處「蓋亞能量節點」，宣布這些地方為禁止狩獵的聖地。翠林同盟的資深獵人對此強烈反對。雙方沒有達成任何協議，但現實中形成了一種不穩定的默契：各守各的界。然而，部分德魯伊相信這些聖地中有幾處的真實情況比「能量節點」複雜得多——那是蓋亞意志的凝聚點，當自然界受到嚴重破壞時，這些地方會有所回應。</div>
+    </div>
+    <div class="tl-item highlight-dru">
+      <div class="tl-year">王曆 421年（當前）</div>
+      <div class="tl-title">帝國擴張——蓋亞的憤怒開始顯現</div>
+      <div class="tl-desc">帝國的推進帶來的不只是人類政治問題，還有大規模的土地開發、森林焚燒、礦脈開採。德魯伊圈的部分成員開始感受到他們稱為「蓋亞的不安」——自然界的能量流動出現異常，某些地區的魔物行為開始改變，某些植物在不該生長的地方生長，某些水源在沒有明顯污染的情況下開始變質。大圈在最近一次聚集中，第一次有人提出「不排除主動干預」的可能性。這個想法沒有達成共識，但被提出本身已是前所未有的事。</div>
+    </div>
+  </div>
+
+  <!-- ── RANKS / CIRCLE STRUCTURE ── -->
+  <div class="sec"><span class="sec-label c-dru">CIRCLE</span><span class="sec-title">德魯伊的境界——傾聽的深度</span><div class="sec-line"></div></div>
+  <div class="info-box">德魯伊沒有「等級」這個概念。他們用<strong>「傾聽的深度」</strong>描述一個人與蓋亞意志的連結程度——你聽得越深，你就越深入。這不是可以量化的東西，也不是可以被授予的頭銜，是你自己知道、蓋亞知道的事。外界用「境界」來描述，是借用人類習慣的語言框架，德魯伊自己不使用這些稱呼。</div>
+  <table class="rel-table">
+    <tr><th>外界稱呼</th><th>德魯伊自稱</th><th>特徵・能力</th><th>備注</th></tr>
+    <tr><td>感應者</td><td>「剛開始聽的人」</td><td>能感受到自然能量的存在，與植物和動物有微弱共鳴，魔物較少主動攻擊</td><td>大多數德魯伊停留在這個層次一生</td></tr>
+    <tr><td>對話者</td><td>「能聽清楚的人」</td><td>可以與動物和低階魔獸進行意念溝通，理解並能影響植物生長，能感受地脈流動</td><td>可以說服中階魔獸暫時停止攻擊</td></tr>
+    <tr><td>傳譯者</td><td>「讓蓋亞說話的人」</td><td>高階魔獸與之無攻擊欲望，可以讀取地區的自然歷史，感知數十里外的環境變化，能在聖地執行儀式</td><td>費拉斯現存不超過二十人</td></tr>
+    <tr><td>根脈者</td><td>「已經是自然的一部分」</td><td>傳說境界。據說可以與費拉斯大陸的地脈直接溝通，感知所有生命的存在，魔物主動迴避。代價是逐漸失去人類的時間感</td><td>有記錄的只有三人，現存可能為零</td></tr>
+  </table>
+
+  <!-- ── SKILLS ── -->
+  <div class="sec"><span class="sec-label c-dru">SKILLS</span><span class="sec-title">德魯伊能力體系</span><div class="sec-line"></div></div>
+  <div class="skill-grid">
+    <div class="skill-card bl-dru">
+      <div class="sk-top"><span class="sk-icon">🌱</span><span class="sk-name">自然共鳴</span><span class="sk-rank">GAIA RESONANCE</span></div>
+      <div class="sk-desc">・<strong>生命感知</strong>：感受周圍所有生命體的位置與狀態，範圍隨境界提升<br>・<strong>植物語</strong>：與植物交流，了解地區的過去與環境變化<br>・<strong>地脈觸摸</strong>：在聖地中感受自然能量的流向，判斷環境是否被汙染或破壞</div>
+      <span class="sk-type c-dru">PASSIVE · 持續感知</span>
+    </div>
+    <div class="skill-card bl-dru">
+      <div class="sk-top"><span class="sk-icon">🐾</span><span class="sk-name">魔獸溝通</span><span class="sk-rank">BEAST COMMUNION</span></div>
+      <div class="sk-desc">・<strong>意念對話</strong>：與動物和魔獸進行意念交流，理解其意圖，傳達意願<br>・<strong>平息之語</strong>：對攻擊性魔獸傳遞「非威脅」信號，使其停止攻擊（對頂階魔獸無效）<br>・<strong>遷徙引導</strong>：引導魔獸群體改變移動路線，避免其進入人類聚居地</div>
+      <span class="sk-type c-dru">ACTIVE · 與狩獵者同盟能力存在本質差異</span>
+    </div>
+    <div class="skill-card bl-dru">
+      <div class="sk-top"><span class="sk-icon">🌿</span><span class="sk-name">自然術法</span><span class="sk-rank">NATURE MAGIC</span></div>
+      <div class="sk-desc">・<strong>藤蔓束縛</strong>：催化植物快速生長，束縛目標<br>・<strong>治癒之土</strong>：以自然能量治療傷口，速度慢於聖光神術但不消耗信仰值，可治癒魔力汙染<br>・<strong>呼風喚雨</strong>：在小範圍內影響天氣，以蓋亞能量為媒介（聖光教會的神術做不到這件事）</div>
+      <span class="sk-type c-dru">ACTIVE · 消耗自然能量（非魔力値）</span>
+    </div>
+    <div class="skill-card bl-dru">
+      <div class="sk-top"><span class="sk-icon">🔮</span><span class="sk-name">禁忌知識</span><span class="sk-rank">FORBIDDEN LORE · 其他組織沒有的</span></div>
+      <div class="sk-desc">・<strong>魔物語源</strong>：了解魔物誕生的真實原因——大多數魔物不是「天生邪惡」，而是自然失衡的產物<br>・<strong>聖光代價</strong>：聖光教會的「驅魔」和「淨化」實際上對自然能量系統造成什麼影響，只有德魯伊能看見<br>・<strong>大地記憶</strong>：讀取一個地區數百年的環境歷史，包括那些被人類遺忘的事件</div>
+      <span class="sk-type c-dru">PASSIVE · 傳譯者以上才能完整運用</span>
+    </div>
+  </div>
+
+  <!-- ── RELATIONS ── -->
+  <div class="sec"><span class="sec-label c-dru">RELATIONS</span><span class="sec-title">與各組織的關係</span><div class="sec-line"></div></div>
+  <table class="rel-table">
+    <tr><th>組織</th><th>關係性質</th><th>細節</th></tr>
+    <tr><td>✝ 聖光教會</td><td class="dot-no">■ 根本對立</td><td>神學層面的根本矛盾：光神主張神高於自然，蓋亞信仰認為自然先於一切神明。教會的「驅魔」行動有時候清除的不只是邪惡的東西——德魯伊在聖光清洗過的地方感受到自然能量的永久性破壞。這件事，德魯伊從來沒有公開說，但他們記得。</td></tr>
+    <tr><td>🏹 狩獵者同盟</td><td class="dot-lim">▲ 摩擦中的尊重</td><td>翠林同盟和德魯伊圈的衝突建立在互相尊重的基礎上——他們都了解自然，只是方式不同。獵人認為「了解是為了互動」，德魯伊認為「了解是為了不打擾」。年輕一代的獵人和生態觀察派德魯伊之間，正在謹慎地試探某種對話的可能性。</td></tr>
+    <tr><td>🔮 魔法師學會</td><td class="dot-lim">▲ 知識上的警惕</td><td>魔法師學會的元素魔法從自然界汲取能量，德魯伊能感受到這種汲取對自然系統的影響。大多數德魯伊對魔法師保持冷淡的距離，因為魔法師的研究邏輯是「理解是為了控制」，而不是「理解是為了共存」。但禁術研究院的某些學者和德魯伊圈之間，有著不為人知的知識交流。</td></tr>
+    <tr><td>⚔ 冒險者公會</td><td class="dot-lim">▲ 偶爾的交集</td><td>德魯伊偶爾通過冒險者公會發布委託——通常是「調查某個地區的環境異常」或「阻止某個採礦行動」。他們很少親自與公會接觸，通常是通過中間人。接到德魯伊委託的冒險者通常有兩種反應：覺得詭異，或者覺得這是他們接過最有意義的任務。</td></tr>
+    <tr><td>🛡 騎士團</td><td class="dot-no">■ 彼此忽視</td><td>騎士團從來沒有認真對待德魯伊的存在，把他們當作迷信的邊境居民。帝國擴張帶來的環境破壞正在改變這個評估——某些邊境騎士開始向德魯伊詢問魔物行為異常的原因，雖然對方給的答案往往不是他們想聽的。</td></tr>
+  </table>
+
+  <!-- ── PERSONS ── -->
+  <div class="sec"><span class="sec-label c-dru">PERSONS</span><span class="sec-title">關鍵人物</span><div class="sec-line"></div></div>
+  <div class="person-grid">
+    <div class="person-card" style="border-top-color:var(--dru)">
+      <div class="pc-header"><span class="pc-name">艾嘉</span><span class="pc-rank c-dru">傳譯者</span></div>
+      <div class="pc-role">AEGA · 費拉斯東部大圈主持者</div>
+      <div class="pc-desc">年齡不詳，看起來五十幾歲，但認識她的人說她二十年前看起來也是這樣。她是費拉斯境內最接近「讓蓋亞說話」的人，也是最不喜歡被人打擾的人。她主持大圈的方式是：把所有人召集到一個地方，然後沉默，等待大家自己說完，她再說一句話——通常那一句話就是大家最後達成的共識。她對帝國擴張的看法是：「人類的王國來了又去，森林還在。我擔心的不是帝國，是帝國之後那片被燒焦的地方。」</div>
+      <div class="pc-note">她知道一些關於「蓋亞能量節點」的事，從來沒有完整說出來過。</div>
+    </div>
+    <div class="person-card" style="border-top-color:var(--dru)">
+      <div class="pc-header"><span class="pc-name">葉脈</span><span class="pc-rank c-dru">對話者</span></div>
+      <div class="pc-role">LEAFVEIN · 克萊恩地區附近的德魯伊</div>
+      <div class="pc-desc">二十幾歲，是費拉斯最年輕的「對話者」境界德魯伊。出身翠林同盟的生態觀察派，後來在一次追蹤受傷魔獸的行程中接觸到一名德魯伊，從此轉換了信仰。他同時保有獵人的追蹤技術和德魯伊的溝通能力，是兩個群體之間罕見的橋梁人物。他的存在讓傳統派獵人不舒服，讓保守派德魯伊也不舒服，他自己覺得沒關係。</div>
+      <div class="pc-note">最有可能成為卡塔納故事線上德魯伊的接觸窗口——他也在克萊恩附近活動。</div>
+    </div>
+    <div class="person-card" style="border-top-color:var(--dru)">
+      <div class="pc-header"><span class="pc-name">石根</span><span class="pc-rank c-dru">傳譯者</span></div>
+      <div class="pc-role">STONEROOT · 北方森林的隱居者</div>
+      <div class="pc-desc">沉默的老人，費拉斯北方最古老的聖地守護者。他與翠林同盟的老鷹眼是費拉斯大陸上最奇特的一對——他們互相尊重，互相認為對方完全錯了，每隔幾年見一次面，坐在同一棵樹旁邊喝茶，不說話，然後各自回去。他掌握的禁忌知識包括：費拉斯幾場重大魔物潮的真實成因，以及聖光教會在一次「大規模驅魔」行動後，某個地區為什麼在五十年內無法重新生長植物。</div>
+      <div class="pc-note">「光神的火很亮，亮到讓人看不見它燒掉了什麼。」</div>
+    </div>
+  </div>
+
+  <!-- ── CULTURE ── -->
+  <div class="sec"><span class="sec-label c-dru">CULTURE</span><span class="sec-title">德魯伊文化與禁忌</span><div class="sec-line"></div></div>
+  <div class="culture-grid">
+    <div class="culture-card bl-dru">
+      <div class="cc-term">聆聽儀</div>
+      <div class="cc-phonetic">LISTENING RITE · 核心修行</div>
+      <div class="cc-desc">每個德魯伊每天最重要的事。找一個與自然接觸的地方——可以是森林，可以是河邊，可以是一棵城市裡沒有被砍掉的老樹旁邊——然後靜止，不帶目的地感受周圍的一切。這不是禱告，不是冥想，是「讓自然進來，而不是你去找自然」。修行的深度決定你能聽見多少。</div>
+    </div>
+    <div class="culture-card bl-dru">
+      <div class="cc-term">不殺誓約</div>
+      <div class="cc-phonetic">NON-KILL VOW · 最大公約數</div>
+      <div class="cc-desc">德魯伊圈唯一接近「強制規則」的事：不主動殺死任何有意識的生命，包括人類，包括攻擊性魔獸。這不代表德魯伊不戰鬥——束縛、驅趕、讓攻擊者失去行動力，都是允許的。不殺誓約是德魯伊與翠林同盟最根本的分歧所在，也是聖光教會指控他們「縱容邪惡」的主要理由。</div>
+    </div>
+    <div class="culture-card bl-dru">
+      <div class="cc-term">聖地禁令</div>
+      <div class="cc-phonetic">SACRED GROUND LAW · 最嚴禁忌</div>
+      <div class="cc-desc">任何人進入德魯伊聖地必須先獲得該地德魯伊的許可，否則即使什麼都不做，也會被視為侵犯。對入侵者，德魯伊的處置方式不是暴力，而是更讓人不安的事——他們讓地讓人進去，讓自然本身決定結果。有幾個「未獲許可進入聖地」的案例，當事人後來描述的經歷各不相同，但都說「出來的時候不太一樣了」。</div>
+    </div>
+    <div class="culture-card bl-dru">
+      <div class="cc-term">蓋亞之怒</div>
+      <div class="cc-phonetic">GAIA'S WRATH · 最終警告</div>
+      <div class="cc-desc">德魯伊談論的「蓋亞之怒」不是一個神明在憤怒——是自然界的系統在被過度破壞後的反彈。歷史上有記錄的「蓋亞之怒」現象：某個地區的所有魔物在同一時間改變行為，突然大量湧向人類聚居地；或者某個被過度開採的礦區在一夜之間被藤蔓完全封閉，無法進入。德魯伊說他們不控制這些事，他們只是感知到它即將發生，然後試圖在它發生之前讓人類離開。</div>
+    </div>
+  </div>
+
+  <div class="lore-quote">
+    「他們問我光神和蓋亞哪個更強。這個問題本身就是錯的。光可以照亮一片森林，但它照不亮的東西，森林三百年後還在那裡。」
+    <cite>— 石根，在一次與聖光教士的偶遇後說的話</cite>
+  </div>
+
+  <!-- ── DARK SIDE ── -->
+  <div class="sec"><span class="sec-label c-dru">SHADOWS</span><span class="sec-title">見不得光的那面</span><div class="sec-line"></div></div>
+  <div class="dark-box">
+    <div class="dark-title">⚠ 魔物潮的真相——他們知道但沒有說</div>
+    歷史上幾次重大魔物潮，德魯伊圈的資深成員在事發前數個月已經感受到自然能量的異常。有幾次，他們試圖警告距離最近的城市，但沒有人認真對待一個從林子裡走出來說「魔物會來」的人。事後，他們沒有說「我早就說了」，因為在他們的認知裡，人類不聽警告，是人類的問題，不是他們的。這種態度讓他們在城市人眼裡顯得冷漠，但德魯伊自己的看法是：「我已經盡力，自然的結果就是自然的結果。」
+  </div>
+  <div class="dark-box">
+    <div class="dark-title">⚠ 聖地的真實功能——不只是保護自然</div>
+    德魯伊聖地的「能量節點」說法，對外是保護自然的理由，實際上這些地方有更複雜的功能。部分聖地是費拉斯大陸自然能量系統的「調節點」——如果同時破壞超過三個，有人認為費拉斯的自然系統會開始不可逆地失衡，魔物行為將全面改變。帝國的擴張已經破壞了一個。德魯伊圈內部知道這件事，他們還沒有決定要不要對外說。
+  </div>
+  <div class="dark-box">
+    <div class="dark-title">⚠ 「根脈者」去哪裡了</div>
+    歷史記錄中達到「根脈者」境界的三名德魯伊，都在達到那個境界後不久「消失」——不是死亡，是字面意義上的消失，最後見過他們的人說他們走進了聖地，然後就沒有出來。德魯伊圈內部的說法是「他們回到了蓋亞」——但更年輕的德魯伊有時候會在夜裡悄悄說：如果真的能和蓋亞完全融合，你還是你嗎？還是只有蓋亞？這個問題沒有人公開回答，因為沒有人知道。
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<script>
+const tabs = document.querySelectorAll('.tab-btn');
+const panels = document.querySelectorAll('.panel');
+const colors = ['var(--adv)','var(--adv)','var(--kni)','var(--thi)','var(--hun)','var(--chu)','var(--bla)','var(--mar)','var(--cra)','var(--mag)','var(--adv)','var(--dru)'];
+
+function switchTab(i) {
+  tabs.forEach((t,idx) => {
+    t.classList.toggle('active', idx === i);
+    t.style.borderBottomColor = idx === i ? colors[idx] : 'transparent';
+    t.style.color = idx === i ? '#fff' : '';
+  });
+  panels.forEach((p,idx) => p.classList.toggle('active', idx === i));
+  // Animate stat bars when switching to tab 1
+  if(i === 1) {
+    document.querySelectorAll('.stat-bar').forEach(b => {
+      b.style.transform = 'scaleX(0)';
+      void b.offsetWidth;
+      b.style.transform = '';
+    });
+  }
+}
+// init first tab color
+tabs[0].style.borderBottomColor = colors[0];
+</script>
+</body>
+</html>
